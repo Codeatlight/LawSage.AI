@@ -1,267 +1,143 @@
-# **LawSage.AI**  
-**Empowering Legal Professionals with AI-Driven Insights**
+# **LawSage.AI**
+**AI-assisted legal Q&A and document summarization**
 
 ![LawSage.AI Banner](frontend/static/assets/banner.png)
- 
 
-LawSage.AI is an end-to-end AI-powered legal assistance platform designed to automate legal document understanding, summarization, simplification, and legal research chat using modern Large Language Models (LLMs).
+LawSage.AI is a Flask web app that helps people understand legal material. You can:
 
-The system is built with performance, modularity, and deployment readiness in mind and supports multiple fast-response LLMs, dynamic model routing, and cloud-scale deployment.
+- **Chat** with a legal assistant about Indian law, answered by a locally run language model.
+- **Upload a legal PDF** and get a concise summary of the whole document from Legal-Pegasus, a summarization model fine-tuned on legal text.
 
+Every user has an account, and their chat history is saved.
 
+> LawSage.AI provides general legal information, not legal advice.
 
-🚀 Key Capabilities
+![LawSage.AI screenshot 1](frontend/static/assets/ss1.png)
 
+![LawSage.AI screenshot 2](frontend/static/assets/ss2.png)
 
-📄 Legal Document Upload & Processing
+![LawSage.AI screenshot 3](frontend/static/assets/ss3.png)
 
-	Supports PDF-based legal documents
+---
 
-	Handles both text-based and scanned documents (OCR fallback)
+## Features
 
+| Feature | How it works |
+|---------|--------------|
+| Legal Q&A chat | `/chat` sends your question to a Hugging Face causal LM with a legal-assistant system prompt. |
+| Document summarization | `/summary` extracts the PDF text and summarizes it in 1,024-token chunks with [`nsi319/legal-pegasus`](https://huggingface.co/nsi319/legal-pegasus). |
+| PDF extraction and OCR | pdfminer and pdfplumber read text and tables. Images inside a PDF go through Tesseract OCR (`pytesseract`). |
+| Key clauses and timeline | The summary page pulls key sentences and dates out of the summary (`summarization.js`). |
+| Accounts and chat history | Flask-Login sessions. Passwords are stored as salted hashes, and every Q&A pair is saved per user. |
+| Model benchmarking | `backend/test_model_speed.py` times each chat model on the same prompt. |
 
+**Not exposed in the UI yet:** `services/simplification/simplifier_service.py` simplifies legal language with [`MikaSie/LegalBERT_BART_fixed_V1`](https://huggingface.co/MikaSie/LegalBERT_BART_fixed_V1), but no route uses it.
 
-🧠 AI-Driven Legal Summarization
+## Models
 
-	Concise summaries of long legal documents
+**Summarization:** [`nsi319/legal-pegasus`](https://huggingface.co/nsi319/legal-pegasus) is fine-tuned on US SEC litigation releases. It summarizes Indian documents fluently, but can drift into US framing, for example turning rupee amounts into dollars or naming the wrong court. Check the summary against the document.
 
-	Uses domain-tuned legal summarization models
+**Chat:** the project started with **Microsoft Phi-3.5-mini-instruct** (3.8B parameters) for chat. On CPU it was too slow for interactive use, so chat now defaults to **TinyLlama-1.1B-Chat**, a LLaMA-architecture model. Smaller models are available for even faster answers.
 
+| `CHAT_MODEL` | Model | Notes |
+|--------------|-------|-------|
+| `tinyllama` (default) | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | Best balance of speed and quality |
+| `gpt2` | `gpt2` | Faster, basic answers |
+| `distilgpt2` | `distilgpt2` | Fastest, basic answers |
+| `phi3` | `microsoft/Phi-3.5-mini-instruct` | Highest quality, slowest |
 
+`USE_FAST_CHAT_MODEL=false` switches chat to the original Phi-3.5 pipeline. Phi-3.5 is only loaded when this is set. Run `python backend/test_model_speed.py` to compare response times on your hardware. See [backend/README_CHAT_MODELS.md](backend/README_CHAT_MODELS.md) for details.
 
-🗣 Legal Language Simplification
+The first run downloads the models from Hugging Face. That's a few GB for TinyLlama plus Legal-Pegasus, and about 7.6 GB more for Phi-3.5 if enabled.
 
-	Converts complex legal jargon into understandable language
-
-	Ideal for non-lawyers and first-time readers
-
-
-
-⚡ Fast Legal Research Chat
-
-	Multi-model architecture for rapid responses
-
-	Optimized for latency and scalability
-
-
-
-☁ Production-Grade Deployment
-
-	Fully deployed on a cloud VM for 24×7 availability
-
-	Ready for containerization and CI/CD
-
-
-
-🧠 Model Architecture & Evolution
-
-
-⚠️ Important Note on Model Usage
-
-The project initially experimented with Microsoft Phi models
-
-These were later completely deprecated
-
-Replaced with faster, more efficient, and more scalable LLMs
-
-
-
-✅ Current Model Strategy
-
-⚡ Tiny & Distilled Models for ultra-fast responses
-
-🧠 LLaMA-based & Mistral-based models for reasoning-heavy tasks
-
-
-
-🔁 Dynamic Model Routing based on:
-
-	Query complexity
-
-	Response latency
-
-	Token constraints
-
-
-![LawSage.AI ss1](frontend/static/assets/ss1.png)
-
-
-
-![LawSage.AI ss1](frontend/static/assets/ss2.png)
-
-
-
-![LawSage.AI ss1](frontend/static/assets/ss3.png)
-
-
-
-
-This architecture significantly improves speed, reliability, and production usability compared to the earlier Phi-based approach.
-
-
-## 🏗 High-Level System Architecture
+## Architecture
 
 ```text
-User
-│
-▼ Frontend (HTML / CSS / JS)
-│
-▼ Flask API Gateway
-│
-├── Document Processing Service
-│   ├── PDF Parsing + OCR
-│
-├── Summarization Service
-│   └── Legal Pegasus
-│
-├── Simplification Service
-│   └── LegalBERT-BART
-│
-├── Fast Chat Router
-│   ├── Tiny LLMs (Low latency)
-│   └── LLaMA / Mistral Models
-│
-└── Database
-    └── Chat History, Metadata
+Browser (HTML / CSS / JS templates)
+        |
+        v
+Flask app (backend/app.py) -- Flask-Login, SQLAlchemy --> SQLite (default) or MySQL
+        |
+        +-- /chat, /api/chat --> models/fast_chat_model.py (TinyLlama / GPT-2 / DistilGPT-2 / Phi-3.5)
+        |                      or models/legal_research_model.py (Phi-3.5, if USE_FAST_CHAT_MODEL=false)
+        |
+        +-- /upload ---------> services/document_processing/pdf_extractor.py (pdfminer, pdfplumber, Tesseract)
+                               --> services/summarization/summarizer_service.py (Legal-Pegasus)
 ```
 
-
-##🧩 Project Structure
+## Project structure
 
 ```text
 LawSage.AI/
 ├── backend/
-│ ├── app.py
-│ ├── models/
-│ │ ├── fast_chat_model.py
-│ │ ├── summarizer_model.ipynb
-│ │ └── legal_research_model.py
-│ ├── services/
-│ │ ├── document_processing/
-│ │ ├── summarization/
-│ │ ├── simplification/
-│ │ └── research_assistant/
-│ ├── migrations/
-│ └── utils/
-│
+│   ├── app.py                      # Flask app, routes, DB models
+│   ├── requirements.txt
+│   ├── test_model_speed.py         # chat-model latency benchmark
+│   ├── models/                     # chat models (fast models + Phi-3.5)
+│   ├── services/
+│   │   ├── document_processing/    # PDF text, table and OCR extraction
+│   │   ├── summarization/          # Legal-Pegasus summarizer
+│   │   ├── simplification/         # LegalBERT-BART simplifier (not wired to the UI yet)
+│   │   └── research_assistant/
+│   ├── migrations/                 # SQL fixes for older MySQL databases
+│   └── utils/
 ├── frontend/
-│ ├── templates/
-│ └── static/
-│
+│   ├── templates/                  # Jinja pages: index, login, signup, chat, summary
+│   └── static/                     # CSS, JS, images
+├── sample_documents/               # fictional legal PDFs for testing summarization
 ├── tests/
-├── uploads/
-├── instance/
 ├── sqlscript.sql
 └── README.md
 ```
 
-⚙️ Tech Stack
+## Local setup
 
+**Prerequisites**
+- Python 3.11
+- About 8 GB of free RAM for the default models (TinyLlama + Legal-Pegasus on CPU). Phi-3.5 needs considerably more.
+- Optional: [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki), only for scanned or image-based PDFs. Text-based PDFs work without it.
+- Optional: MySQL. By default the app uses a local SQLite file (`instance/lawsage.db`), so no database setup is needed.
 
-Backend
-
-Python
-
-Flask
-
-SQLAlchemy
-
-PyTorch / Transformers
-
-
-
-
-AI & NLP
-
-
-HuggingFace Transformers
-
-Legal-Pegasus
-
-LegalBERT-BART
-
-LLaMA-based models
-
-Distilled fast-response chat models
-
-
-
-
-Document Processing
-
-
-pdfplumber
-
-PyPDF2
-
-pytesseract (OCR)
-
-Pillow (PIL)
-
-
-
-
-Infrastructure
-
-
-Cloud Virtual Machine
-
-Environment-based configuration
-
-Deployment-ready architecture
-
-
-
-
-☁️ Cloud Deployment (24×7)
-
-
-
-LawSage.AI is fully deployed on a dedicated Virtual Machine using Microsoft Azure specifically on -
-
-
-http://4.187.225.163:5000
-
-
-enabling:
-
-✅ Always-on availability
-
-✅ Public IP access
-
-✅ Production-grade reliability
-
-✅ Future scalability (Docker / Kubernetes ready)
-
-
-The VM handles:
-
-Backend API
-
-Model inference
-
-Document processing
-
-Database connectivity
-
-
-This allows LawSage.AI to function as a real production system, not just a local demo.
-
-
-
-
-🛠️ Local Setup (Quick Start)
-
-```
+**Windows (PowerShell)**
+```powershell
 git clone https://github.com/Codeatlight/LawSage.AI
-cd LawSage.AI
-python -m venv venv
-source venv/bin/activate
-pip install -r backend/requirements.txt
-python backend/app.py
+cd LawSage.AI\backend
+python -m venv env
+.\env\Scripts\Activate.ps1
+pip install -r requirements.txt
+$env:SECRET_KEY = "change-me-to-a-long-random-string"
+python app.py
 ```
 
+**Linux / macOS**
+```bash
+git clone https://github.com/Codeatlight/LawSage.AI
+cd LawSage.AI/backend
+python -m venv env
+source env/bin/activate
+pip install -r requirements.txt
+export SECRET_KEY="change-me-to-a-long-random-string"
+python app.py
+```
 
-Open:
-http://localhost:5000
+Open http://localhost:5000, register an account, then use **Legal Chat** or **Summarize**.
+To try summarization, upload any PDF from [`sample_documents/`](sample_documents/README.md).
 
+### Configuration
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `SECRET_KEY` | random per run | Signs login sessions. Set it so users stay logged in across restarts. |
+| `DATABASE_URL` | `sqlite:///instance/lawsage.db` | SQLAlchemy URL, e.g. `mysql+pymysql://user:password@127.0.0.1:3306/lawsage` |
+| `USE_FAST_CHAT_MODEL` | `true` | `false` uses the Phi-3.5 pipeline for chat |
+| `CHAT_MODEL` | `tinyllama` | `tinyllama`, `gpt2`, `distilgpt2` or `phi3` |
+
+Tables are created automatically on first start. `sqlscript.sql` and `backend/migrations/` only apply to MySQL databases created by older versions of the app.
+
+## Deployment
+
+LawSage.AI has been deployed on a Microsoft Azure virtual machine, running the same Flask app with CPU inference. A VM was used because the models need more memory than free PaaS tiers provide, and because OCR needs the Tesseract binary installed on the host.
+
+## License
+
+[MIT](LICENSE)

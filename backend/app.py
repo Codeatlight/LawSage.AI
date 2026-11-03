@@ -1,9 +1,9 @@
 from datetime import datetime
 from flask import Flask, redirect, render_template, request, jsonify, url_for, flash
+import logging
 import os
 from werkzeug.utils import secure_filename
 from services.document_processing.pdf_extractor import extract_pdf_text
-from models.legal_research_model import ask_legal_question
 from models.fast_chat_model import ask_legal_question_fast, get_model_info, MODEL_OPTIONS
 from services.summarization.summarizer_service import summarize_text
 from flask_sqlalchemy import SQLAlchemy
@@ -12,14 +12,31 @@ from flask_login import LoginManager, UserMixin, login_user, login_required, log
 import pymysql
 pymysql.install_as_MySQLdb()
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+INSTANCE_DIR = os.path.join(os.path.dirname(BASE_DIR), 'instance')
+
 app = Flask(__name__, template_folder='../frontend/templates', static_folder='../frontend/static')
-app.config['UPLOAD_FOLDER'] = 'uploads'
+app.config['UPLOAD_FOLDER'] = os.path.join(BASE_DIR, 'uploads')
 app.config['ALLOWED_EXTENSIONS'] = {'pdf'}
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:yesmysql@127.0.0.1:3306/newdb'
+# Database: set DATABASE_URL for MySQL (e.g. mysql+pymysql://user:password@127.0.0.1:3306/lawsage).
+# Without it, a local SQLite file in instance/ is used so the app runs with no database setup.
+os.makedirs(INSTANCE_DIR, exist_ok=True)
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv(
+    'DATABASE_URL', 'sqlite:///' + os.path.join(INSTANCE_DIR, 'lawsage.db')
+)
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-app.config['SECRET_KEY'] = 'acc82c31a1412e564cb11b5b45af32c7c7d7b1892d5d1063'
+# Session signing key: set SECRET_KEY in production. The random fallback logs everyone out on restart.
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY') or os.urandom(24).hex()
+if not os.getenv('SECRET_KEY'):
+    logging.warning('SECRET_KEY is not set; using a random key for this run.')
+
+
+def ask_legal_question(prompt):
+    # Phi-3.5 (3.8B) is only loaded when USE_FAST_CHAT_MODEL=false, not on every startup.
+    from models.legal_research_model import ask_legal_question as ask_phi
+    return ask_phi(prompt)
 
 def clean_response(prompt, response):
     lines = response.splitlines()

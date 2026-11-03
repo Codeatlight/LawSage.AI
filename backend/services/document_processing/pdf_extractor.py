@@ -139,5 +139,6 @@ def extract_pdf_text(pdf_file):
     if image_flag:
         os.remove('cropped_image.pdf')
 
-    result = ''.join(text_per_page['Page_0'][4])
+    # Join every page in order (previously only Page_0 was returned, dropping the rest of the document).
+    result = '\n'.join(''.join(text_per_page['Page_' + str(i)][4]) for i in range(len(text_per_page)))
     return result
