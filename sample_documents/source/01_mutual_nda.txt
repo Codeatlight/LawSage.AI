@@ -1,0 +1,68 @@
+# MUTUAL NON-DISCLOSURE AGREEMENT
+
+SAMPLE DOCUMENT - FICTIONAL PARTIES - FOR TESTING LAWSAGE.AI ONLY. NOT LEGAL ADVICE.
+
+This Mutual Non-Disclosure Agreement (the "Agreement") is made and entered into at Bengaluru on this 4th day of March, 2025 (the "Effective Date"),
+
+BY AND BETWEEN
+
+Nimbus Analytics Private Limited, a company incorporated under the Companies Act, 2013, having its registered office at 14, Residency Road, Bengaluru 560025, Karnataka, represented by its Director, Ms. Kavya Raman (hereinafter "Nimbus", which expression shall include its successors and permitted assigns);
+
+AND
+
+Tejas Health Solutions LLP, a limited liability partnership registered under the Limited Liability Partnership Act, 2008, having its office at 7B, Hitech City Road, Hyderabad 500081, Telangana, represented by its Designated Partner, Mr. Arjun Mehta (hereinafter "Tejas", which expression shall include its successors and permitted assigns).
+
+Nimbus and Tejas are individually referred to as a "Party" and collectively as the "Parties".
+
+# RECITALS
+
+A. The Parties wish to evaluate a potential collaboration for the development of a machine-learning based patient triage platform (the "Purpose").
+
+B. In connection with the Purpose, each Party may disclose to the other certain confidential and proprietary information, and the Parties wish to set out the terms on which such information shall be protected.
+
+# 1. DEFINITIONS
+
+1.1 "Confidential Information" means any information disclosed by one Party (the "Disclosing Party") to the other Party (the "Receiving Party"), whether in writing, orally, electronically or by inspection, that is marked or identified as confidential, or that a reasonable person would understand to be confidential, including without limitation source code, algorithms, datasets, business plans, pricing, customer lists, product roadmaps and technical specifications.
+
+1.2 "Representatives" means the directors, partners, employees, advisors and consultants of a Party who have a need to know the Confidential Information for the Purpose.
+
+# 2. OBLIGATIONS OF THE RECEIVING PARTY
+
+2.1 The Receiving Party shall (a) use the Confidential Information solely for the Purpose; (b) not disclose the Confidential Information to any third party other than its Representatives who are bound by written obligations of confidentiality no less protective than those in this Agreement; and (c) protect the Confidential Information with at least the same degree of care it uses for its own confidential information, and in no event less than reasonable care.
+
+2.2 The Receiving Party shall not reverse engineer, decompile or disassemble any software, prototype or model disclosed under this Agreement.
+
+2.3 The Receiving Party shall promptly notify the Disclosing Party in writing upon becoming aware of any unauthorised use or disclosure of Confidential Information.
+
+# 3. EXCLUSIONS
+
+The obligations in Clause 2 shall not apply to information that the Receiving Party can demonstrate (a) is or becomes publicly available through no fault of the Receiving Party; (b) was lawfully in its possession before disclosure; (c) is independently developed without use of the Confidential Information; or (d) is required to be disclosed by law, regulation or order of a competent court, provided that the Receiving Party gives the Disclosing Party prompt prior written notice to the extent legally permitted.
+
+# 4. TERM AND RETURN OF INFORMATION
+
+4.1 This Agreement shall remain in force for a period of two (2) years from the Effective Date. The confidentiality obligations shall survive for three (3) years after its expiry or termination, except for trade secrets, which shall be protected for so long as they remain trade secrets.
+
+4.2 Upon written request, or upon termination, the Receiving Party shall within fifteen (15) days return or destroy all Confidential Information and certify such destruction in writing.
+
+# 5. NO LICENCE AND NO OBLIGATION
+
+Nothing in this Agreement grants any licence or right in any intellectual property of the Disclosing Party. Nothing in this Agreement obliges either Party to enter into any further agreement or transaction.
+
+# 6. REMEDIES
+
+The Parties acknowledge that a breach of this Agreement may cause irreparable harm for which damages alone may not be an adequate remedy. Accordingly, the Disclosing Party shall be entitled to seek injunctive relief under the Specific Relief Act, 1963, in addition to any other remedy available at law.
+
+# 7. GOVERNING LAW AND DISPUTE RESOLUTION
+
+7.1 This Agreement shall be governed by the laws of India.
+
+7.2 Any dispute arising out of this Agreement shall first be referred to good-faith negotiation between senior representatives for thirty (30) days. Failing settlement, the dispute shall be referred to arbitration by a sole arbitrator under the Arbitration and Conciliation Act, 1996. The seat of arbitration shall be Bengaluru and the language shall be English.
+
+# 8. GENERAL
+
+This Agreement constitutes the entire understanding between the Parties regarding its subject matter. It may be amended only in writing signed by both Parties. Neither Party may assign this Agreement without the prior written consent of the other.
+
+IN WITNESS WHEREOF, the Parties have executed this Agreement on the Effective Date.
+
+For Nimbus Analytics Private Limited: Kavya Raman, Director
+For Tejas Health Solutions LLP: Arjun Mehta, Designated Partner

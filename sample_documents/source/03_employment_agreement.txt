@@ -1,0 +1,81 @@
+# EMPLOYMENT AGREEMENT
+
+SAMPLE DOCUMENT - FICTIONAL PARTIES - FOR TESTING LAWSAGE.AI ONLY. NOT LEGAL ADVICE.
+
+This Employment Agreement (the "Agreement") is made on 15 January 2026 at Gurugram, Haryana,
+
+BETWEEN
+
+Vertex Cloud Systems Private Limited, a company incorporated under the Companies Act, 2013, with its registered office at Tower 3, Cyber City, DLF Phase II, Gurugram 122002 (the "Company");
+
+AND
+
+Mr. Rohan Iyer, residing at 22, Sector 45, Gurugram 122003 (the "Employee").
+
+# 1. APPOINTMENT AND POSITION
+
+1.1 The Company appoints the Employee as Associate Software Engineer - Machine Learning, reporting to the Engineering Manager, Applied AI, with effect from 2 February 2026 (the "Joining Date").
+
+1.2 The Employee's normal place of work shall be the Company's office at Gurugram. The Company may require the Employee to work from any other office, client site or remotely, as business needs require.
+
+# 2. PROBATION
+
+The Employee shall be on probation for a period of six (6) months from the Joining Date. The Company may extend the probation by up to three (3) further months if performance is not satisfactory. During probation, either party may terminate employment by giving fifteen (15) days' written notice or salary in lieu thereof. On successful completion of probation, the Employee shall be confirmed in writing.
+
+# 3. COMPENSATION AND BENEFITS
+
+3.1 The Employee shall receive a total annual cost-to-company (CTC) of Rs. 9,60,000 (Rupees Nine Lakh Sixty Thousand only), the break-up of which is set out in Annexure A. Salary shall be paid monthly in arrears, on or before the last working day of each month, subject to deduction of income tax at source and other statutory deductions.
+
+3.2 The Employee shall be eligible for an annual performance bonus of up to ten percent (10%) of fixed pay, at the sole discretion of the Company, based on individual and Company performance.
+
+3.3 The Employee shall be covered under the Employees' Provident Fund, the Company's group medical insurance policy (covering the Employee, spouse and two children for up to Rs. 5,00,000 per year), and gratuity in accordance with the Payment of Gratuity Act, 1972.
+
+# 4. WORKING HOURS AND LEAVE
+
+4.1 The normal working week shall be five days, Monday to Friday, with working hours of 9:30 a.m. to 6:30 p.m., including a one-hour lunch break. The Employee may be required to work additional hours to meet project deadlines; no separate overtime shall be payable as the Employee holds a managerial-technical role.
+
+4.2 The Employee shall be entitled to 18 days of earned leave, 8 days of casual leave and 10 days of sick leave per calendar year, and to paid public holidays as notified by the Company. Unused earned leave of up to 30 days may be carried forward.
+
+# 5. DUTIES AND CONDUCT
+
+The Employee shall devote full time and attention to the business of the Company, comply with all Company policies including the Code of Conduct, the Information Security Policy and the Prevention of Sexual Harassment Policy, and shall not, during employment, engage in any other business or employment, whether paid or unpaid, without the prior written consent of the Company.
+
+# 6. CONFIDENTIALITY
+
+6.1 The Employee shall not, during or after employment, disclose to any person or use for any purpose other than the Company's business any confidential information, including source code, model weights, training data, customer data, pricing and business strategy.
+
+6.2 The Employee shall comply with the Digital Personal Data Protection Act, 2023 and the Company's data protection policies when handling personal data of customers or colleagues.
+
+# 7. INTELLECTUAL PROPERTY
+
+All inventions, software, models, documents and other works created by the Employee in the course of employment, or using Company resources, shall belong exclusively to the Company. The Employee hereby assigns to the Company all rights, title and interest in such works, including copyright under the Copyright Act, 1957, and shall execute any documents reasonably required to perfect such assignment. Pre-existing works of the Employee listed in Annexure B are excluded.
+
+# 8. NON-SOLICITATION
+
+For a period of twelve (12) months after leaving the Company, the Employee shall not directly or indirectly solicit any employee of the Company to leave its employment, or solicit any customer of the Company with whom the Employee dealt in the last twelve months of employment, for a competing business. The parties acknowledge that any post-employment restraint on the Employee's right to carry on a lawful profession is subject to Section 27 of the Indian Contract Act, 1872, and this clause shall be read accordingly.
+
+# 9. TERMINATION
+
+9.1 After confirmation, either party may terminate this Agreement by giving sixty (60) days' written notice. The Company may, at its discretion, pay salary in lieu of notice, or accept a shorter notice period.
+
+9.2 The Company may terminate employment immediately, without notice or payment in lieu, in case of gross misconduct, fraud, wilful breach of confidentiality, or conviction for an offence involving moral turpitude, after giving the Employee a reasonable opportunity to be heard.
+
+9.3 On leaving, the Employee shall return all Company property, including laptop, access cards and documents, and full and final settlement shall be made within forty-five (45) days.
+
+# 10. GOVERNING LAW
+
+This Agreement shall be governed by the laws of India, and the courts at Gurugram shall have exclusive jurisdiction.
+
+Signed for Vertex Cloud Systems Private Limited: Meera Kapoor, Head - Human Resources
+Signed by the Employee: Rohan Iyer
+
+ANNEXURE A - SALARY BREAK-UP (ANNUAL)
+Basic salary: Rs. 3,84,000
+House rent allowance: Rs. 1,92,000
+Special allowance: Rs. 2,77,920
+Employer contribution to provident fund: Rs. 46,080
+Performance bonus (target): Rs. 60,000
+Total CTC: Rs. 9,60,000
+
+ANNEXURE B - PRE-EXISTING WORKS
+1. Open-source repository "tiny-tokenizer" released under the MIT licence in 2024.

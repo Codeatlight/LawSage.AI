@@ -1,0 +1,95 @@
+# IN THE HIGH COURT OF JUDICATURE AT AMRAVATI (FICTIONAL COURT)
+
+SAMPLE DOCUMENT - FICTIONAL COURT, PARTIES AND CASE - FOR TESTING LAWSAGE.AI ONLY. NOT A REAL JUDGMENT AND NOT LEGAL ADVICE.
+
+Regular First Appeal No. 482 of 2023
+
+Reserved on: 18 August 2025
+Pronounced on: 26 September 2025
+
+Sunrise Infra Developers Private Limited ... Appellant
+(Original Defendant)
+
+Versus
+
+Dr. Meenakshi Sundaram ... Respondent
+(Original Plaintiff)
+
+CORAM: HON'BLE MR. JUSTICE R. K. VARADARAJAN
+
+For the Appellant: Mr. S. Bhattacharya, Senior Advocate, with Ms. N. Gill, Advocate
+For the Respondent: Mr. P. Raghavan, Advocate
+
+# JUDGMENT
+
+1. This Regular First Appeal under Section 96 of the Code of Civil Procedure, 1908 is directed against the judgment and decree dated 3 March 2023 passed by the Principal District Judge, Amravati, in Original Suit No. 117 of 2019, whereby the suit filed by the respondent-plaintiff for refund of the sale consideration paid towards an apartment, with interest and compensation, was decreed. For convenience, the parties are referred to by their status before the trial court.
+
+# FACTS IN BRIEF
+
+2. The plaintiff, a retired government doctor, booked Apartment No. 1203 in a residential project called "Sunrise Heights" being developed by the defendant, by paying a booking amount of Rs. 5,00,000 on 10 January 2015. An Agreement for Sale was executed between the parties on 2 March 2015 for a total consideration of Rs. 62,00,000. Clause 11 of the Agreement stipulated that possession would be delivered within thirty-six (36) months from the date of the Agreement, that is, by 2 March 2018, with a grace period of six (6) months.
+
+3. Between 2015 and 2017, the plaintiff paid a sum of Rs. 55,80,000, constituting ninety percent (90%) of the total consideration, as per the construction-linked payment plan. The payment of this amount is not disputed by the defendant.
+
+4. Possession was not delivered by 2 September 2018, the date on which the grace period expired. The plaintiff addressed several letters to the defendant between October 2018 and April 2019 seeking a firm date of possession. The defendant replied on 14 May 2019 stating that construction had been delayed on account of a "shortage of sand and labour" and a "pending fire NOC", and that possession would be offered "by December 2020".
+
+5. On 1 July 2019, the plaintiff issued a notice terminating the Agreement for Sale and demanding refund of the amount paid with interest. When no refund was made, the plaintiff instituted the suit on 20 September 2019 seeking (i) refund of Rs. 55,80,000; (ii) interest at 18% per annum from the respective dates of payment; and (iii) compensation of Rs. 10,00,000 for mental agony and harassment.
+
+6. The defendant contested the suit, contending that (a) the delay was caused by force majeure events beyond its control; (b) Clause 14 of the Agreement limited the liability of the developer, in the event of delay, to payment of compensation at Rs. 5 per square foot per month of delay, and did not permit the purchaser to cancel the Agreement; and (c) the suit was not maintainable as the project was registered under the Real Estate (Regulation and Development) Act, 2016, and the plaintiff ought to have approached the Real Estate Regulatory Authority.
+
+7. The trial court framed issues, recorded the evidence of the plaintiff as PW-1 and of the defendant's project manager as DW-1, and, by the impugned judgment, held that (i) the defendant had failed to prove force majeure; (ii) Clause 14 was one-sided and could not bind the plaintiff; and (iii) the civil suit was maintainable. The trial court directed refund of Rs. 55,80,000 with interest at 12% per annum from the respective dates of payment, and awarded compensation of Rs. 2,00,000 and costs.
+
+# POINTS FOR DETERMINATION
+
+8. Having heard learned counsel for the parties and perused the record, the following points arise for determination in this appeal:
+
+(i) Whether the defendant proved that the delay in handing over possession was caused by force majeure events?
+
+(ii) Whether Clause 14 of the Agreement for Sale bars the plaintiff from cancelling the Agreement and seeking a refund?
+
+(iii) Whether the civil suit was maintainable in view of the Real Estate (Regulation and Development) Act, 2016?
+
+(iv) Whether the rate of interest and the compensation awarded by the trial court call for interference?
+
+# POINT (i): FORCE MAJEURE
+
+9. Clause 12 of the Agreement defines force majeure as "war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature", and orders of a court or government authority that stay construction. The defendant relied upon a shortage of sand and labour and a delay in obtaining the fire no-objection certificate.
+
+10. A shortage of construction material and labour is an ordinary commercial risk that a developer is expected to plan for. It is not a "calamity caused by nature" within Clause 12. DW-1 admitted in cross-examination that no order of any authority had stayed construction at any point, and that the application for the fire NOC was itself filed only in November 2018, after the grace period had expired. The defendant cannot rely on a delay of its own making. This Court therefore agrees with the trial court that force majeure was not proved. Point (i) is answered against the defendant.
+
+# POINT (ii): EFFECT OF CLAUSE 14
+
+11. Clause 14 provides that, in case of delay, the developer shall pay compensation at Rs. 5 per square foot per month, which works out to approximately Rs. 6,250 per month for the apartment in question. By contrast, Clause 9 of the same Agreement requires the purchaser to pay interest at 18% per annum on any delayed instalment, and permits the developer to cancel the allotment and forfeit twenty percent of the consideration upon default by the purchaser.
+
+12. The Agreement is in a standard printed form prepared by the defendant, and the plaintiff had no real opportunity to negotiate its terms. Where a contract between parties of unequal bargaining power contains terms that are wholly one-sided, a court is not bound to enforce such terms against the weaker party when the stronger party is itself in breach. A purchaser cannot be compelled to wait indefinitely for possession in return for nominal compensation, when the time for performance has long expired.
+
+13. Further, under Section 55 of the Indian Contract Act, 1872, where time is of the essence of a contract and a party fails to perform within the stipulated time, the contract becomes voidable at the option of the other party. Even where time is not originally of the essence, it may be made so by reasonable notice. The plaintiff waited for nearly ten months after the grace period and made repeated requests before terminating the Agreement. In these circumstances, the termination of 1 July 2019 was valid, and the plaintiff is entitled under Section 64 and Section 65 of the Contract Act to restitution of the amount paid. Point (ii) is answered in favour of the plaintiff.
+
+# POINT (iii): MAINTAINABILITY
+
+14. Section 79 of the Real Estate (Regulation and Development) Act, 2016 bars the jurisdiction of civil courts only in respect of matters which the Authority or the Adjudicating Officer is empowered by that Act to determine. Section 88 provides that the provisions of the Act are in addition to, and not in derogation of, any other law in force. The remedies under the Act are additional remedies available to an allottee; they do not oblige the allottee to abandon the ordinary remedy of a civil suit for recovery of money paid under a contract which has been validly terminated.
+
+15. In any event, the defendant did not raise this objection at the earliest opportunity and participated in the trial for over three years. This Court does not find any ground to hold that the suit was not maintainable. Point (iii) is answered against the defendant.
+
+# POINT (iv): INTEREST AND COMPENSATION
+
+16. The plaintiff, a senior citizen, invested a substantial part of her retirement savings in the apartment and was deprived of both the apartment and the use of her money for several years. Interest at 12% per annum awarded by the trial court is reasonable and compensatory, considering that the defendant itself stipulated 18% for defaults by the purchaser. No interference is called for.
+
+17. As regards the compensation of Rs. 2,00,000 for mental agony, this Court is of the view that, since the plaintiff is being compensated by way of interest for the deprivation of her money, a separate award of compensation for the same delay would amount, to a large extent, to double compensation. However, considering the plaintiff's age and the repeated, unanswered correspondence on record, a reduced amount of Rs. 50,000 is awarded towards compensation for harassment.
+
+# CONCLUSION
+
+18. In the result, the appeal is partly allowed as follows:
+
+(a) The decree of the trial court directing the defendant to refund Rs. 55,80,000 to the plaintiff, with simple interest at 12% per annum from the respective dates of payment until realisation, is confirmed.
+
+(b) The compensation of Rs. 2,00,000 awarded by the trial court is reduced to Rs. 50,000.
+
+(c) The defendant shall pay the amounts within eight (8) weeks from today. Any amount deposited by the defendant in the trial court pursuant to the interim order of this Court dated 11 July 2023 shall be released to the plaintiff and adjusted against the decretal amount.
+
+(d) The parties shall bear their own costs in this appeal.
+
+19. Pending applications, if any, stand disposed of.
+
+Sd/-
+R. K. VARADARAJAN, J.
+26 September 2025
