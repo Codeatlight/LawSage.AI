@@ -325,3 +325,6 @@ footer p {
         font-size: 14px;
     }
 }
+
+.chat-item:focus-visible { outline: 2px solid #4a6cf7; outline-offset: 2px; }
+.chat-empty { list-style: none; padding: 10px; font-size: 14px; opacity: 0.7; }

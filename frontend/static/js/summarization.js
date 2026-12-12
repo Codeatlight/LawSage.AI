@@ -135,9 +135,10 @@ function extractTimeline(summaryText) {
     
     // Extract sentences with dates
     const sentences = summaryText.split(/[.!?]+/).filter(s => s.trim().length > 0);
-    const timelineEvents = sentences.filter(sentence => {
-        return datePattern.test(sentence);
-    }).slice(0, 5); // Limit to 5 events
+    // A separate non-global pattern: .test() on a /g pattern remembers its last position
+    // and skips every other match.
+    const hasDate = /\b(\d{1,2}[-/]\d{1,2}[-/]\d{2,4}|\d{4})\b/;
+    const timelineEvents = sentences.filter(sentence => hasDate.test(sentence)).slice(0, 5); // Limit to 5 events
 
     timelineItems.innerHTML = '';
     if (timelineEvents.length === 0) {
@@ -148,12 +149,14 @@ function extractTimeline(summaryText) {
             const date = dateMatch ? dateMatch[0] : 'Date not specified';
             const description = event.replace(datePattern, '').trim();
 
+            // textContent, not innerHTML: the summary is model output and must not run as HTML.
             const timelineItem = document.createElement('div');
             timelineItem.className = 'timeline-item';
-            timelineItem.innerHTML = `
-                <h4>${date}</h4>
-                <p>${description}</p>
-            `;
+            const heading = document.createElement('h4');
+            heading.textContent = date;
+            const text = document.createElement('p');
+            text.textContent = description;
+            timelineItem.append(heading, text);
             timelineItems.appendChild(timelineItem);
         });
     }

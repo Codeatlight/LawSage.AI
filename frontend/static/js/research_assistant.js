@@ -23,18 +23,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 prompt: message 
             })
         })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
-            return response.json();
-        })
-        .then(data => {
+        .then(response => response.json().then(data => ({ ok: response.ok, data })))
+        .then(({ ok, data }) => {
+            if (!ok) throw new Error(data.error || 'Sorry, there was an error processing your request.');
             addMessage(data.response, 'ai');
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage('Sorry, there was an error processing your request.', 'ai');
+            addMessage(error.message || 'Sorry, there was an error processing your request.', 'ai');
         })
         .finally(() => {
             userInput.value = '';
@@ -51,20 +47,22 @@ document.addEventListener('DOMContentLoaded', () => {
         messageContainer.scrollTop = messageContainer.scrollHeight;
     }
 
-    function loadChat(title) {
-        fetch(`/load_chat?title=${encodeURIComponent(title)}`)
-        .then(response => response.json())
-        .then(chats => {
-            const messageContainer = document.querySelector('.chat-messages');
-            messageContainer.innerHTML = '';
-            
-            chats.forEach(chat => {
-                addMessage(chat.query, 'user');
-                addMessage(chat.response, 'ai');
-            });
-        })
-        .catch(error => {
-            console.error('Error loading chat:', error);
+    // Past questions in the sidebar: clicking one shows that question and its answer.
+    const chatList = document.querySelector('.chat-list');
+    function showPastChat(item) {
+        if (!item || !item.dataset.query) return;
+        const messageContainer = document.querySelector('.chat-messages');
+        messageContainer.replaceChildren();
+        addMessage(item.dataset.query, 'user');
+        addMessage(item.dataset.response, 'ai');
+    }
+    if (chatList) {
+        chatList.addEventListener('click', (event) => showPastChat(event.target.closest('.chat-item')));
+        chatList.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                showPastChat(event.target.closest('.chat-item'));
+            }
         });
     }
 });

@@ -10,6 +10,11 @@
     <form class="form" method="POST" action="{{ url_for('signup') }}">
         <p class="title">Register</p>
         <p class="message">Signup now and get full access to our app.</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="flash flash-{{ category }}" role="alert">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
         
         <div class="flex">
             <label>

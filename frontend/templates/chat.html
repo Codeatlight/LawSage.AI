@@ -14,7 +14,7 @@
         </div>
         <div class="header-right">
             <img src="{{ url_for('static', filename='assets/user.png') }}" alt="User Icon" class="user-icon">
-            <button class="logout-btn" onclick="window.location.href='{{ url_for('home') }}'">Logout</button>
+            <button class="logout-btn" onclick="window.location.href='{{ url_for('logout') }}'">Logout</button>
         </div>
     </header>
 
@@ -23,7 +23,10 @@
             <h3>Your Chats</h3>
             <ul class="chat-list">
                 {% for chat in previous_chats %}
-                    <li class="chat-item" onclick="loadChat('{{ chat.title }}')">{{ chat.title }}</li>
+                    <li class="chat-item" tabindex="0" role="button" title="{{ chat.query }}"
+                        data-query="{{ chat.query }}" data-response="{{ chat.response }}">{{ chat.query | truncate(40, true) }}</li>
+                {% else %}
+                    <li class="chat-empty">Your questions will appear here.</li>
                 {% endfor %}
             </ul>
         </div>
@@ -32,7 +35,7 @@
                 <div class="message ai-message">Welcome to the LawSage Chat!</div>
             </div>
             <div class="chat-input">
-                <input type="text" id="user-input" class="input-field" placeholder="Type your question here...">
+                <input type="text" id="user-input" class="input-field" maxlength="500" placeholder="Type your question here...">
                 <button class="send-button" id="send-button">Send</button>
             </div>
         </div>

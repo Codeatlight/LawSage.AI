@@ -218,3 +218,9 @@ body::before {
         height: 20px;
     }
 }
+
+/* Messages after login, signup and logout */
+.flash { margin: 0; padding: 10px 12px; border-radius: 8px; font-size: 14px; line-height: 1.4; }
+.flash-danger { background: #fdecea; color: #8a1c13; border: 1px solid #f5c2bd; }
+.flash-success { background: #e8f6ec; color: #1d5e30; border: 1px solid #bfe3c9; }
+.flash-info, .flash-message { background: #e9f1fb; color: #1d4a7a; border: 1px solid #c3d8f0; }

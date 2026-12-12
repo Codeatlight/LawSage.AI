@@ -49,7 +49,7 @@ class TextCleaner:
 
 # Example Usage:
 if __name__ == "__main__":
-    file_path = 'static/uploads/test1.pdf'
+    file_path = 'sample_documents/01_mutual_nda.pdf'  # run from the repository root
     extractor = PDFExtractor(file_path)
     text = extractor.extract_text()
     cleaner = TextCleaner()

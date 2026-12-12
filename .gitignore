@@ -98,3 +98,9 @@ Thumbs.db
 # Azure / Cloud
 # =========================
 .azure/
+
+# =========================
+# Uploaded files (deleted after reading; never committed)
+# =========================
+backend/uploads/
+frontend/static/uploads/

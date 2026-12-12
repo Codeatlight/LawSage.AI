@@ -28,7 +28,7 @@ Every user has an account, and their chat history is saved.
 | Document summarization | `/summary` extracts the PDF text and summarizes it in 1,024-token chunks with [`nsi319/legal-pegasus`](https://huggingface.co/nsi319/legal-pegasus). |
 | PDF extraction and OCR | pdfminer and pdfplumber read text and tables. Images inside a PDF go through Tesseract OCR (`pytesseract`). |
 | Key clauses and timeline | The summary page pulls key sentences and dates out of the summary (`summarization.js`). |
-| Accounts and chat history | Flask-Login sessions. Passwords are stored as salted hashes, and every Q&A pair is saved per user. |
+| Accounts and chat history | Flask-Login sessions. Passwords are stored as salted hashes, and every Q&A pair is saved per user and listed under **Your Chats**. |
 | Model benchmarking | `backend/test_model_speed.py` times each chat model on the same prompt. |
 
 **Not exposed in the UI yet:** `services/simplification/simplifier_service.py` simplifies legal language with [`MikaSie/LegalBERT_BART_fixed_V1`](https://huggingface.co/MikaSie/LegalBERT_BART_fixed_V1), but no route uses it.
@@ -120,6 +120,8 @@ export SECRET_KEY="change-me-to-a-long-random-string"
 python app.py
 ```
 
+`python app.py` serves the app with [Waitress](https://docs.pylonsproject.org/projects/waitress/), a production server, on port 5000. For development with Flask's debugger and tracebacks, set `FLASK_DEBUG=1`; it then listens only on `127.0.0.1`, because the debugger can run code.
+
 Open http://localhost:5000, register an account, then use **Legal Chat** or **Summarize**.
 To try summarization, upload any PDF from [`sample_documents/`](sample_documents/README.md).
 
@@ -131,12 +133,40 @@ To try summarization, upload any PDF from [`sample_documents/`](sample_documents
 | `DATABASE_URL` | `sqlite:///instance/lawsage.db` | SQLAlchemy URL, e.g. `mysql+pymysql://user:password@127.0.0.1:3306/lawsage` |
 | `USE_FAST_CHAT_MODEL` | `true` | `false` uses the Phi-3.5 pipeline for chat |
 | `CHAT_MODEL` | `tinyllama` | `tinyllama`, `gpt2`, `distilgpt2` or `phi3` |
+| `MAX_UPLOAD_MB` | `10` | Largest PDF accepted |
+| `HOST` / `PORT` | `0.0.0.0` / `5000` | Address the server listens on |
+| `FLASK_DEBUG` | unset | `1` runs Flask's debugger on `127.0.0.1` (never on a public server) |
+
+Uploaded PDFs are deleted as soon as their text is read, so no user's documents stay on the server.
 
 Tables are created automatically on first start. `sqlscript.sql` and `backend/migrations/` only apply to MySQL databases created by older versions of the app.
 
+## Tests
+
+```powershell
+cd backend
+pip install pytest
+python -m pytest ..\tests -q
+```
+
+The 24 tests run in a few seconds without downloading any model: the chat and summarization models are replaced by stubs. They cover signup and login (duplicate accounts, password rules, safe redirects after login, logout), chat (history, per-user privacy, prompt limits), uploads (every page read, files deleted afterwards, type and size limits) and the PDF extractor, including PDFs that contain pictures.
+
 ## Deployment
 
-LawSage.AI has been deployed on a Microsoft Azure virtual machine, running the same Flask app with CPU inference. A VM was used because the models need more memory than free PaaS tiers provide, and because OCR needs the Tesseract binary installed on the host.
+LawSage.AI runs on a Microsoft Azure virtual machine with CPU inference. A VM was used because the models need more memory than free PaaS tiers provide, and because OCR needs the Tesseract binary installed on the host.
+
+To update the VM (Ubuntu) to the latest code:
+
+```bash
+cd ~/LawSage.AI && git pull
+cd backend && source env/bin/activate
+pip install -r requirements.txt
+sudo apt-get install -y tesseract-ocr      # once, for text inside images
+export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"   # keep it in your service file
+python app.py                               # Waitress on port 5000
+```
+
+Run it as a service so it restarts on boot and after a crash; [`deploy/lawsage.service`](deploy/lawsage.service) is a systemd unit to copy to `/etc/systemd/system/`.
 
 ## License
 
