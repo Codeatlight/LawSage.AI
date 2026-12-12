@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}LawSage{% endblock %} — LawSage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand-sm" href="{{ url_for('home') }}">LawSage</a>
+  <nav class="topnav" aria-label="Main">
+    <a href="{{ url_for('chat') }}" {% if active == 'chat' %}aria-current="page"{% endif %}>Ask</a>
+    <a href="{{ url_for('summary') }}" {% if active == 'summary' %}aria-current="page"{% endif %}>Summaries</a>
+    <a href="{{ url_for('logout') }}">Log out</a>
+  </nav>
+</header>
+<div class="app">
+  <aside class="side" aria-label="LawSage">
+    <a class="brand" href="{{ url_for('home') }}">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#1f2b4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v19M7 22h12M5 7h16M5 7l-3 7h6zM21 7l-3 7h6z"/></g></svg>
+      <b>LawSage</b>
+    </a>
+    <a class="nav" href="{{ url_for('chat') }}" {% if active == 'chat' %}aria-current="page"{% endif %}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Ask</a>
+    <a class="nav" href="{{ url_for('summary') }}" {% if active == 'summary' %}aria-current="page"{% endif %}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h5.5L12 4.5V14H4zM6 7h4M6 9.5h4M6 12h2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Summarize</a>
+    {% block side_extra %}{% endblock %}
+    <div class="side-foot">
+      <p>General legal information, not legal advice.</p>
+      <div class="user"><span><span class="avatar" aria-hidden="true">{{ current_user.username[:1] | upper }}</span>{{ current_user.username }}</span><a href="{{ url_for('logout') }}">Log out</a></div>
+    </div>
+  </aside>
+  {% block content %}{% endblock %}
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>

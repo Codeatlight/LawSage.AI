@@ -1,45 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
-</head>
-<body>
-    <form class="form" method="POST" action="{{ url_for('signup') }}">
-        <p class="title">Register</p>
-        <p class="message">Signup now and get full access to our app.</p>
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% for category, message in messages %}
-                <p class="flash flash-{{ category }}" role="alert">{{ message }}</p>
-            {% endfor %}
-        {% endwith %}
-        
-        <div class="flex">
-            <label>
-                <input required type="text" name="username" class="input" placeholder="">
-                <span>User Name</span>
-            </label>
-        </div>
-
-        <label>
-            <input required type="email" name="email" class="input" placeholder="">
-            <span>Email</span>
-        </label> 
-
-        <label>
-            <input required type="password" name="password" class="input" placeholder="">
-            <span>Password</span>
-        </label>
-
-        <label>
-            <input required type="password" name="confirm_password" class="input" placeholder="">
-            <span>Confirm Password</span>
-        </label>
-
-        <button type="submit" class="submit">Submit</button>
-        <p class="signin">Already have an account? <a href="{{ url_for('login') }}">Signin</a></p>
-    </form>
-</body>
-</html>
+{% extends 'auth_base.html' %}
+{% block title %}Create an account{% endblock %}
+{% block form %}
+<h1>Create an account</h1>
+<p class="auth-lead">Free. Your history is private to you.</p>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p class="flash flash-{{ category }}" role="alert">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+<form class="form" method="POST" action="{{ url_for('signup') }}">
+  <label class="field"><span>Username</span>
+    <input type="text" name="username" required minlength="3" maxlength="80" autocomplete="username" spellcheck="false" aria-describedby="u-help">
+    <small id="u-help">3 to 80 characters</small>
+  </label>
+  <label class="field"><span>Email</span>
+    <input type="email" name="email" required maxlength="120" autocomplete="email" spellcheck="false">
+  </label>
+  <label class="field"><span>Password</span>
+    <input type="password" name="password" required minlength="8" autocomplete="new-password" aria-describedby="p-help">
+    <small id="p-help">At least 8 characters</small>
+  </label>
+  <label class="field"><span>Confirm password</span>
+    <input type="password" name="confirm_password" required minlength="8" autocomplete="new-password">
+  </label>
+  <button class="btn btn-primary btn-wide" type="submit">Create account</button>
+</form>
+<p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+{% endblock %}

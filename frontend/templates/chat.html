@@ -1,52 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LawSage Chat</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
-</head>
-<body>
-    <header>
-        <div class="logo">
-            <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="LawSage Logo">
-            <a href="{{ url_for('home') }}" class="logo-text">LawSage.AI</a>
-        </div>
-        <div class="header-right">
-            <img src="{{ url_for('static', filename='assets/user.png') }}" alt="User Icon" class="user-icon">
-            <button class="logout-btn" onclick="window.location.href='{{ url_for('logout') }}'">Logout</button>
-        </div>
-    </header>
-
-    <div class="chat-container">
-        <div class="chat-sidebar">
-            <h3>Your Chats</h3>
-            <ul class="chat-list">
-                {% for chat in previous_chats %}
-                    <li class="chat-item" tabindex="0" role="button" title="{{ chat.query }}"
-                        data-query="{{ chat.query }}" data-response="{{ chat.response }}">{{ chat.query | truncate(40, true) }}</li>
-                {% else %}
-                    <li class="chat-empty">Your questions will appear here.</li>
-                {% endfor %}
-            </ul>
-        </div>
-        <div class="chat-content">
-            <div class="chat-messages">
-                <div class="message ai-message">Welcome to the LawSage Chat!</div>
-            </div>
-            <div class="chat-input">
-                <input type="text" id="user-input" class="input-field" maxlength="500" placeholder="Type your question here...">
-                <button class="send-button" id="send-button">Send</button>
-            </div>
-        </div>
+{% extends 'app_base.html' %}
+{% set active = 'chat' %}
+{% block title %}Legal chat{% endblock %}
+{% block content %}
+<main class="chat">
+  <section class="list" aria-labelledby="list-title">
+    <div class="list-head">
+      <h2 id="list-title">Your questions <span>{{ previous_chats | length }} saved</span></h2>
+      <button class="btn btn-secondary" type="button" id="new-question">New question</button>
     </div>
+    <ul class="rows chat-list">
+      {% for chat in previous_chats %}
+        <li class="row chat-item" tabindex="0" role="button" title="{{ chat.query }}"
+            data-query="{{ chat.query }}" data-response="{{ chat.response }}">
+          <b>{{ chat.query }}</b>
+          <time datetime="{{ chat.timestamp.isoformat() if chat.timestamp else '' }}">{{ chat.timestamp.strftime('%d %b') if chat.timestamp else '' }}</time>
+          <p>{{ chat.response | truncate(90, true) }}</p>
+        </li>
+      {% else %}
+        <li class="empty">Your questions and answers will be saved here.</li>
+      {% endfor %}
+    </ul>
+  </section>
 
-    <script src="{{ url_for('static', filename='js/research_assistant.js') }}"></script>
+  <section class="convo" aria-labelledby="convo-title">
+    <div class="convo-head">
+      <div>
+        <h1 id="convo-title">Ask a legal question</h1>
+        <p>In plain words, about Indian law. Answers take a few seconds.</p>
+      </div>
+    </div>
+    <div class="thread chat-messages" aria-live="polite">
+      <div class="message ai-message welcome">
+        <p>Ask about rent, cheques, notices, consumer rights, contracts or anything else you'd like explained. For example:</p>
+        <div class="starters">
+          <button type="button" class="starter">How long do I have to send a cheque bounce notice?</button>
+          <button type="button" class="starter">Can my landlord keep the whole security deposit?</button>
+          <button type="button" class="starter">Is a WhatsApp message valid legal notice?</button>
+        </div>
+      </div>
+    </div>
+    <form class="composer" id="chat-form">
+      <label class="sr-only" for="user-input">Your question</label>
+      <textarea id="user-input" class="input-field" maxlength="500" rows="3" placeholder="Type your question" aria-describedby="ask-limit"></textarea>
+      <div class="composer-bar"><span id="ask-limit"><span id="ask-count">0</span> of 500 characters · Enter to send, Shift+Enter for a new line</span><button class="btn btn-primary send-button" type="submit" id="send-button" disabled>Send</button></div>
+    </form>
+  </section>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2024 LawSage. All rights reserved.</p>
-    </footer>
-
-</body>
-</html>
+  <aside class="details" aria-label="About the answers">
+    <div>
+      <h3>About the answers</h3>
+      <dl class="kv">
+        <dt>Model</dt><dd id="model-name">TinyLlama 1.1B Chat</dd>
+        <dt>Runs on</dt><dd>LawSage's server</dd>
+        <dt>Question limit</dt><dd>500 characters</dd>
+        <dt>Saved to</dt><dd>Your history only</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Have a document?</h3>
+      <a class="linkcard" href="{{ url_for('summary') }}"><b>Summarize a PDF</b><span>Get a plain-English summary, key clauses and dates.</span></a>
+    </div>
+    <p class="note">This is general legal information, not legal advice. For your own case, speak to an advocate.</p>
+  </aside>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/research_assistant.js') }}"></script>
+{% endblock %}

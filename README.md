@@ -1,7 +1,7 @@
 # **LawSage.AI**
 **AI-assisted legal Q&A and document summarization**
 
-![LawSage.AI Banner](frontend/static/assets/banner.png)
+![LawSage home page](docs/screenshots/home.jpg)
 
 LawSage.AI is a Flask web app that helps people understand legal material. You can:
 
@@ -12,11 +12,15 @@ Every user has an account, and their chat history is saved.
 
 > LawSage.AI provides general legal information, not legal advice.
 
-![LawSage.AI screenshot 1](frontend/static/assets/ss1.png)
+**Legal chat:** your saved questions, the open answer, and which model answered.
 
-![LawSage.AI screenshot 2](frontend/static/assets/ss2.png)
+![Legal chat](docs/screenshots/chat.jpg)
 
-![LawSage.AI screenshot 3](frontend/static/assets/ss3.png)
+**Document summary:** the summary, facts found in the document, key clauses, a timeline of every date, and the original text page by page.
+
+![Document summary](docs/screenshots/summary.jpg)
+
+The answer and summary text in these screenshots are sample text; the screenshots were taken with the models switched off. The document is `sample_documents/04_legal_notice_cheque_dishonour.pdf`.
 
 ---
 
@@ -27,8 +31,8 @@ Every user has an account, and their chat history is saved.
 | Legal Q&A chat | `/chat` sends your question to a Hugging Face causal LM with a legal-assistant system prompt. |
 | Document summarization | `/summary` extracts the PDF text and summarizes it in 1,024-token chunks with [`nsi319/legal-pegasus`](https://huggingface.co/nsi319/legal-pegasus). |
 | PDF extraction and OCR | pdfminer and pdfplumber read text and tables. Images inside a PDF go through Tesseract OCR (`pytesseract`). |
-| Key clauses and timeline | The summary page pulls key sentences and dates out of the summary (`summarization.js`). |
-| Accounts and chat history | Flask-Login sessions. Passwords are stored as salted hashes, and every Q&A pair is saved per user and listed under **Your Chats**. |
+| Key clauses, facts and timeline | The summary page picks out key sentences, rupee amounts, sections cited and every date in the document (`summarization.js`), and shows the original text page by page. |
+| Accounts and chat history | Flask-Login sessions. Passwords are stored as salted hashes, and every Q&A pair is saved per user and listed under **Your questions**. |
 | Model benchmarking | `backend/test_model_speed.py` times each chat model on the same prompt. |
 
 **Not exposed in the UI yet:** `services/simplification/simplifier_service.py` simplifies legal language with [`MikaSie/LegalBERT_BART_fixed_V1`](https://huggingface.co/MikaSie/LegalBERT_BART_fixed_V1), but no route uses it.
@@ -49,6 +53,12 @@ Every user has an account, and their chat history is saved.
 `USE_FAST_CHAT_MODEL=false` switches chat to the original Phi-3.5 pipeline. Phi-3.5 is only loaded when this is set. Run `python backend/test_model_speed.py` to compare response times on your hardware. See [backend/README_CHAT_MODELS.md](backend/README_CHAT_MODELS.md) for details.
 
 The first run downloads the models from Hugging Face. That's a few GB for TinyLlama plus Legal-Pegasus, and about 7.6 GB more for Phi-3.5 if enabled.
+
+## Design
+
+The home page is built around the stamp paper Indian agreements are printed on: it opens the headline "Read the paper first". The app pages (chat, summary, sign-in) share one quiet layout: a sidebar, white cards on a blue-grey ground, navy for actions, and a single blue for dates on the timeline. Type is Zodiak for headings and Hanken Grotesk for text, loaded from Fontshare and Google Fonts.
+
+Photographs come from Wikimedia Commons under CC0, public-domain or CC BY-SA 4.0 licences; see [frontend/static/assets/photos/CREDITS.md](frontend/static/assets/photos/CREDITS.md).
 
 ## Architecture
 
@@ -82,8 +92,8 @@ LawSage.AI/
 │   ├── migrations/                 # SQL fixes for older MySQL databases
 │   └── utils/
 ├── frontend/
-│   ├── templates/                  # Jinja pages: index, login, signup, chat, summary
-│   └── static/                     # CSS, JS, images
+│   ├── templates/                  # Jinja pages: index, login, signup, chat, summary (+ app_base, auth_base layouts)
+│   └── static/                     # site.css (home), app.css (app pages), JS, photos with CREDITS.md
 ├── sample_documents/               # fictional legal PDFs for testing summarization
 ├── tests/
 ├── sqlscript.sql

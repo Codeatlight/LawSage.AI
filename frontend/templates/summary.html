@@ -1,113 +1,93 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document Summarizer - Lawsage AI</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/summary.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Neue+Haas+Grotesk+Display:wght@400;500;700&display=swap" rel="stylesheet">
-</head>
-<body>
-    <!-- Header -->
-    <header>
-        <div class="logo">
-            <a href="{{ url_for('home') }}" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
-                <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="Lawsage AI Logo">
-                <span class="logo-text">Lawsage AI</span>
-            </a>
-        </div>
-        <div class="header-right">
-            <img src="{{ url_for('static', filename='assets/user.png') }}" alt="User Icon" class="user-icon">
-            <button class="logout-btn" onclick="window.location.href='{{ url_for('logout') }}'">Logout</button>
-        </div>
-    </header>
+{% extends 'app_base.html' %}
+{% set active = 'summary' %}
+{% block title %}{% if extracted_text %}Summary{% else %}Summarize a PDF{% endif %}{% endblock %}
+{% block content %}
+<main class="canvas">
+{% if not extracted_text %}
+  <div class="title-row">
+    <div>
+      <h1>Summarize a legal PDF</h1>
+      <p class="meta">Agreements, notices, orders and judgments. You get a plain-English summary, the key clauses and every date.</p>
+    </div>
+  </div>
 
-    <!-- Main Section -->
-    <main class="main-container">
-        {% if not extracted_text %}
-        <!-- Upload Section (shown when no document is uploaded) -->
-        <section class="upload-section">
-            <h1>Upload Your Legal Document</h1>
-            <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" class="upload-form" id="upload-form">
-                <div class="upload-area" id="upload-area">
-                    <div class="upload-icon">📄</div>
-                    <p class="upload-text">Drag & Drop a Legal PDF Here</p>
-                    <input type="file" name="file" accept=".pdf" required class="file-input" id="file-input">
-                    <label for="file-input" class="file-label">Choose File</label>
-                    <p class="file-name" id="file-name" style="display: none; margin-top: 10px; color: #d4af37;"></p>
-                </div>
-                <button class="upload-btn" type="submit" id="upload-submit-btn">Upload</button>
-            </form>
-            {% if error %}
-                <div class="error-message">
-                    <p>{{ error }}</p>
-                </div>
-            {% endif %}
-        </section>
-        {% else %}
-        <!-- Document Analysis Section -->
-        <section class="document-analysis">
-            <!-- Left Panel: Document Viewer -->
-            <div class="document-viewer">
-                <div class="document-header">
-                    <h2 id="document-title">Legal Document</h2>
-                </div>
-                <div class="document-content">
-                    <div class="document-text" id="document-text">
-                        {{ extracted_text }}
-                    </div>
-                </div>
-                <div class="document-pagination">
-                    <button class="page-btn" id="prev-page">←</button>
-                    <span class="page-info">Page <span id="current-page">1</span> of <span id="total-pages">1</span></span>
-                    <button class="page-btn" id="next-page">→</button>
-                </div>
-            </div>
+  <section class="card span-8 upload-card" aria-labelledby="up-h">
+    <h2 id="up-h">Upload a document</h2>
+    <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" class="upload-form" id="upload-form">
+      <label class="drop" id="upload-area" for="file-input">
+        <svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5zM8 11V6.5M6 8.5l2-2 2 2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="drop-main">Drop a PDF here, or <u>choose a file</u></span>
+        <span class="drop-sub" id="file-help">PDF only, up to 10 MB</span>
+        <span class="file-name" id="file-name" hidden></span>
+        <input type="file" name="file" accept=".pdf,application/pdf" required class="file-input sr-only" id="file-input" aria-describedby="file-help">
+      </label>
+      {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+      <div class="upload-bar">
+        <span class="meta" id="upload-status" aria-live="polite"></span>
+        <button class="btn btn-primary" type="submit" id="upload-submit-btn">Summarize</button>
+      </div>
+    </form>
+  </section>
 
-            <!-- Right Panel: AI Summary -->
-            <div class="ai-summary-panel">
-                <div class="summary-header">
-                    <h2>AI Summary</h2>
-                </div>
-                <div class="summary-tabs">
-                    <button class="tab-btn active" data-tab="executive">Executive Summary</button>
-                    <button class="tab-btn" data-tab="clauses">Key Clauses</button>
-                    <button class="tab-btn" data-tab="timeline">Timeline</button>
-                </div>
-                <div class="summary-content">
-                    <div class="tab-content active" id="executive-content">
-                        <p id="summary-text">{{ summary_text }}</p>
-                    </div>
-                    <div class="tab-content" id="clauses-content">
-                        <ul id="key-clauses-list">
-                            <!-- Key clauses will be populated here -->
-                        </ul>
-                    </div>
-                    <div class="tab-content" id="timeline-content">
-                        <div id="timeline-items">
-                            <!-- Timeline items will be populated here -->
-                        </div>
-                    </div>
-                </div>
-                <div class="summary-actions">
-                    <button class="action-btn download-btn" id="download-btn">
-                        <span class="btn-icon">⬇</span> Download Summary
-                    </button>
-                    <button class="action-btn share-btn" id="share-btn">
-                        <span class="btn-icon">🔗</span> Share
-                    </button>
-                    <button class="action-btn chat-btn" id="chat-btn" onclick="window.location.href='{{ url_for('chat') }}'">
-                        <span class="btn-icon">💬</span> Ask Chatbot
-                    </button>
-                    <button class="action-btn upload-new-btn" id="upload-new-btn" onclick="window.location.href='{{ url_for('summary') }}'">
-                        <span class="btn-icon">📄</span> Another Upload
-                    </button>
-                </div>
-            </div>
-        </section>
-        {% endif %}
-    </main>
+  <section class="card span-4" aria-labelledby="what-h">
+    <h2 id="what-h">What happens to it</h2>
+    <ol class="clauses steps-list">
+      <li><span>Read</span>Text and tables are extracted; scanned pages go through OCR.</li>
+      <li><span>Delete</span>The file is removed as soon as its text is read.</li>
+      <li><span>Summarize</span>Legal-Pegasus writes the summary. Long documents take a minute or more.</li>
+    </ol>
+    <p class="caveat">Try one of the <a href="https://github.com/Codeatlight/LawSage.AI/tree/main/sample_documents">sample documents</a> if you don't have one to hand.</p>
+  </section>
+{% else %}
+  <div class="title-row">
+    <div>
+      <h1 id="document-title">Your document</h1>
+      <p class="meta" id="doc-meta">The file was deleted after reading.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-secondary" id="chat-btn" href="{{ url_for('chat') }}">Ask a question</a>
+      <button class="btn btn-secondary" id="share-btn" type="button">Copy summary</button>
+      <a class="btn btn-secondary" id="upload-new-btn" href="{{ url_for('summary') }}">Upload another</a>
+      <button class="btn btn-primary" id="download-btn" type="button">Download summary</button>
+    </div>
+  </div>
 
-    <script src="{{ url_for('static', filename='js/summarization.js') }}"></script>
-</body>
-</html>
+  <section class="card span-8" aria-labelledby="sum-h">
+    <h2 id="sum-h">Summary <small>Legal-Pegasus</small></h2>
+    <p class="summary-text" id="summary-text">{{ summary_text }}</p>
+    <p class="caveat">Check amounts, courts and dates against the document: the summary model was trained on US filings.</p>
+  </section>
+
+  <section class="card span-4" aria-labelledby="facts-h">
+    <h2 id="facts-h">In the document</h2>
+    <dl class="kv" id="doc-facts">
+      <dt>Pages</dt><dd id="fact-pages">–</dd>
+      <dt>Words</dt><dd id="fact-words">–</dd>
+      <dt>Amounts in rupees</dt><dd id="fact-amounts">–</dd>
+      <dt>Dates</dt><dd id="fact-dates">–</dd>
+      <dt>Sections cited</dt><dd id="fact-sections">–</dd>
+    </dl>
+  </section>
+
+  <section class="card span-7" aria-labelledby="cl-h">
+    <h2 id="cl-h">Key clauses <small id="clause-count"></small></h2>
+    <ul class="clauses" id="key-clauses-list"></ul>
+  </section>
+
+  <section class="card span-5" aria-labelledby="tl-h">
+    <h2 id="tl-h">Timeline <small>dates found in the document</small></h2>
+    <ol class="vtl" id="timeline-items"></ol>
+  </section>
+
+  <section class="card span-12" aria-labelledby="doc-h">
+    <h2 id="doc-h">Original text
+      <span class="pager"><button class="btn btn-text" id="prev-page" type="button" aria-label="Previous page">Previous</button>Page <span id="current-page">1</span> of <span id="total-pages">1</span><button class="btn btn-text" id="next-page" type="button" aria-label="Next page">Next</button></span>
+    </h2>
+    <div class="doc" id="document-text" tabindex="0">{{ extracted_text }}</div>
+  </section>
+{% endif %}
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/summarization.js') }}"></script>
+{% endblock %}

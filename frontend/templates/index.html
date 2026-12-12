@@ -1,177 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LawSage AI - Your Legal Ally</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Neue+Haas+Grotesk+Display:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LawSage — Read Indian legal documents in plain English</title>
+<meta name="description" content="LawSage summarizes Indian legal PDFs in plain English and answers legal questions, using open models on its own server.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@100,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
 </head>
 <body>
-    <!-- Header Section -->
-    <header>
-        <div class="logo">
-            <a href="{{ url_for('home') }}" style="display: flex; align-items: center; text-decoration: none;">
-                <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="LawSage Logo">
-                <span class="logo-text">LawSage AI</span>
-            </a>
-        </div>
-        <nav>
-            <ul>
-                <li><a href="{{ url_for('chat') }}">Legal Chat</a></li>
-                <li><a href="{{ url_for('summary') }}">Summarize</a></li>
-                <li><a href="https://github.com/Codeatlight/LawSage.AI" target="_blank" rel="noopener">GitHub</a></li>
-                {% if current_user.is_authenticated %}
-                    <li><a href="{{ url_for('logout') }}" class="sign-in">Logout</a></li>
-                {% else %}
-                    <li><a href="{{ url_for('login') }}" class="sign-in">Sign In</a></li>
-                    <li><a href="{{ url_for('signup') }}" class="register">Register</a></li>
-                {% endif %}
-            </ul>
-        </nav>
-    </header>
+<a class="skip" href="#main">Skip to content</a>
 
-    <!-- Hero Section -->
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <h1>Ask LawSage Anything</h1>
-                <p class="hero-subtitle">Trust Your Law Buddy</p>
-                <p class="hero-description">Ask legal questions and get plain-language summaries of legal documents, powered by open-source language models</p>
-                <div class="hero-actions">
-                    <button type="button" class="hero-btn primary" onclick="location.href='{{ url_for('chat') }}'">
-                        <i class="fas fa-comments"></i> Start Chatting
-                    </button>
-                    <button type="button" class="hero-btn secondary" onclick="location.href='{{ url_for('summary') }}'">
-                        <i class="fas fa-file-alt"></i> Summarize Document
-                    </button>
-                </div>
-            </div>
-        </section>
+<header class="nav">
+  <a class="wordmark" href="{{ url_for('home') }}">LawSage</a>
+  <nav aria-label="Main">
+    <a href="{{ url_for('chat') }}">Ask</a>
+    <a href="{{ url_for('summary') }}">Summarize</a>
+    <a href="#faq">Questions</a>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('logout') }}">Log out</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Sign in</a>
+    {% endif %}
+  </nav>
+</header>
 
-        <!-- Features Section -->
-        <section class="features">
-            <div class="section-header">
-                <h2>What LawSage can do</h2>
-                <p class="section-description">LawSage pairs instruction-tuned language models for legal Q&amp;A with Legal-Pegasus, a summarization model fine-tuned on legal text.</p>
-            </div>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="sentence">
+      <span class="word">Read</span>
+      <span class="strip reveal-shutter" role="img" aria-label="the paper">
+        <img src="{{ url_for('static', filename='assets/photos/stamp-paper.jpg') }}" width="1920" height="702" alt="">
+      </span>
+      <span class="word">first</span>
+    </h1>
+    <a class="btn btn-accent hero-action" href="{{ url_for('summary') }}">Summarize a PDF</a>
+    <p class="hero-sub">LawSage turns Indian legal documents into plain-English summaries and answers your legal questions, using open models on its own server.</p>
+  </section>
 
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-comments"></i>
-                    </div>
-                    <h3>Legal Q&amp;A Chat</h3>
-                    <p>Ask questions about Indian law and get answers from a locally run LLM (TinyLlama by default).</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-file-alt"></i>
-                    </div>
-                    <h3>Document Summarization</h3>
-                    <p>Upload a PDF and get a concise summary of the whole document.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-file-pdf"></i>
-                    </div>
-                    <h3>PDF Extraction &amp; OCR</h3>
-                    <p>Text and tables are extracted from PDFs, with Tesseract OCR for scanned images.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-history"></i>
-                    </div>
-                    <h3>Chat History</h3>
-                    <p>Your questions and answers are saved to your account.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-tachometer-alt"></i>
-                    </div>
-                    <h3>Model Benchmarking</h3>
-                    <p>Switch between TinyLlama, GPT-2, DistilGPT-2 and Phi-3.5 and compare response times.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fab fa-github"></i>
-                    </div>
-                    <h3>Open Source</h3>
-                    <p>MIT-licensed code, available on GitHub.</p>
-                </div>
-            </div>
-        </section>
+  <figure class="band">
+    <img class="band-img" src="{{ url_for('static', filename='assets/photos/stamp-paper.jpg') }}" width="1920" height="702" alt="Header of a Twelve Annas stamp paper from British India, engraved in blue with the Queen's portrait in the centre" loading="lazy">
+    <figcaption>Stamp paper, the paper Indian agreements have been written on since the 1800s. This one is a Twelve Annas sheet from British India.</figcaption>
+  </figure>
 
-        <!-- Summarization Section -->
-        <section class="summarization">
-            <div class="summarization-content">
-                <div class="summarization-icon">
-                    <i class="fas fa-file-contract"></i>
-                </div>
-                <h2>Well! It's not what we only offer.</h2>
-                <h3>Try our Legal Document Summarization</h3>
-                <p>Legal documents are often lengthy, complex, and filled with jargon that makes them inaccessible to non-experts. We have a solution: upload your document and get its summary in simple words.</p>
-                <button class="summarize-btn" onclick="location.href='{{ url_for('summary') }}'">
-                    <i class="fas fa-upload"></i> Legal Document Summarization
-                </button>
-            </div>
-        </section>
+  <section class="ask" aria-labelledby="ask-title">
+    <h2 id="ask-title" class="section-title">Ask in your own words</h2>
+    <form class="ask-form" action="{{ url_for('chat') }}" method="get" data-ui>
+      <label class="sr-only" for="q">Your legal question</label>
+      <div class="ask-line">
+        <input id="q" name="q" class="ask-input" value="Can a bounced cheque mean jail?" maxlength="500" autocomplete="off" aria-describedby="q-help">
+      </div>
+      <div class="ask-answer">
+        <p class="ask-count" id="q-help"><span id="q-count">31</span> of 500 characters</p>
+        <p class="ask-route">Answered by TinyLlama 1.1B on LawSage's own server. Your question is saved to your history and nowhere else.</p>
+        <button class="btn btn-ink" type="submit">Ask LawSage</button>
+      </div>
+      <div class="ask-examples" role="group" aria-label="Example questions">
+        <button type="button" class="example">How long do I have to send a cheque bounce notice?</button>
+        <button type="button" class="example">Can my landlord keep the whole deposit?</button>
+        <button type="button" class="example">Is a WhatsApp message valid legal notice?</button>
+      </div>
+    </form>
+  </section>
 
-        <!-- Key Features Section -->
-        <section class="key-features">
-            <h2>Why Choose LawSage AI?</h2>
-            <div class="key-features-grid">
-                <div class="key-feature-item">
-                    <div class="key-feature-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3>Account-Based Access</h3>
-                    <p>Chat and summarization sit behind a login, and passwords are stored as salted hashes</p>
-                </div>
-                <div class="key-feature-item">
-                    <div class="key-feature-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h3>Legal-Domain Models</h3>
-                    <p>Summaries come from Legal-Pegasus, a model fine-tuned on legal documents</p>
-                </div>
-                <div class="key-feature-item">
-                    <div class="key-feature-icon">
-                        <i class="fas fa-lightbulb"></i>
-                    </div>
-                    <h3>Quick Review</h3>
-                    <p>Key clauses and dates are pulled out of each summary for a fast read</p>
-                </div>
-            </div>
-        </section>
-    </main>
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title" class="section-title">From PDF to summary</h2>
+    <ol class="stages" data-ui>
+      <li class="stage s1" style="--grow:1"><span class="dur">A moment</span><span class="clause">First, the PDF arrives, up to 10&nbsp;MB.</span></li>
+      <li class="stage s2" style="--grow:2"><span class="dur">Seconds</span><span class="clause">Then every page is read: text, tables, and pictures through OCR.</span></li>
+      <li class="stage s3" style="--grow:6"><span class="dur">Most of the wait</span><span class="clause">Next, Legal-Pegasus summarizes it, 1,024 tokens at a time.</span></li>
+      <li class="stage s4" style="--grow:1"><span class="dur">Instant</span><span class="clause">Last, key clauses and every date are pulled out.</span></li>
+    </ol>
+    <div class="evidence">
+      <p class="statement">It reads paperwork as it arrives in India: stamped, tabled, sometimes scanned. Then the file is deleted.</p>
+      <figure class="evidence-fig">
+        <img src="{{ url_for('static', filename='assets/photos/court-fee-stamps.jpg') }}" width="1200" height="918" alt="Three purple Court Fee revenue stamps from India, around 1900, punched and overprinted in red" loading="lazy">
+        <figcaption>Court fee stamps, India, around 1900.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-    <!-- Footer Section -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-section">
-                <h3>Explore</h3>
-                <ul>
-                    <li><a href="{{ url_for('chat') }}">Legal Chat</a></li>
-                    <li><a href="{{ url_for('summary') }}">Legal Document Summarization</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h3>Project</h3>
-                <ul>
-                    <li><a href="https://github.com/Codeatlight/LawSage.AI" target="_blank" rel="noopener">Source code</a></li>
-                    <li><a href="https://github.com/Codeatlight/LawSage.AI/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="social-links">
-            <a href="https://github.com/Codeatlight/LawSage.AI" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-        </div>
-        <div class="footer-bottom">
-            <p>LawSage AI provides general legal information, not legal advice.</p>
-            <p>&copy; 2024 LawSage AI.</p>
-        </div>
-    </footer>
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="faq-title">Before you upload</h2>
+    <figure class="faq-fig">
+      <img src="{{ url_for('static', filename='assets/photos/supreme-court.jpg') }}" width="1200" height="748" alt="The Supreme Court of India in New Delhi, its central dome above red sandstone wings" loading="lazy">
+      <figcaption>Supreme Court of India, New Delhi.</figcaption>
+    </figure>
+    <div class="faq-list">
+      <details>
+        <summary>Is this legal advice?</summary>
+        <p>No. LawSage gives general legal information to help you understand a document or a question. For a decision that matters, speak to an advocate.</p>
+      </details>
+      <details>
+        <summary>What happens to my PDF?</summary>
+        <p>It is saved under a random name, read, and deleted straight away, whether or not reading succeeds. Only the summary is shown to you.</p>
+      </details>
+      <details>
+        <summary>Which models answer?</summary>
+        <p>Questions go to TinyLlama 1.1B. Summaries come from Legal-Pegasus, a model fine-tuned on legal text. Both run on LawSage's own server; nothing is sent to an outside AI service.</p>
+      </details>
+      <details>
+        <summary>Why can an answer take a while?</summary>
+        <p>The models run on an ordinary processor, not a graphics card, so a long document takes longer to summarize than a short question takes to answer.</p>
+      </details>
+      <details>
+        <summary>What can I upload?</summary>
+        <p>PDFs up to 10&nbsp;MB. Scanned pages and pictures inside the PDF are read with OCR. Questions can be up to 500 characters.</p>
+      </details>
+      <details>
+        <summary>Can I check the summary?</summary>
+        <p>Always. The original text sits beside the summary. Legal-Pegasus was trained on US filings, so it can drift into US terms; compare amounts, courts and dates with the document.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="choose" aria-labelledby="choose-title">
+    <h2 id="choose-title" class="choose-title"><span>Ask, or</span><span>summarize?</span></h2>
+    <div class="choose-mid">
+      <div class="choose-row">
+        <a class="btn btn-light" href="{{ url_for('chat') }}">Ask a question</a>
+        <span class="or">or</span>
+        <a class="btn btn-accent" href="{{ url_for('summary') }}">Summarize a PDF</a>
+      </div>
+      <p class="choose-note">{% if current_user.is_authenticated %}You're signed in as {{ current_user.username }}.{% else %}Both need a free account. <a href="{{ url_for('signup') }}">Create one</a>; your history stays yours.{% endif %}</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <div>
+      <p class="foot-invite">Read it before you sign it.</p>
+      <a class="btn btn-ink" href="{{ url_for('summary') }}">Upload a document</a>
+    </div>
+    <ul class="foot-links">
+      <li><a href="https://github.com/Codeatlight/LawSage.AI">Source on GitHub</a></li>
+      <li><a href="https://github.com/Codeatlight/LawSage.AI/blob/main/LICENSE">MIT licence</a></li>
+      <li><a href="https://github.com/Codeatlight/LawSage.AI/tree/main/sample_documents">Sample documents</a></li>
+    </ul>
+  </div>
+  <div class="foot-legal">
+    <p>General legal information, not legal advice. © 2026 LawSage.</p>
+    <p>Pictures: Twelve Annas stamp paper (CC0); court fee stamps (public domain); Supreme Court of India by Subhashish Panigrahi (CC BY-SA 4.0); via Wikimedia Commons.</p>
+  </div>
+  <p class="foot-name" aria-hidden="true">LawSage</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/site.js') }}"></script>
 </body>
 </html>

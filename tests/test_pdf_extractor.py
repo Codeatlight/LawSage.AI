@@ -13,6 +13,13 @@ def test_reads_every_page_in_order():
     assert text.index('Page 1 of 4') < text.index('Page 4 of 4')
 
 
+def test_page_breaks_are_marked_for_the_summary_page():
+    # The summary page splits the text on form feeds to show it page by page.
+    pages = extract_pdf_text(os.path.join(SAMPLES, '05_high_court_judgment.pdf')).split('\f')
+    assert len(pages) == 4
+    assert 'Page 1 of 4' in pages[0] and 'Page 4 of 4' in pages[3]
+
+
 def test_a_pdf_with_a_picture_does_not_crash(tmp_path):
     # A scanned page: the whole page is one image. Without Tesseract installed the
     # picture is skipped; with it, its text is read. Either way nothing crashes.

@@ -95,4 +95,5 @@ def extract_pdf_text(pdf_file):
                     page_content.append(figure_to_text(element, plumber_page))
 
             pages.append(''.join(page_content))
-    return '\n'.join(pages)
+    # A form feed marks each page break, so the summary page can show the text page by page.
+    return '\n\f'.join(pages)

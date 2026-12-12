@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} — LawSage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="auth">
+<main class="auth-main">
+  <a class="brand" href="{{ url_for('home') }}">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#1f2b4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v19M7 22h12M5 7h16M5 7l-3 7h6zM21 7l-3 7h6z"/></g></svg>
+    <b>LawSage</b>
+  </a>
+  <div class="auth-box">
+    {% block form %}{% endblock %}
+  </div>
+  <p class="auth-foot">General legal information, not legal advice.</p>
+</main>
+<figure class="auth-fig">
+  <img src="{{ url_for('static', filename='assets/photos/bombay-high-court.jpg') }}" width="1200" height="900" alt="The arched stone entrance of the Bombay High Court, seen from M. G. Road in Mumbai">
+  <figcaption>Bombay High Court, Mumbai. Photo: DesiBoy101, CC BY-SA 4.0, via Wikimedia Commons.</figcaption>
+</figure>
+</body>
+</html>
