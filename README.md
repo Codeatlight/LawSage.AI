@@ -178,6 +178,17 @@ sudo systemctl restart lawsage
 
 The service reads `GROQ_API_KEY` and `SECRET_KEY` from an environment file only root can read; [`deploy/lawsage.service`](deploy/lawsage.service) is an example unit.
 
+## Versions
+
+Each version is tagged, so the code can be browsed exactly as it was (on GitHub: **Tags**, or `git checkout v1.0`).
+
+| Version | What changed |
+|---------|--------------|
+| [v2.0](https://github.com/Codeatlight/LawSage.AI/tree/v2.0) | Answers and summaries from `gpt-oss-120b` on Groq instead of models on the server's CPU; a fact check of every summary against its document; accuracy tests in [`eval/`](eval/README.md). Correct answers on the test questions rose from 1/10 to 7–9/10, answers take about 1 s instead of 39 s, and the server needs about 100 MB instead of 6 GB. |
+| [v1.0](https://github.com/Codeatlight/LawSage.AI/tree/v1.0) | Models run on the server's own CPU: TinyLlama-1.1B for chat and Legal-Pegasus for summaries, on an Azure VM. Redesigned interface, accounts, OCR and 25 tests. |
+
+Next: answers grounded in the text of the Acts themselves, with every cited section checked against that text.
+
 ## License
 
 [MIT](LICENSE)
