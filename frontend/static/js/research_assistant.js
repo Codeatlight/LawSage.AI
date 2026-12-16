@@ -61,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!ok) throw new Error(data.error || 'Sorry, there was an error processing your request.');
                 pending.remove();
                 addMessage(data.response, 'ai');
+                if (data.model) document.getElementById('model-name').textContent = data.model;
                 addToList(message, data.response);
             })
             .catch((error) => {

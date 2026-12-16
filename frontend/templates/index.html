@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LawSage — Read Indian legal documents in plain English</title>
-<meta name="description" content="LawSage summarizes Indian legal PDFs in plain English and answers legal questions, using open models on its own server.">
+<meta name="description" content="LawSage summarizes Indian legal PDFs in plain English and answers legal questions, with an open language model and a check against the document.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com">
@@ -40,7 +40,7 @@
       <span class="word">first</span>
     </h1>
     <a class="btn btn-accent hero-action" href="{{ url_for('summary') }}">Summarize a PDF</a>
-    <p class="hero-sub">LawSage turns Indian legal documents into plain-English summaries and answers your legal questions, using open models on its own server.</p>
+    <p class="hero-sub">LawSage turns Indian legal documents into plain-English summaries and answers your legal questions, and checks every amount and date in a summary against the document.</p>
   </section>
 
   <figure class="band">
@@ -72,9 +72,9 @@
     <h2 id="how-title" class="section-title">From PDF to summary</h2>
     <ol class="stages" data-ui>
       <li class="stage s1" style="--grow:1"><span class="dur">A moment</span><span class="clause">First, the PDF arrives, up to 10&nbsp;MB.</span></li>
-      <li class="stage s2" style="--grow:2"><span class="dur">Seconds</span><span class="clause">Then every page is read: text, tables, and pictures through OCR.</span></li>
-      <li class="stage s3" style="--grow:6"><span class="dur">Most of the wait</span><span class="clause">Next, Legal-Pegasus summarizes it, 1,024 tokens at a time.</span></li>
-      <li class="stage s4" style="--grow:1"><span class="dur">Instant</span><span class="clause">Last, key clauses and every date are pulled out.</span></li>
+      <li class="stage s2" style="--grow:3"><span class="dur">Seconds</span><span class="clause">Then every page is read: text, tables, and pictures through OCR.</span></li>
+      <li class="stage s3" style="--grow:3"><span class="dur">A few seconds</span><span class="clause">Next, a language model summarizes the text.</span></li>
+      <li class="stage s4" style="--grow:1"><span class="dur">Instant</span><span class="clause">Last, its facts are checked and every date is pulled out.</span></li>
     </ol>
     <div class="evidence">
       <p class="statement">It reads paperwork as it arrives in India: stamped, tabled, sometimes scanned. Then the file is deleted.</p>
@@ -98,15 +98,15 @@
       </details>
       <details>
         <summary>What happens to my PDF?</summary>
-        <p>It is saved under a random name, read, and deleted straight away, whether or not reading succeeds. Only the summary is shown to you.</p>
+        <p>It is saved under a random name, read, and deleted straight away, whether or not reading succeeds. Its text is sent to Groq, the AI service that writes the summary; the file itself never leaves LawSage.</p>
       </details>
       <details>
         <summary>Which models answer?</summary>
-        <p>Questions go to TinyLlama 1.1B. Summaries come from Legal-Pegasus, a model fine-tuned on legal text. Both run on LawSage's own server; nothing is sent to an outside AI service.</p>
+        <p>Questions and summaries go to gpt-oss-120b, an open model from OpenAI, run by Groq. It is told to answer for Indian law, name the Act and section, and say when it is unsure.</p>
       </details>
       <details>
-        <summary>Why can an answer take a while?</summary>
-        <p>The models run on an ordinary processor, not a graphics card, so a long document takes longer to summarize than a short question takes to answer.</p>
+        <summary>Can the answers be wrong?</summary>
+        <p>Yes. Language models can state things confidently that are not true. Treat an answer as a starting point, check the section it names, and speak to an advocate about your own case.</p>
       </details>
       <details>
         <summary>What can I upload?</summary>
@@ -114,7 +114,7 @@
       </details>
       <details>
         <summary>Can I check the summary?</summary>
-        <p>Always. The original text sits beside the summary. Legal-Pegasus was trained on US filings, so it can drift into US terms; compare amounts, courts and dates with the document.</p>
+        <p>Always. The original text sits beside the summary, and LawSage checks every amount, date, section and court the summary names against the document. Anything it cannot find is listed under the summary.</p>
       </details>
     </div>
   </section>

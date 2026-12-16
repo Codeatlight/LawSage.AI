@@ -5,22 +5,18 @@
 
 LawSage.AI is a Flask web app that helps people understand legal material. You can:
 
-- **Chat** with a legal assistant about Indian law, answered by a locally run language model.
-- **Upload a legal PDF** and get a concise summary of the whole document from Legal-Pegasus, a summarization model fine-tuned on legal text.
+- **Ask questions** about Indian law and get an answer in about a second, naming the Act it comes from.
+- **Upload a legal PDF** and get a plain-English summary, with every amount, date, section, Act and court in it checked against the document.
 
-Every user has an account, and their chat history is saved.
+Answers and summaries come from `gpt-oss-120b`, an open-weight model, served by [Groq](https://groq.com). Every user has an account, and their questions are saved.
 
 > LawSage.AI provides general legal information, not legal advice.
-
-**Legal chat:** your saved questions, the open answer, and which model answered.
-
-![Legal chat](docs/screenshots/chat.jpg)
 
 **Document summary:** the summary, facts found in the document, key clauses, a timeline of every date, and the original text page by page.
 
 ![Document summary](docs/screenshots/summary.jpg)
 
-The answer and summary text in these screenshots are sample text; the screenshots were taken with the models switched off. The document is `sample_documents/04_legal_notice_cheque_dishonour.pdf`.
+The summary is real output, written by the fallback model (`gpt-oss-20b`) and checked against the document. The document is `sample_documents/04_legal_notice_cheque_dishonour.pdf`.
 
 ---
 
@@ -28,31 +24,29 @@ The answer and summary text in these screenshots are sample text; the screenshot
 
 | Feature | How it works |
 |---------|--------------|
-| Legal Q&A chat | `/chat` sends your question to a Hugging Face causal LM with a legal-assistant system prompt. |
-| Document summarization | `/summary` extracts the PDF text and summarizes it in 1,024-token chunks with [`nsi319/legal-pegasus`](https://huggingface.co/nsi319/legal-pegasus). |
+| Legal Q&A chat | `/chat` sends the question to the model with instructions to answer for Indian law, name the Act, give a section number only when certain, and say when it is unsure (`services/chat.py`). |
+| Document summarization | `/upload` extracts the PDF text and asks the model for a summary that uses only facts from the document. Long documents are summarized in parts and combined (`services/summarization/summarizer_service.py`). |
+| Fact check | Every amount, currency, date, section, Act and court in a summary is looked up in the document (`services/fact_check.py`). If any is missing, the model rewrites the summary once; anything still missing is listed under the summary. |
 | PDF extraction and OCR | pdfminer and pdfplumber read text and tables. Images inside a PDF go through Tesseract OCR (`pytesseract`). |
 | Key clauses, facts and timeline | The summary page picks out key sentences, rupee amounts, sections cited and every date in the document (`summarization.js`), and shows the original text page by page. |
-| Accounts and chat history | Flask-Login sessions. Passwords are stored as salted hashes, and every Q&A pair is saved per user and listed under **Your questions**. |
-| Model benchmarking | `backend/test_model_speed.py` times each chat model on the same prompt. |
+| Accounts and history | Flask-Login sessions. Passwords are stored as salted hashes, and every question and answer is saved per user under **Your questions**. |
+| Clear failures | If the model can't answer (rate limit, rejected key, retired model, no connection), the page says which. Groq's free tier allows 100 requests a day per model. When that is used up, summaries move to a smaller fallback model (still fact-checked); chat says the limit is reached rather than give a less reliable answer. |
 
-**Not exposed in the UI yet:** `services/simplification/simplifier_service.py` simplifies legal language with [`MikaSie/LegalBERT_BART_fixed_V1`](https://huggingface.co/MikaSie/LegalBERT_BART_fixed_V1), but no route uses it.
+## Accuracy: before and after
 
-## Models
+LawSage first ran its own models on the server's CPU: TinyLlama-1.1B for chat and Legal-Pegasus for summaries. [`eval/`](eval/README.md) measures both versions on the same tests.
 
-**Summarization:** [`nsi319/legal-pegasus`](https://huggingface.co/nsi319/legal-pegasus) is fine-tuned on US SEC litigation releases. It summarizes Indian documents fluently, but can drift into US framing, for example turning rupee amounts into dollars or naming the wrong court. Check the summary against the document.
+| | Local models (before) | Hosted model (now) |
+|---|---|---|
+| Correct answers to 10 Indian-law questions with known answers | 1 / 10 (TinyLlama-1.1B) | 7 to 9 / 10, varying between runs (gpt-oss-120b) |
+| Time per answer (median) | 39 s on a 16-thread laptop, about 70 s on the Azure VM | about 1 s; up to 7 s when Groq is busy |
+| Summaries of the 5 sample documents with made-up content (read by hand) | 5 / 5 (Legal-Pegasus) | 0 / 5 |
+| Made-up facts the fact check finds in those summaries | 6, in 3 summaries | 0 |
+| Memory used on the server | about 6 GB | about 100 MB |
 
-**Chat:** the project started with **Microsoft Phi-3.5-mini-instruct** (3.8B parameters) for chat. On CPU it was too slow for interactive use, so chat now defaults to **TinyLlama-1.1B-Chat**, a LLaMA-architecture model. Smaller models are available for even faster answers.
+Examples of what the local models got wrong: TinyLlama said a cheque bounce notice is due in 90 days (it is 30) and that a contract signed by a minor is valid (it is void). Legal-Pegasus, trained on US filings, turned a Rs 2,45,000 cheque into "over two million dollars" and invented a referral to the High Court of Rajasthan.
 
-| `CHAT_MODEL` | Model | Notes |
-|--------------|-------|-------|
-| `tinyllama` (default) | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | Best balance of speed and quality |
-| `gpt2` | `gpt2` | Faster, basic answers |
-| `distilgpt2` | `distilgpt2` | Fastest, basic answers |
-| `phi3` | `microsoft/Phi-3.5-mini-instruct` | Highest quality, slowest |
-
-`USE_FAST_CHAT_MODEL=false` switches chat to the original Phi-3.5 pipeline. Phi-3.5 is only loaded when this is set. Run `python backend/test_model_speed.py` to compare response times on your hardware. See [backend/README_CHAT_MODELS.md](backend/README_CHAT_MODELS.md) for details.
-
-The first run downloads the models from Hugging Face. That's a few GB for TinyLlama plus Legal-Pegasus, and about 7.6 GB more for Phi-3.5 if enabled.
+**What still goes wrong.** Chat answers still sometimes give a wrong section number or name an Act that does not exist, and the same question can get a right answer once and a wrong one the next time. The cheque-bounce questions were the least reliable. The next step is to give the model the text of the Acts themselves and check every section it cites against that text. The fact check only covers amounts, currencies, dates, sections, Acts and courts: a summary that misstates who did what, with no wrong number in it, passes. Always check answers against the Act and the document.
 
 ## Design
 
@@ -68,11 +62,12 @@ Browser (HTML / CSS / JS templates)
         v
 Flask app (backend/app.py) -- Flask-Login, SQLAlchemy --> SQLite (default) or MySQL
         |
-        +-- /chat, /api/chat --> models/fast_chat_model.py (TinyLlama / GPT-2 / DistilGPT-2 / Phi-3.5)
-        |                      or models/legal_research_model.py (Phi-3.5, if USE_FAST_CHAT_MODEL=false)
-        |
-        +-- /upload ---------> services/document_processing/pdf_extractor.py (pdfminer, pdfplumber, Tesseract)
-                               --> services/summarization/summarizer_service.py (Legal-Pegasus)
+        +-- /chat, /api/chat --> services/chat.py --------------------+
+        |                                                            +--> services/llm.py --> Groq API (gpt-oss-120b, fallback gpt-oss-20b)
+        +-- /upload ---------> services/document_processing/        |
+                               pdf_extractor.py (pdfminer, pdfplumber, Tesseract)
+                               --> services/summarization/summarizer_service.py --+
+                               --> services/fact_check.py (summary vs document)
 ```
 
 ## Project structure
@@ -82,18 +77,18 @@ LawSage.AI/
 ├── backend/
 │   ├── app.py                      # Flask app, routes, DB models
 │   ├── requirements.txt
-│   ├── test_model_speed.py         # chat-model latency benchmark
-│   ├── models/                     # chat models (fast models + Phi-3.5)
+│   ├── .env.example                # copy to .env and add your Groq key
 │   ├── services/
-│   │   ├── document_processing/    # PDF text, table and OCR extraction
-│   │   ├── summarization/          # Legal-Pegasus summarizer
-│   │   ├── simplification/         # LegalBERT-BART simplifier (not wired to the UI yet)
-│   │   └── research_assistant/
-│   ├── migrations/                 # SQL fixes for older MySQL databases
-│   └── utils/
+│   │   ├── llm.py                  # Groq client: model choice, fallback, clear errors
+│   │   ├── chat.py                 # legal Q&A instructions
+│   │   ├── fact_check.py           # checks a summary against its document
+│   │   ├── summarization/          # document summaries
+│   │   └── document_processing/    # PDF text, table and OCR extraction
+│   └── migrations/                 # SQL fixes for older MySQL databases
 ├── frontend/
 │   ├── templates/                  # Jinja pages: index, login, signup, chat, summary (+ app_base, auth_base layouts)
 │   └── static/                     # site.css (home), app.css (app pages), JS, photos with CREDITS.md
+├── eval/                           # accuracy test: questions, runner, results
 ├── sample_documents/               # fictional legal PDFs for testing summarization
 ├── tests/
 ├── sqlscript.sql
@@ -103,8 +98,8 @@ LawSage.AI/
 ## Local setup
 
 **Prerequisites**
-- Python 3.11
-- About 8 GB of free RAM for the default models (TinyLlama + Legal-Pegasus on CPU). Phi-3.5 needs considerably more.
+- Python 3.11 (3.10 works)
+- A free Groq API key from [console.groq.com](https://console.groq.com/keys)
 - Optional: [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki), only for scanned or image-based PDFs. Text-based PDFs work without it.
 - Optional: MySQL. By default the app uses a local SQLite file (`instance/lawsage.db`), so no database setup is needed.
 
@@ -115,7 +110,7 @@ cd LawSage.AI\backend
 python -m venv env
 .\env\Scripts\Activate.ps1
 pip install -r requirements.txt
-$env:SECRET_KEY = "change-me-to-a-long-random-string"
+Copy-Item .env.example .env        # then put your Groq key in .env
 python app.py
 ```
 
@@ -126,13 +121,13 @@ cd LawSage.AI/backend
 python -m venv env
 source env/bin/activate
 pip install -r requirements.txt
-export SECRET_KEY="change-me-to-a-long-random-string"
+cp .env.example .env               # then put your Groq key in .env
 python app.py
 ```
 
 `python app.py` serves the app with [Waitress](https://docs.pylonsproject.org/projects/waitress/), a production server, on port 5000. For development with Flask's debugger and tracebacks, set `FLASK_DEBUG=1`; it then listens only on `127.0.0.1`, because the debugger can run code.
 
-Open http://localhost:5000, register an account, then use **Legal Chat** or **Summarize**.
+Open http://localhost:5000, create an account, then use **Ask** or **Summarize**.
 To try summarization, upload any PDF from [`sample_documents/`](sample_documents/README.md).
 
 ### Configuration
@@ -141,13 +136,14 @@ To try summarization, upload any PDF from [`sample_documents/`](sample_documents
 |----------|---------|---------|
 | `SECRET_KEY` | random per run | Signs login sessions. Set it so users stay logged in across restarts. |
 | `DATABASE_URL` | `sqlite:///instance/lawsage.db` | SQLAlchemy URL, e.g. `mysql+pymysql://user:password@127.0.0.1:3306/lawsage` |
-| `USE_FAST_CHAT_MODEL` | `true` | `false` uses the Phi-3.5 pipeline for chat |
-| `CHAT_MODEL` | `tinyllama` | `tinyllama`, `gpt2`, `distilgpt2` or `phi3` |
+| `GROQ_API_KEY` | none | Required. Your Groq key; keep it in `backend/.env`, which is never committed. |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | Model for answers and summaries. Change it here if Groq retires the model. |
+| `GROQ_FALLBACK_MODEL` | `openai/gpt-oss-20b` | Writes summaries when the main model's daily limit is reached. |
 | `MAX_UPLOAD_MB` | `10` | Largest PDF accepted |
 | `HOST` / `PORT` | `0.0.0.0` / `5000` | Address the server listens on |
 | `FLASK_DEBUG` | unset | `1` runs Flask's debugger on `127.0.0.1` (never on a public server) |
 
-Uploaded PDFs are deleted as soon as their text is read, so no user's documents stay on the server.
+Uploaded PDFs are deleted as soon as their text is read, so no user's documents stay on the server. The extracted text is sent to Groq to write the summary.
 
 Tables are created automatically on first start. `sqlscript.sql` and `backend/migrations/` only apply to MySQL databases created by older versions of the app.
 
@@ -159,24 +155,28 @@ pip install pytest
 python -m pytest ..\tests -q
 ```
 
-The 24 tests run in a few seconds without downloading any model: the chat and summarization models are replaced by stubs. They cover signup and login (duplicate accounts, password rules, safe redirects after login, logout), chat (history, per-user privacy, prompt limits), uploads (every page read, files deleted afterwards, type and size limits) and the PDF extractor, including PDFs that contain pictures.
+The 42 tests run offline in a few seconds: the model is replaced by stubs. They cover signup and login (duplicate accounts, password rules, safe redirects after login, logout), chat (history, per-user privacy, prompt limits, error messages when the model fails), uploads (every page read, files deleted afterwards, type and size limits), the PDF extractor, the fact check, the summary rewrite and the fallback model.
+
+To measure accuracy against the real model (uses about 15 requests of your Groq allowance per run):
+
+```powershell
+python eval\run_eval.py chat --label my-run
+python eval\run_eval.py summaries --label my-run
+```
 
 ## Deployment
 
-LawSage.AI runs on a Microsoft Azure virtual machine with CPU inference. A VM was used because the models need more memory than free PaaS tiers provide, and because OCR needs the Tesseract binary installed on the host.
+LawSage.AI runs on a Microsoft Azure virtual machine (Ubuntu) under systemd, served by Waitress. Tesseract is installed on the VM for OCR. With the model hosted by Groq, the VM only runs the web app and PDF reading.
 
-To update the VM (Ubuntu) to the latest code:
+To update the VM to the latest code:
 
 ```bash
-cd ~/LawSage.AI && git pull
-cd backend && source env/bin/activate
-pip install -r requirements.txt
-sudo apt-get install -y tesseract-ocr      # once, for text inside images
-export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"   # keep it in your service file
-python app.py                               # Waitress on port 5000
+cd ~/projects/LawSage.AI && git pull
+backend/env/bin/pip install -r backend/requirements.txt
+sudo systemctl restart lawsage
 ```
 
-Run it as a service so it restarts on boot and after a crash; [`deploy/lawsage.service`](deploy/lawsage.service) is a systemd unit to copy to `/etc/systemd/system/`.
+The service reads `GROQ_API_KEY` and `SECRET_KEY` from an environment file only root can read; [`deploy/lawsage.service`](deploy/lawsage.service) is an example unit.
 
 ## License
 

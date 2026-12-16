@@ -47,3 +47,7 @@ def test_api_chat(logged_in):
 def test_clean_response_drops_a_repeated_prompt():
     assert lawsage.clean_response('Hi', 'hi\nAnswer') == 'Answer'
     assert lawsage.clean_response('Hi', 'Answer') == 'Answer'
+
+
+def test_clean_response_drops_markdown():
+    assert lawsage.clean_response('Q', '## Rule\nPay within **15 days**.') == 'Rule\nPay within 15 days.'

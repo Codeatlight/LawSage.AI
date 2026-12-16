@@ -52,6 +52,7 @@ const SENTENCE_END = /(?<=[.!?])\s+(?=[A-Z0-9("'])/;
 
 function sentences(text) {
     return text.replace(/\f/g, ' ').replace(ABBREV, '$1\u2024')   // one-dot leader stands in for the abbreviation's dot
+        .replace(/\b([A-Z])\.(?=\s*[A-Z])/g, '$1\u2024')         // initials, as in "Ananya K. Sharma"
         .replace(/\s*\n\s*/g, ' ').split(SENTENCE_END)
         .map((s) => s.replace(/\u2024/g, '.').replace(/\s+/g, ' ').trim()).filter(Boolean);
 }

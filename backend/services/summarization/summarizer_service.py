@@ -1,98 +1,66 @@
-import torch
-from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
-import os
+"""Document summaries with the hosted model, checked against the document.
 
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+The model is told to use only facts from the document. Every amount, currency, date,
+section and court in its summary is then checked against the document text
+(services/fact_check.py). If anything is unsupported, the model is asked once to
+rewrite without it; whatever still fails the check is returned so the page can flag it.
+"""
+from services.fact_check import unsupported_facts
+from services.llm import complete
 
-# Optimize CPU threading for faster inference (only if not already set)
-if not torch.cuda.is_available():
-    try:
-        num_threads = min(4, os.cpu_count() or 1)
-        torch.set_num_threads(num_threads)
-        torch.set_num_interop_threads(1)
-    except RuntimeError:
-        # Threading already set or cannot be changed after torch operations
-        pass
-tokenizer = AutoTokenizer.from_pretrained("nsi319/legal-pegasus", use_fast=False)
-model = AutoModelForSeq2SeqLM.from_pretrained(
-    "nsi319/legal-pegasus",
-    dtype=torch.float16 if torch.cuda.is_available() else torch.float32,
-    low_cpu_mem_usage=not torch.cuda.is_available()
-)
-model = model.to(device)
-model.eval()  # Set to evaluation mode for faster inference
+# About 6,000 tokens: short enough for one request on Groq's free tier (8,000 tokens a minute).
+CHUNK_CHARS = 24000
 
-def chunk_text(text, tokenizer, max_length=1024):
-    tokens = tokenizer.encode(text, add_special_tokens=False)
-    
-    chunks = []
-    for start in range(0, len(tokens), max_length - 200):
-        chunk_tokens = tokens[start:start + max_length]
-        chunk = tokenizer.decode(chunk_tokens)
-        chunks.append(chunk)
-    
+RULES = """You summarize Indian legal documents for ordinary readers.
+- Use only facts stated in the document. Never add courts, proceedings, outcomes, amounts or dates it does not state.
+- Keep amounts in the document's currency and figures (for example Rs 2,45,000). Never convert currencies.
+- Copy names, dates, section numbers and court names exactly as written.
+- Write 4 to 7 sentences of plain prose, with no headings or bullet points: what the document is, who the parties are,
+  what it requires, claims or decides, and the key amounts and deadlines."""
+
+
+def _ask(prompt, max_tokens=900):
+    return complete([{'role': 'system', 'content': RULES}, {'role': 'user', 'content': prompt}],
+                    max_tokens=max_tokens)
+
+
+def _chunks(text):
+    paragraphs, chunks, current = text.split('\n'), [], ''
+    for p in paragraphs:
+        if len(current) + len(p) + 1 > CHUNK_CHARS and current:
+            chunks.append(current)
+            current = ''
+        current += p[:CHUNK_CHARS] + '\n'
+    if current.strip():
+        chunks.append(current)
     return chunks
 
-def summarize_long_text(text, tokenizer, model, max_chunk_length=1024):
-    
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = model.to(device)
-    
-    chunks = chunk_text(text, tokenizer, max_chunk_length)
-    
-    chunk_summaries = []
-    # Use greedy decoding (num_beams=1) for fastest inference, or beam search if quality is priority
-    # For CPU, use greedy; for GPU, can use small beam search
-    num_beams = 1 if not torch.cuda.is_available() else 3
-    
-    for chunk in chunks:
-        input_tokenized = tokenizer.encode(chunk, return_tensors='pt', 
-                                           max_length=max_chunk_length,
-                                           truncation=True).to(device)
-        
-        with torch.no_grad():  # Disable gradient computation for faster inference
-            summary_ids = model.generate(input_tokenized,
-                                         num_beams=num_beams,
-                                         no_repeat_ngram_size=3,
-                                         length_penalty=2.0,
-                                         min_length=50,
-                                         max_length=300,
-                                         early_stopping=True,  # Enable early stopping for speed
-                                         do_sample=False,  # Greedy decoding is faster
-                                         use_cache=True)  # Enable KV cache
-        
-        summary = tokenizer.decode(summary_ids[0], 
-                                   skip_special_tokens=True, 
-                                   clean_up_tokenization_spaces=False)
-        chunk_summaries.append(summary)
-    
-    combined_summary = " ".join(chunk_summaries)
-    final_input = tokenizer.encode(combined_summary, 
-                                   return_tensors='pt', 
-                                   max_length=max_chunk_length,
-                                   truncation=True).to(device)
-    
-    with torch.no_grad():  # Disable gradient computation for faster inference
-        final_summary_ids = model.generate(final_input,
-                                           num_beams=num_beams,
-                                           no_repeat_ngram_size=3,
-                                           length_penalty=2.0,
-                                           min_length=100,
-                                           max_length=500,
-                                           early_stopping=True,  # Enable early stopping for speed
-                                           do_sample=False,  # Greedy decoding is faster
-                                           use_cache=True)  # Enable KV cache
-    
-    final_summary = tokenizer.decode(final_summary_ids[0], 
-                                     skip_special_tokens=True, 
-                                     clean_up_tokenization_spaces=False)
-    
-    return final_summary
 
-def summarize_text(text, min_length=150, max_length=250):
-    if not text or len(text.strip()) == 0:
-        print("Input text is empty or only whitespace.")
-        return "Input text is empty or only whitespace."
-    
-    return summarize_long_text(text, tokenizer, model)
+def summarize(text):
+    """Return {'summary': str, 'unsupported': [{'kind', 'text'}], 'rewritten': bool}.
 
+    Raises services.llm.LLMError when the model cannot be reached."""
+    chunks = _chunks(text)
+    if len(chunks) == 1:
+        summary = _ask('Summarize this document.\n\nDocument:\n' + chunks[0])
+    else:
+        parts = [_ask(f'This is part {i} of {len(chunks)} of a document. Summarize this part.\n\n' + c)
+                 for i, c in enumerate(chunks, 1)]
+        summary = _ask('These are summaries of consecutive parts of one document. '
+                       'Combine them into one summary.\n\n' + '\n\n'.join(parts))
+
+    issues = unsupported_facts(summary, text)
+    rewritten = False
+    if issues:
+        listed = '; '.join(sorted({i['text'] for i in issues}))
+        summary = _ask('Your summary below states things the document does not contain: ' + listed +
+                       '. Rewrite it using only facts from the document.\n\nSummary:\n' + summary +
+                       '\n\nDocument:\n' + text[:CHUNK_CHARS])
+        issues = unsupported_facts(summary, text)
+        rewritten = True
+    return {'summary': summary, 'unsupported': issues, 'rewritten': rewritten}
+
+
+def summarize_text(text):
+    """The summary text alone."""
+    return summarize(text)['summary']

@@ -1,0 +1,38 @@
+{
+  "label": "groq-gpt-oss-120b",
+  "documents": 5,
+  "with_unsupported_facts": 0,
+  "unsupported_facts": 0,
+  "rows": [
+    {
+      "document": "01_mutual_nda.pdf",
+      "seconds": 15.0,
+      "issues": [],
+      "summary": "The document is a Mutual Non‑Disclosure Agreement entered into at Bengaluru on the 4th day of March, 2025 between Nimbus Analytics Private Limited, represented by its Director Ms Kavya Raman, and Tejas Health Solutions LLP, represented by its Designated Partner Mr Arjun Mehta, for the purpose of evaluating a machine‑learning‑based patient triage platform. Each party may disclose “Confidential Information” such as source code, algorithms, datasets, business plans and other proprietary material, and the receiving party must use it only for that purpose, limit disclosure to its own representatives who are bound by similar confidentiality obligations, protect it with at least reasonable care, and refrain from reverse‑engineering the disclosed material. The agreement remains in force for two years from the Effective Date, with confidentiality obligations surviving for three years after expiry or termination, and trade‑secret protection continuing as long as the information remains a trade secret. Upon a written request or termination, the receiving party must return or destroy all confidential information within fifteen days and certify the destruction. The agreement grants no licence or further obligation, and a breach allows the disclosing party to seek injunctive relief under the Specific Relief Act, 1963. Disputes are to be resolved first by thirty days of good‑faith negotiation and, if unresolved, by arbitration in Bengaluru under the Arbitration and Conciliation Act, 1996, with English as the language."
+    },
+    {
+      "document": "02_rent_agreement.pdf",
+      "seconds": 8.3,
+      "issues": [],
+      "summary": "The document is a residential rent agreement executed in Greater Noida on 1 July 2025 between Mr Rakesh Kumar Saxena (the “Lessor”) and Ms Priya Nair (the “Lessee”) for flat No. 304, Tower B, Green Meadows Society. The tenancy lasts eleven months from 1 July 2025 to 31 May 2026, with a monthly rent of Rs 18,000 payable by the 5th of each month and a late fee of Rs 100 per day after the 10th; the Lessee also pays Rs 2,500 monthly society maintenance and all electricity and water bills. A refundable security deposit of Rs 36,000 has been paid and will be returned within fifteen days of vacating, subject to deductions for unpaid amounts or damage. The Lessee may not sublet, must use the premises only for residential purposes, and must obtain written consent for any structural changes, while the Lessor is responsible for major repairs. There is a three‑month lock‑in period, after which either party may terminate with one month’s notice or rent in lieu, and the agreement is governed by Indian law and the courts of Gautam Buddh Nagar have exclusive jurisdiction."
+    },
+    {
+      "document": "03_employment_agreement.pdf",
+      "seconds": 7.4,
+      "issues": [],
+      "summary": "The document is an employment agreement dated 15 January 2026 between Vertex Cloud Systems Private Limited (the “Company”) and Mr Rohan Iyer (the “Employee”). It appoints the Employee as an Associate Software Engineer – Machine Learning, starting on 2 February 2026, with a six‑month probation that may be extended by three months and can be terminated by either side with fifteen days’ notice during probation. The Employee’s total annual cost‑to‑company is Rs 9,60,000, paid monthly, with eligibility for a performance bonus of up to 10 % of fixed pay, and includes statutory benefits such as EPF, group medical insurance (covering up to Rs 5,00,000 per year for the employee, spouse and two children) and gratuity. Working hours are Monday to Friday, 9:30 a.m. to 6:30 p.m., with 18 days earned leave, 8 days casual leave, 10 days sick leave and paid public holidays; unused earned leave up to 30 days may be carried forward. The agreement imposes confidentiality, data‑protection, and intellectual‑property obligations, assigns all work‑related inventions to the Company, and restricts the Employee from soliciting the Company’s staff or customers for twelve months after leaving. After confirmation, either party may terminate the employment with sixty days’ written notice, while the Company may dismiss immediately for gross misconduct, and the final settlement must be completed within forty‑five days of exit. The contract is governed by Indian law and the courts at Gurugram have exclusive jurisdiction."
+    },
+    {
+      "document": "04_legal_notice_cheque_dishonour.pdf",
+      "seconds": 6.9,
+      "issues": [],
+      "summary": "The document is a legal notice issued on 12 September 2025 under Section 138 of the Negotiable Instruments Act, 1881, by Advocate Ananya K. Sharma on behalf of the partnership firm M/s Shree Ganesh Textiles. It informs Mr Vikram Singh Rathore, proprietor of Rathore Traders, that the firm supplied cotton fabric worth Rs 2,45,000 between April and June 2025 and that Rathore Traders issued cheque No. 004571 dated 10 August 2025 for that amount, which was returned unpaid for “Funds Insufficient” on 20 August 2025. The notice states that the dishonour constitutes an offence punishable by up to two years’ imprisonment, a fine up to twice the cheque amount, or both, and that it is being sent within the required 30‑day period. Rathore Traders is demanded to pay the principal sum of Rs 2,45,000 within fifteen days of receiving the notice, otherwise the client will commence criminal proceedings under Sections 138 and 142 and civil recovery with interest at 18 % per annum, plus a cost of Rs 5,500 for the notice."
+    },
+    {
+      "document": "05_high_court_judgment.pdf",
+      "seconds": 15.8,
+      "issues": [],
+      "summary": "The document is a judgment of the High Court of Judicature at Amravati in a regular first appeal (No. 482 of 2023) filed by Sunrise Infra Developers Private Limited against a decree that ordered it to refund the plaintiff, Dr Meenakshi Sundaram, the amount she had paid for an apartment. The plaintiff had booked Apartment 1203 in the “Sunrise Heights” project, paid a booking sum of Rs 5,00,000 on 10 January 2015 and later paid Rs 55,80,000 under the sale agreement, but possession was not delivered by the contractual deadline of 2 March 2018 (with a six‑month grace period). The court held that the developer had not proved force‑majeure, that the one‑sided Clause 14 could not prevent the plaintiff from terminating the agreement, and that the civil suit was maintainable despite the Real Estate (Regulation and Development) Act, 2016. It confirmed the trial court’s order for the developer to refund Rs 55,80,000 with simple interest at 12 percent per annum from the dates of payment, reduced the awarded compensation from Rs 2,00,000 to Rs 50,000, and directed payment within eight weeks, with each party bearing its own costs."
+    }
+  ]
+}

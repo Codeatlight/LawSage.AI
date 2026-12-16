@@ -1,0 +1,65 @@
+{
+  "label": "legal-pegasus",
+  "documents": 5,
+  "with_unsupported_facts": 3,
+  "unsupported_facts": 6,
+  "rows": [
+    {
+      "document": "01_mutual_nda.pdf",
+      "seconds": 76.9,
+      "issues": [],
+      "summary": "The parties have agreed to the terms of a confidential agreement between them regarding the acquisition of Tejas Health Solutions LLP. The agreement is not a legal agreement and is only a confidential document between the parties. The parties will use the confidential information disclosed by each other to develop their own machine-learning based triage platform. The confidential information will be disclosed to the parties by either party, whether in writing, orally or electronically by inspection, marking, or by inspection. The confidentiality obligations of the parties are set forth in the agreement. The Agreement is not binding upon either party and is not intended to provide legal advice. The final approval of the Parties is not subject to the approval of either party or the parties' representatives."
+    },
+    {
+      "document": "02_rent_agreement.pdf",
+      "seconds": 49.3,
+      "issues": [],
+      "summary": "The property was purchased by a private limited company in the name of a single mother and her daughter. The mother and daughter were living together in the property. The daughter was a single parent with no children. The property has been vacant for over a year. The owner and the mother have agreed to hand over the property to the mother and child. The agreement was signed by the mother on the date first written above in the presence of the mother's children. It is subject to the approval of the court of competent jurisdiction."
+    },
+    {
+      "document": "03_employment_agreement.pdf",
+      "seconds": 122.9,
+      "issues": [
+        {
+          "kind": "act",
+          "text": "Prevention of Harassment Act, 1972"
+        }
+      ],
+      "summary": "The following is an employment agreement between the Company and an employee of the Company, Rohan Iyer, who is currently employed as an associate software engineer with the Company. The employee is expected to work full-time, five days a week, including weekends, on the basis of the employment contract and the Company's policies and practices. The Employee is expected not to engage in any non-employee activities, including soliciting customers or other employees for the Company or soliciting any customer's business. The employees are not required to sign any agreement. The Employees' Provident Fund, the Company s group medical insurance policy, and the Prevention of Harassment Act, 1972 are all covered by this agreement.<n>The employee is entitled to a six-month leave period after leaving the company without pay. The period of leave is not to exceed 12 months. The employer has the right to terminate employment of the employee without notice or payment in lieu of notice. The company has no obligation to pay the employee's salary. The Company has no liability for any loss or damage caused by the employee. The employment agreement is subject to the laws of India and the courts at the time of signing are to have exclusive jurisdiction. The parties agree that the terms of this agreement are not to be changed or extended by the Company at any time. TheEmployees' Provident fund, the company's group health insurance policy and the prevention of harassment Act, 1972, are all all covered. The companies have the right, at their discretion, to terminate the employment of employees without notice."
+    },
+    {
+      "document": "04_legal_notice_cheque_dishonour.pdf",
+      "seconds": 50.0,
+      "issues": [
+        {
+          "kind": "currency",
+          "text": "dollars"
+        },
+        {
+          "kind": "currency",
+          "text": "dollars"
+        }
+      ],
+      "summary": "The law firm of Ananya Sharma has served a legal notice to a Jaipur-based cotton trader for failing to pay a debt of over two million dollars. The firm alleges that the trader, Rathore Traders, has been purchasing goods from their client, Shree Ganesh Textiles, on credit for the past several years. The debt was due to the firm's failure to pay the outstanding amount. The complaint alleges that Rathore trader has failed to pay over two-million dollars in the last three months. The matter has been referred to the High Court of Rajasthan for further action."
+    },
+    {
+      "document": "05_high_court_judgment.pdf",
+      "seconds": 97.3,
+      "issues": [
+        {
+          "kind": "date",
+          "text": "October 5, 2019"
+        },
+        {
+          "kind": "court",
+          "text": "Supreme Court"
+        },
+        {
+          "kind": "court",
+          "text": "Supreme court"
+        }
+      ],
+      "summary": "The High Court of Bombay has upheld the order of the Principal District Judge, Amravati, directing a developer to refund the amount paid by a buyer for an apartment in a residential project. The developer, Sunrise Infra Developers Private Limited, had filed a suit against the buyer, a retired government doctor, for not receiving possession of the apartment in the project. On appeal, the Court held that the trial court had erred in its order and that the suit was not maintainable. The appeal will be heard by the Court of Appeal on October 5, 2019. The Supreme Court has upheld a lower court's order ordering a developer, DW-1 to pay a woman over a delay in handing over her home. The woman had paid a total of Rs 55,80,000 to the developer for a flat in a development in Thane, Maharashtra. The court found that the developer had not proved that the delay was caused by force majeure events. The lower court had ordered the developer to pay the woman compensation. The Supreme court has upheld this order, and the developer has been ordered to pay compensation."
+    }
+  ]
+}

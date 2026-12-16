@@ -1,5 +1,5 @@
 """Test setup: the Flask app runs against a temporary SQLite database, and the
-Hugging Face models are replaced by stubs so the tests run in seconds with no downloads."""
+hosted language model is replaced by stubs so the tests run offline in seconds."""
 import os
 import sys
 import tempfile
@@ -13,21 +13,21 @@ sys.path.insert(0, BACKEND)
 _tmp = tempfile.mkdtemp(prefix='lawsage-test-')
 os.environ['DATABASE_URL'] = 'sqlite:///' + os.path.join(_tmp, 'test.db')
 os.environ['SECRET_KEY'] = 'test-secret'
-os.environ['USE_FAST_CHAT_MODEL'] = 'true'
+os.environ.pop('GROQ_API_KEY', None)
 
 PROMPTS = []
+SUMMARY = {'unsupported': []}  # tests can set the fact-check result the stub returns
 
-chat_stub = types.ModuleType('models.fast_chat_model')
+chat_stub = types.ModuleType('services.chat')
 def _ask(prompt):
     PROMPTS.append(prompt)
     return f'{prompt}\nStub answer about Indian law.'
-chat_stub.ask_legal_question_fast = _ask
-chat_stub.get_model_info = lambda: {'model_name': 'stub'}
-chat_stub.MODEL_OPTIONS = {'stub': {'description': 'Stub model'}}
-sys.modules['models.fast_chat_model'] = chat_stub
+chat_stub.ask = _ask
+sys.modules['services.chat'] = chat_stub
 
 summary_stub = types.ModuleType('services.summarization.summarizer_service')
-summary_stub.summarize_text = lambda text: f'Stub summary of {len(text)} characters.'
+summary_stub.summarize = lambda text: {'summary': f'Stub summary of {len(text)} characters.',
+                                       'unsupported': SUMMARY['unsupported'], 'rewritten': False}
 sys.modules['services.summarization.summarizer_service'] = summary_stub
 
 import app as lawsage  # noqa: E402
@@ -42,6 +42,7 @@ def app(tmp_path):
         lawsage.db.drop_all()
         lawsage.db.create_all()
     PROMPTS.clear()
+    SUMMARY['unsupported'] = []
     yield lawsage.app
 
 

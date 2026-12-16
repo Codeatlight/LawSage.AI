@@ -1,0 +1,78 @@
+{
+  "label": "groq-gpt-oss-120b",
+  "passed": 9,
+  "total": 10,
+  "median_seconds": 1.0,
+  "rows": [
+    {
+      "id": "cheque-notice",
+      "pass": true,
+      "seconds": 2.0,
+      "expected": "Within 30 days of receiving the bank's return memo.",
+      "answer": "**Rule:** The payee must send a demand notice within **30 days** of receiving the returned (bounced) cheque.\n\n**Explanation:**  \n- Under **Section 138 of the Negotiable Instruments Act, 1881**, the drawer is deemed to have committed an offence if the cheque is returned unpaid because of insufficient funds or other reasons.  \n- Before filing a criminal complaint, the payee (or holder in due course) must give the drawer a **written notice** demanding payment of the cheque amount **within 30 days** from the date the cheque was returned.  \n- The drawer then has **15 days** from receipt of this notice to make the payment; failure to do so allows the payee to prosecute under Section 138.\n\n*(This provision is unchanged by the 2024 reforms; the Negotiable Instruments Act remains in force.)*  \n\n*This is general information, not legal advice. For advice on a specific case, consult a qualified advocate.*"
+    },
+    {
+      "id": "cheque-pay",
+      "pass": true,
+      "seconds": 0.8,
+      "expected": "15 days from receiving the notice.",
+      "answer": "**Rule:** The drawer has **15 days** from the receipt of the notice of dishonour to make the payment (or to discharge the liability) before a complaint can be filed.\n\n**Explanation:**  \n- Under the **Negotiable Instruments Act, 1881**, **Section 138** deals with “Cheque bounce.”  \n- After a cheque is returned unpaid, the payee must send a **written notice** to the drawer demanding payment.  \n- The drawer must **pay the amount within 15 days** of receiving that notice.  \n- If the drawer fails to pay within those 15 days, the payee may file a criminal complaint under Section 138.\n\n*(This rule is unchanged by the 2024 reforms; the Negotiable Instruments Act still applies.)*  \n\n*This is general information, not legal advice. For personal matters, consult a qualified advocate.*"
+    },
+    {
+      "id": "cheque-complaint",
+      "pass": false,
+      "seconds": 1.0,
+      "expected": "One month from the date the cause of action arises (after the 15 days to pay end).",
+      "answer": "**Rule:** A complaint for a cheque bounce must be filed **within 3 months** from the date you receive the notice of dishonour (the demand notice sent by the drawer).\n\n**Explanation:**  \n- Section 138 of the **Negotiable Instruments Act, 1881** makes the drawer liable for “dishonour of cheque” if the payee gives a notice of dishonour and the drawer does not make payment within 15 days.  \n- The same section provides that the aggrieved party (the payee) may file a criminal complaint **within three months** of receiving that notice.  \n- If the complaint is filed after the three‑month period, the court will dismiss it as time‑barred.\n\n*(This rule is unchanged under the current law; the Negotiable Instruments Act remains in force.)*  \n\n*This is general legal information, not legal advice. For your specific situation, consult a qualified advocate.*"
+    },
+    {
+      "id": "cheque-punishment",
+      "pass": true,
+      "seconds": 1.8,
+      "expected": "Imprisonment up to two years, or a fine up to twice the cheque amount, or both.",
+      "answer": "**Maximum punishment:** Up to **2 years’ imprisonment** and a fine which may be **up to twice the amount of the cheque**.\n\n**Source:** Section 138 of the **Negotiable Instruments Act, 1881** (the law governing cheques has not been replaced by the new BNS regime).\n\n**Explanation:**  \nIf a cheque is returned unpaid because of “insufficient funds” or because it exceeds the amount covered, and the drawer does not make payment within 15 days of receiving a demand notice, the drawer is liable under S.138. The court may impose imprisonment for a term not exceeding two years, a monetary fine, or both. The fine can be up to double the cheque’s value, though the court may also order a lower amount.\n\n*This is general legal information, not legal advice. If you need advice for a specific case, consult a qualified advocate.*"
+    },
+    {
+      "id": "consumer-limit",
+      "pass": true,
+      "seconds": 0.9,
+      "expected": "Two years from the date the cause of action arises.",
+      "answer": "**Time limit:** A consumer must file a complaint **within 2 years** from the date the cause of action arises.\n\n**Source:** Consumer Protection Act, 2019, **Section 14(2)** (as amended by the Consumer Protection (Amendment) Act 2020).  \n\n**Explanation:**  \nThe “cause of action” is the date on which the consumer’s right was violated (e.g., receipt of a defective product, non‑delivery of service, etc.). The two‑year period is a hard deadline; if the complaint is filed after this window, the consumer’s claim will generally be barred, unless the court is satisfied that there was a valid reason for the delay (e.g., fraud, concealment).  \n\n*This is general information, not legal advice. If you need help with a specific case, consult a consumer‑law advocate.*"
+    },
+    {
+      "id": "rti-reply",
+      "pass": true,
+      "seconds": 0.8,
+      "expected": "30 days (48 hours if it concerns someone's life or liberty).",
+      "answer": "**Time limit:** A public authority must reply to an RTI application within **30 days** of its receipt.  \nIf the request concerns information affecting the life or liberty of a person, the reply must be given within **48 hours**.\n\n**Legal source:** Right to Information Act, 2005, **Section 7** (and the proviso to Section 7 for life‑or‑liberty matters).\n\n**Explanation:** The Act sets a standard 30‑day period for all requests. The faster 48‑hour window applies only when the information sought is about a person’s life or liberty, to ensure urgent matters are addressed promptly.\n\n*(This is general information, not legal advice. For specific cases, consult a qualified advocate.)*"
+    },
+    {
+      "id": "majority",
+      "pass": true,
+      "seconds": 0.8,
+      "expected": "18 years.",
+      "answer": "**Rule:** A person becomes a major (an adult) at **18 years of age**.\n\n**Explanation:**  \n- The age of majority in India is set at 18 years under **Section 3 of the Indian Majority Act, 1875**.  \n- At 18, a person gains full legal capacity to enter into contracts, vote, marry without parental consent, and be tried as an adult in criminal matters.  \n\n*(This rule has not changed under the newer BNS/BSA framework; the age of majority remains 18.)*  \n\n*This is general information, not legal advice. For personal matters, consult a qualified advocate.*"
+    },
+    {
+      "id": "arrest-magistrate",
+      "pass": true,
+      "seconds": 1.0,
+      "expected": "Within 24 hours, not counting travel time.",
+      "answer": "**Rule:** An arrested person must be produced before a magistrate **within 24 hours** of the arrest.\n\n**Explanation:**  \nSection 57 of the **Code of Criminal Procedure, 1973 (CrPC)** requires that any person arrested without a warrant be taken before the nearest magistrate “as soon as possible and, in any case, not later than twenty‑four hours after the arrest.” The magistrate then decides whether to keep the person in custody or grant bail.\n\n*(If the arrest occurs near a holiday or the magistrate’s office is closed, the 24‑hour period is extended to the next working day.)*\n\nThis is general legal information, not legal advice. For advice on a specific situation, consult a qualified advocate."
+    },
+    {
+      "id": "money-suit",
+      "pass": true,
+      "seconds": 1.7,
+      "expected": "Three years.",
+      "answer": "**Rule:** A civil suit to recover a money loan must be filed within **3 years** from the date the cause of action arises (i.e., when the borrower defaults).  \n\n**Act & Section:** Limitation Act, 1963 – **Section 5** (period of limitation for a suit to recover a debt or a simple contract).  \n\n**Explanation:**  \n- The cause of action starts when the borrower fails to repay the loan as agreed.  \n- The three‑year period runs continuously; if the suit is not filed within that time, the claim is barred unless a specific exception applies (e.g., the plaintiff was a minor or of unsound mind at the time the cause of action arose).  \n- The limitation period is **mandatory** – the court will dismiss a claim filed after the period expires, unless the plaintiff can successfully claim a statutory exception.  \n\n*This is general information, not legal advice. If you need help with a particular case, consult a qualified advocate.*"
+    },
+    {
+      "id": "minor-contract",
+      "pass": true,
+      "seconds": 0.9,
+      "expected": "No. It is void from the start.",
+      "answer": "**Rule:** A contract entered into by a minor (any person below 18 years) is **void** under Indian law.\n\n**Explanation:**  \n- Section 11 of the **Indian Contract Act, 1872** defines a “minor” as a person who has not attained the age of majority (18 years).  \n- Section 12 states that a contract entered into by a minor is **void**. The minor is not bound by the agreement, and the other party cannot enforce it.  \n- The only exception is a contract for **necessaries** (food, clothing, shelter, medical care) supplied to the minor; the minor must pay a reasonable price for those necessities (Section 68).\n\n**Note:** This rule is unchanged by the 2024 legal reforms; the Indian Contract Act still governs contracts.  \n\n*This is general information, not legal advice. If you need advice for a specific situation, consult a qualified advocate.*"
+    }
+  ]
+}

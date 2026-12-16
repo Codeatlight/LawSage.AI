@@ -234,3 +234,10 @@ body.auth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   body.auth { grid-template-columns: 1fr; }
   .auth-fig { display: none; }
 }
+
+/* Fact check under the summary */
+.check-warn { margin-top: 14px; }
+.check-warn p { margin: 0 0 6px; }
+.check-warn ul { margin: 0; padding-left: 18px; }
+.check-warn small { color: inherit; opacity: .8; }
+.check-ok { color: var(--ink); }

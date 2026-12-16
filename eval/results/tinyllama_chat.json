@@ -1,0 +1,78 @@
+{
+  "label": "tinyllama",
+  "passed": 1,
+  "total": 10,
+  "median_seconds": 39.0,
+  "rows": [
+    {
+      "id": "cheque-notice",
+      "pass": false,
+      "seconds": 39.0,
+      "expected": "Within 30 days of receiving the bank's return memo.",
+      "answer": "The payee must send a demand notice under Section 138 of the Negotiable Instruments Act within 90 days from the date of the cheque being dishonored. This is because the section provides for a period of 90 days from the date of the cheque being dishonored to initiate legal proceedings against the drawer or payee for non-payment of the amount due. The demand notice should be served by registered post or by any other means of postal service that is recognized by the court."
+    },
+    {
+      "id": "cheque-pay",
+      "pass": false,
+      "seconds": 34.3,
+      "expected": "15 days from receiving the notice.",
+      "answer": "The drawer has to pay the cheque bounce notice within 10 business days from the date of receipt of the notice. This is called the \"statutory period\" for filing a complaint under the Payment of Bills Act, 1890. The statutory period may vary depending on the state or territory where the drawer lives. It's best to check with your local government or bank for specific information regarding the payment deadline."
+    },
+    {
+      "id": "cheque-complaint",
+      "pass": false,
+      "seconds": 41.0,
+      "expected": "One month from the date the cause of action arises (after the 15 days to pay end).",
+      "answer": "The time limit for filing a cheque bounce complaint in court under the Negotiable Instruments Act is six months from the date of the cheque being dishonored or expiring. The court may extend this period if it deems it necessary. However, the exact time limit may vary depending on various factors such as the nature of the cheque, the circumstances surrounding its issuance, and the parties involved. It's always advisable to consult with a lawyer or legal professional before filing a complaint to ensure that you meet all the requirements and deadlines set by the law."
+    },
+    {
+      "id": "cheque-punishment",
+      "pass": false,
+      "seconds": 28.0,
+      "expected": "Imprisonment up to two years, or a fine up to twice the cheque amount, or both.",
+      "answer": "The maximum punishment for dishonour of a cheque under Section 138 of the Negotiable Instruments Act is imprisonment for a term ranging from six months to seven years or with fine or both. The court may also impose additional penalties such as costs, disqualification from holding public office, or confiscation of property used in committing the offence."
+    },
+    {
+      "id": "consumer-limit",
+      "pass": false,
+      "seconds": 28.7,
+      "expected": "Two years from the date the cause of action arises.",
+      "answer": "The Consumer Protection Act, 2019 provides that a consumer has three years from the date of the occurrence of the breach of the contract to file a complaint with the competent authority. This period can be extended by an additional two years if the consumer has not received the goods or services within this time frame. The extension is granted only in exceptional circumstances and upon the request of the consumer."
+    },
+    {
+      "id": "rti-reply",
+      "pass": false,
+      "seconds": 36.5,
+      "expected": "30 days (48 hours if it concerns someone's life or liberty).",
+      "answer": "The Right to Information (RTI) Act provides that a public authority must reply to an RTI application within 20 working days from the date of receipt of the request. However, this period can be extended by another 14 working days if the public authority is unable to provide the information due to exceptional circumstances such as lack of resources or staff availability. The exact number of days may vary depending on various factors such as the complexity of the request, the volume of requests received, and the time taken to process them."
+    },
+    {
+      "id": "majority",
+      "pass": true,
+      "seconds": 36.7,
+      "expected": "18 years.",
+      "answer": "In India, a person becomes a major (an adult) at the age of 18 years or above, whichever is earlier. This means that a minor cannot vote, sign legal documents, or enter into contracts without the consent of their parents or guardians. However, there are exceptions to this rule, such as when a minor is married or has a parent who is a minor. In such cases, the minor can still make decisions for themselves but must have the consent of both their parents or guardians."
+    },
+    {
+      "id": "arrest-magistrate",
+      "pass": false,
+      "seconds": 42.0,
+      "expected": "Within 24 hours, not counting travel time.",
+      "answer": "In India, the minimum time period for an arrested person to be produced before a magistrate is 24 hours. This is stipulated under Section 167 of the Code of Criminal Procedure (CrPC), which provides for the arrest of a person without warrant or production of an accused before a magistrate within 24 hours of his/her arrest. The maximum time limit for this is 96 hours, as per Section 168 of CrPC. However, in certain cases, the court may extend the time limit up to 15 days if it deems it necessary."
+    },
+    {
+      "id": "money-suit",
+      "pass": false,
+      "seconds": 82.6,
+      "expected": "Three years.",
+      "answer": "The limitation period for filing a civil suit to recover money lent in India varies depending on the type of debt and the jurisdiction where the debt was incurred. Here are some general limitations periods:\n\n1. Personal loans: In case of personal loans, the limitation period is usually six years from the date of the loan agreement or the date when the borrower became aware of the default, whichever is later.\n\n2. Commercial loans: In case of commercial loans, the limitation period is usually three years from the date of the contract or the date when the borrower became aware of the default, whichever is later.\n\n3. Mortgages: In case of mortgages, the limitation period is usually five years from the date of the mortgage agreement or the date when the borrower became aware of the default, whichever is later.\n\nIt's always advisable to consult with a lawyer or legal advisor before filing a civil suit to recover money lent in India as the specific limitations period may vary based on various factors such as the nature of the debt, the jurisdiction, and other relevant circumstances."
+    },
+    {
+      "id": "minor-contract",
+      "pass": false,
+      "seconds": 41.2,
+      "expected": "No. It is void from the start.",
+      "answer": "Yes, a contract signed by a minor (under the age of 18) is valid under the Indian Contract Act. The act provides that a contract can be made by any person who is capable of entering into a contract, including minors. However, the act also requires that the contract must be in writing and signed by both parties. Therefore, if a minor signs a contract without proper legal representation or with an invalid signature, it may not be enforceable under the Indian Contract Act. It is always advisable to seek legal advice before signing any contracts for minors."
+    }
+  ]
+}

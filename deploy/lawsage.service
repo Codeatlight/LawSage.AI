@@ -1,19 +1,21 @@
 # systemd unit for LawSage.AI on an Ubuntu VM.
-# 1. Edit User, the paths and SECRET_KEY below (generate one with:
-#    python3 -c 'import secrets; print(secrets.token_hex(32))').
-# 2. sudo cp deploy/lawsage.service /etc/systemd/system/
-# 3. sudo systemctl daemon-reload && sudo systemctl enable --now lawsage
-# 4. Logs: journalctl -u lawsage -f
+# 1. Create /etc/lawsage.env (chmod 600, owned by root) with:
+#      GROQ_API_KEY=your-groq-key
+#      SECRET_KEY=a-long-random-string   (python3 -c 'import secrets; print(secrets.token_hex(32))')
+# 2. Edit User and the paths below if yours differ.
+# 3. sudo cp deploy/lawsage.service /etc/systemd/system/
+# 4. sudo systemctl daemon-reload && sudo systemctl enable --now lawsage
+# 5. Logs: journalctl -u lawsage -f
 [Unit]
 Description=LawSage.AI (Flask app served by Waitress)
 After=network.target
 
 [Service]
 User=azureuser
-WorkingDirectory=/home/azureuser/LawSage.AI/backend
-Environment=SECRET_KEY=replace-with-a-long-random-string
+WorkingDirectory=/home/azureuser/projects/LawSage.AI/backend
+EnvironmentFile=/etc/lawsage.env
 Environment=PORT=5000
-ExecStart=/home/azureuser/LawSage.AI/backend/env/bin/python app.py
+ExecStart=/home/azureuser/projects/LawSage.AI/backend/env/bin/python app.py
 Restart=on-failure
 RestartSec=5
 

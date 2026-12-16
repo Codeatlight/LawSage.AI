@@ -2,6 +2,7 @@ from datetime import datetime
 from urllib.parse import urlsplit
 import logging
 import os
+import re
 import uuid
 
 from flask import Flask, redirect, render_template, request, jsonify, url_for, flash
@@ -12,13 +13,19 @@ from werkzeug.exceptions import RequestEntityTooLarge
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
-from services.document_processing.pdf_extractor import extract_pdf_text
-from models.fast_chat_model import ask_legal_question_fast, get_model_info, MODEL_OPTIONS
-from services.summarization.summarizer_service import summarize_text
-import pymysql
-pymysql.install_as_MySQLdb()
+from dotenv import load_dotenv
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Settings such as GROQ_API_KEY can live in backend/.env (never committed).
+load_dotenv(os.path.join(BASE_DIR, '.env'))
+
+from services.document_processing.pdf_extractor import extract_pdf_text  # noqa: E402
+from services.llm import LLMError, model_name, used_model  # noqa: E402
+from services.summarization.summarizer_service import summarize  # noqa: E402
+from services.chat import ask  # noqa: E402
+import pymysql  # noqa: E402
+pymysql.install_as_MySQLdb()
+
 INSTANCE_DIR = os.path.join(os.path.dirname(BASE_DIR), 'instance')
 
 MAX_PROMPT_CHARS = 500        # matches the ChatHistory.query column
@@ -49,25 +56,18 @@ app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 app.config['REMEMBER_COOKIE_SAMESITE'] = 'Lax'
 
 
-def ask_legal_question(prompt):
-    # Phi-3.5 (3.8B) is only loaded when USE_FAST_CHAT_MODEL=false, not on every startup.
-    from models.legal_research_model import ask_legal_question as ask_phi
-    return ask_phi(prompt)
-
-
 def answer(prompt):
-    """Ask the configured chat model and tidy the reply."""
-    if os.getenv('USE_FAST_CHAT_MODEL', 'true').lower() == 'true':
-        response = ask_legal_question_fast(prompt)
-    else:
-        response = ask_legal_question(prompt)
-    response = clean_response(prompt, response)
+    """Ask the chat model and tidy the reply. Raises LLMError when the model can't answer."""
+    response = clean_response(prompt, ask(prompt))
     if len(response) > MAX_RESPONSE_CHARS:
         response = response[:MAX_RESPONSE_CHARS] + "... [Response truncated]"
     return response
 
 
 def clean_response(prompt, response):
+    # The page shows plain text, so drop Markdown emphasis and heading marks if the model adds them.
+    response = re.sub(r'\*\*(.+?)\*\*', r'\1', response)
+    response = re.sub(r'(?m)^#{1,6}\s+', '', response)
     lines = response.splitlines()
     if lines and lines[0].strip().lower() == prompt.strip().lower():
         lines = lines[1:]
@@ -210,9 +210,12 @@ def chat():
         error = check_prompt(user_input)
         if error:
             return jsonify({'error': error}), 400
-        response = answer(user_input)
+        try:
+            response = answer(user_input)
+        except LLMError as e:
+            return jsonify({'error': str(e)}), 503
         save_chat(user_input, response)
-        return jsonify({'response': response})
+        return jsonify({'response': response, 'model': used_model().split('/')[-1]})
 
     # ChatHistory has a column named `query`, which hides the usual ChatHistory.query helper.
     previous_chats = db.session.scalars(
@@ -220,7 +223,7 @@ def chat():
         .order_by(ChatHistory.timestamp.desc(), ChatHistory.id.desc())
         .limit(HISTORY_IN_SIDEBAR)
     ).all()
-    return render_template('chat.html', previous_chats=previous_chats)
+    return render_template('chat.html', previous_chats=previous_chats, model=model_name().split('/')[-1])
 
 
 @app.route('/summary')
@@ -254,8 +257,12 @@ def upload():
     if not extracted_text or not extracted_text.strip():
         return render_template('summary.html', error='No text could be read from that PDF.'), 400
 
-    summary_text = summarize_text(extracted_text)
-    return render_template('summary.html', extracted_text=extracted_text, summary_text=summary_text)
+    try:
+        result = summarize(extracted_text)
+    except LLMError as e:
+        return render_template('summary.html', error=str(e)), 503
+    return render_template('summary.html', extracted_text=extracted_text, summary_text=result['summary'],
+                           unsupported=result['unsupported'], model=used_model())
 
 
 @app.errorhandler(RequestEntityTooLarge)
@@ -272,7 +279,10 @@ def chat_api():
     error = check_prompt(user_input)
     if error:
         return jsonify({'error': error}), 400
-    response = answer(user_input)
+    try:
+        response = answer(user_input)
+    except LLMError as e:
+        return jsonify({'error': str(e)}), 503
     save_chat(user_input, response)
     return jsonify({'response': response})
 
@@ -280,22 +290,8 @@ def chat_api():
 @app.route('/api/chat/model-info', methods=['GET'])
 @login_required
 def get_chat_model_info():
-    """Get information about the currently active chat model."""
-    use_fast_model = os.getenv('USE_FAST_CHAT_MODEL', 'true').lower() == 'true'
-
-    if use_fast_model:
-        model_info = get_model_info()
-        model_info['model_type'] = 'fast'
-        model_info['available_models'] = {k: v['description'] for k, v in MODEL_OPTIONS.items()}
-    else:
-        model_info = {
-            'model_type': 'original',
-            'model_name': 'microsoft/Phi-3.5-mini-instruct',
-            'description': 'Original Phi-3.5 model (slower but more capable)',
-            'status': 'loaded'
-        }
-
-    return jsonify(model_info)
+    """Which model answers questions and writes summaries."""
+    return jsonify({'model_name': model_name(), 'provider': 'Groq'})
 
 
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
