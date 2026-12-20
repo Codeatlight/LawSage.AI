@@ -111,6 +111,7 @@ python -m venv env
 .\env\Scripts\Activate.ps1
 pip install -r requirements.txt
 Copy-Item .env.example .env        # then put your Groq key in .env
+python -m services.statutes.build  # once: downloads the law text and builds the search index (~10 min)
 python app.py
 ```
 
@@ -122,6 +123,7 @@ python -m venv env
 source env/bin/activate
 pip install -r requirements.txt
 cp .env.example .env               # then put your Groq key in .env
+python -m services.statutes.build  # once: downloads the law text and builds the search index (~10 min)
 python app.py
 ```
 
@@ -145,6 +147,15 @@ To try summarization, upload any PDF from [`sample_documents/`](sample_documents
 
 Uploaded PDFs are deleted as soon as their text is read, so no user's documents stay on the server. The extracted text is sent to Groq to write the summary.
 
+### Law text
+
+Chat answers come from the text of 47 Acts that people ask about most (5,435 sections): for each question LawSage finds the 8 closest sections, gives them to the model, and checks every section the answer cites against them. The law text is not stored in this repository; `python -m services.statutes.build` downloads one copy into `backend/law_data/` from:
+
+- [kanoonhq/open-laws](https://huggingface.co/datasets/kanoonhq/open-laws) (CC0 1.0), the text of India's Central Acts as published on India Code;
+- [India Code](https://www.indiacode.nic.in/), Legislative Department, Government of India: the official PDFs of the Bharatiya Nyaya Sanhita, 2023, the Bharatiya Nagarik Suraksha Sanhita, 2023, the Bharatiya Sakshya Adhiniyam, 2023, the Constitution of India and the Limitation Act, 1963 (for its Schedule of time limits).
+
+Without the index the app still runs and answers as v2.0 did, without the law text.
+
 Tables are created automatically on first start. `sqlscript.sql` and `backend/migrations/` only apply to MySQL databases created by older versions of the app.
 
 ## Tests
@@ -155,7 +166,7 @@ pip install pytest
 python -m pytest ..\tests -q
 ```
 
-The 42 tests run offline in a few seconds: the model is replaced by stubs. They cover signup and login (duplicate accounts, password rules, safe redirects after login, logout), chat (history, per-user privacy, prompt limits, error messages when the model fails), uploads (every page read, files deleted afterwards, type and size limits), the PDF extractor, the fact check, the summary rewrite and the fallback model.
+The 57 tests run offline in a few seconds: the model is replaced by stubs. They cover signup and login (duplicate accounts, password rules, safe redirects after login, logout), chat (history, per-user privacy, prompt limits, error messages when the model fails), uploads (every page read, files deleted afterwards, type and size limits), the PDF extractor, the fact check, the summary rewrite, the fallback model, and the law search and citation check.
 
 To measure accuracy against the real model (uses about 15 requests of your Groq allowance per run):
 
@@ -173,6 +184,7 @@ To update the VM to the latest code:
 ```bash
 cd ~/projects/LawSage.AI && git pull
 backend/env/bin/pip install -r backend/requirements.txt
+cd backend && env/bin/python -m services.statutes.build   # when the law sources change
 sudo systemctl restart lawsage
 ```
 

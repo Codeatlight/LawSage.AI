@@ -13,6 +13,8 @@ def test_chat_answers_and_saves_history(logged_in):
     assert response.status_code == 200
     # the repeated prompt line is removed from the answer
     assert response.get_json()['response'] == 'Stub answer about Indian law.'
+    assert response.get_json()['sources'] == [{'label': 'Stub Act, 2000, section 1: Short title', 'cited': True}]
+    assert response.get_json()['unchecked'] == []
     page = logged_in.get('/chat').get_data(as_text=True)
     assert 'What is bail?' in page and 'data-response="Stub answer about Indian law."' in page
 

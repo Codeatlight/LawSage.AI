@@ -1,0 +1,320 @@
+{
+ "label": "groq-120b-grounded-hand",
+ "passed": 29,
+ "total": 30,
+ "runs": 3,
+ "passed_per_run": [
+  9,
+  10,
+  10
+ ],
+ "median_seconds": 0.6,
+ "rows": [
+  {
+   "id": "cheque-notice",
+   "run": 1,
+   "pass": true,
+   "seconds": 2.0,
+   "given": [
+    "The Negotiable Instruments Act, 1881|s.138"
+   ],
+   "answer": "- The payee must give a written demand notice to the drawer within **30 days** of receiving information from the bank that the cheque was returned unpaid.  \n\n- This requirement is set out in **Section 138 of the Negotiable Instruments Act, 1881**.  \n\nThe 30‑day period is a condition precedent before the drawer can be deemed to have committed an offence under this section. This is general legal information; for personal advice, consult an advocate."
+  },
+  {
+   "id": "cheque-pay",
+   "run": 1,
+   "pass": true,
+   "seconds": 0.7,
+   "given": [
+    "The Negotiable Instruments Act, 1881|s.138"
+   ],
+   "answer": "- The drawer must pay the amount within **15 days** of receiving the written notice from the payee/holder.  \n- If payment is not made within those 15 days, the payee can file a complaint under **Section 138 of the Negotiable Instruments Act, 1881**.  \n\nThis 15‑day period follows the notice requirement stipulated in the Act. This is general legal information, not legal advice; consult an advocate for personal matters."
+  },
+  {
+   "id": "cheque-complaint",
+   "run": 1,
+   "pass": true,
+   "seconds": 0.7,
+   "given": [
+    "The Negotiable Instruments Act, 1881|s.142"
+   ],
+   "answer": "- Time limit: The complaint must be filed within **one month** of the date the cause of action arises under the proviso to section 138 of the Negotiable Instruments Act.  \n\n- Source: Negotiable Instruments Act, 1881, **section 142(1)(b)**. It also allows the court to accept a later filing if the complainant shows sufficient cause for the delay.  \n\nThis is the statutory time limit for initiating a cheque‑bounce case. (General information; consult a lawyer for advice on any specific case.)"
+  },
+  {
+   "id": "cheque-punishment",
+   "run": 1,
+   "pass": true,
+   "seconds": 0.7,
+   "given": [
+    "The Negotiable Instruments Act, 1881|s.138"
+   ],
+   "answer": "- Maximum punishment: imprisonment for a term which may be extended to two years, and/or a fine which may extend to twice the amount of the cheque.  \n\n- This comes from Section 138 of the Negotiable Instruments Act, 1881.  \n\nThe provision sets the upper limits for both imprisonment and fine; the court may impose either or both within those limits. This is general legal information, not legal advice. If you need advice for a specific case, consult an advocate."
+  },
+  {
+   "id": "consumer-limit",
+   "run": 1,
+   "pass": true,
+   "seconds": 0.7,
+   "given": [
+    "The Consumer Protection Act, 2019|s.69"
+   ],
+   "answer": "- A consumer must file a complaint within **two years** from the date the cause of action arose.  \n\n- This limit is set by **The Consumer Protection Act, 2019, Section 69(1)**.  \n\n- If the consumer misses this period, the complaint may still be accepted if the consumer shows sufficient cause for the delay and the Commission records reasons for condoning it, as per **Section 69(2)**.  \n\n(General information only; for personal matters consult an advocate.)"
+  },
+  {
+   "id": "rti-reply",
+   "run": 1,
+   "pass": true,
+   "seconds": 0.6,
+   "given": [
+    "The Right To Information Act, 2005|s.7"
+   ],
+   "answer": "- 30 days is the general time limit for a public authority to reply to an RTI application.  \n- If the information sought concerns a person’s life or liberty, the reply must be given within 48 hours of receipt of the request.  \n\n(Section 7(1), Right to Information Act, 2005)  \n\nThis is general information; for specific cases consult an advocate."
+  },
+  {
+   "id": "majority",
+   "run": 1,
+   "pass": true,
+   "seconds": 0.4,
+   "given": [
+    "The Majority Act, 1875|s.3"
+   ],
+   "answer": "- Age of majority: 18 years.  \n- Under the Majority Act, 1875, Section 3, a person domiciled in India attains majority on completing eighteen years, with the day of birth counted as a whole day and majority beginning at the start of the eighteenth anniversary.  \n\nThis is the general rule for determining when a person becomes an adult in India. (This is general legal information, not legal advice.)"
+  },
+  {
+   "id": "arrest-magistrate",
+   "run": 1,
+   "pass": true,
+   "seconds": 0.6,
+   "given": [
+    "The Constitution Of India|Art.22",
+    "The Bharatiya Nagarik Suraksha Sanhita, 2023|s.58"
+   ],
+   "answer": "- An arrested person must be produced before a magistrate within 24 hours of arrest (excluding travel time to the magistrate’s court).  \n- This limit is set by the Bharatiya Nagarik Suraksha Sanhita, 2023, Section 58.  \n\n(General legal information; for personal matters consult an advocate.)"
+  },
+  {
+   "id": "money-suit",
+   "run": 1,
+   "pass": true,
+   "seconds": 0.6,
+   "given": [
+    "The Limitation Act, 1963, Schedule|Article 19"
+   ],
+   "answer": "- Limitation period: 3 years from the date the loan was made.  \n- This comes from the Limitation Act, 1963, Schedule, article 19, which sets a three‑year limitation for “money payable for money lent” measured from when the loan is made.  \n\n(General legal information; for personal matters consult an advocate.)"
+  },
+  {
+   "id": "minor-contract",
+   "run": 1,
+   "pass": false,
+   "seconds": 0.6,
+   "given": [
+    "The Indian Contract Act, 1872|s.11",
+    "The Indian Contract Act, 1872|s.10"
+   ],
+   "answer": "- No. A contract signed by a minor is not valid because a minor is not competent to contract.  \n- Section 11 of the Indian Contract Act, 1872 states that “Every person is competent to contract who is of the age of majority … and … is not disqualified …”. A minor lacks the age of majority, so any agreement he makes is not a valid contract.  \n\nThis is general legal information; for personal advice consult an advocate."
+  },
+  {
+   "id": "cheque-notice",
+   "run": 2,
+   "pass": true,
+   "seconds": 0.5,
+   "given": [
+    "The Negotiable Instruments Act, 1881|s.138"
+   ],
+   "answer": "- The payee must send the demand notice within **30 days** of receiving information from the bank that the cheque was returned unpaid.  \n\nThis requirement is set out in **Section 138 of the Negotiable Instruments Act, 1881**, clause (b) of the proviso. The notice must be in writing and addressed to the drawer of the cheque.  \n\n(General information only; for personal matters consult a lawyer.)"
+  },
+  {
+   "id": "cheque-pay",
+   "run": 2,
+   "pass": true,
+   "seconds": 0.7,
+   "given": [
+    "The Negotiable Instruments Act, 1881|s.138"
+   ],
+   "answer": "- The drawer must pay the amount within **15 days** of receiving the written notice from the payee/holder.  \n- If payment is not made within those 15 days, the payee can file a complaint under **Section 138 of the Negotiable Instruments Act, 1881**.  \n\nThis 15‑day period follows the notice requirement stipulated in the Act. This is general legal information; for personal matters, consult an advocate."
+  },
+  {
+   "id": "cheque-complaint",
+   "run": 2,
+   "pass": true,
+   "seconds": 0.5,
+   "given": [
+    "The Negotiable Instruments Act, 1881|s.142"
+   ],
+   "answer": "- Time limit: The complaint must be filed within **one month** of the date the cause of action arises under the proviso to section 138 of the Negotiable Instruments Act.  \n\n- Provision: Negotiable Instruments Act, 1881, **section 142(1)(b)**. It also allows the court to accept a later filing if the complainant shows sufficient cause for the delay. This is the specific rule governing the filing period for a cheque‑bounce (section 138) complaint.  \n\n(General information only; for personal matters consult a lawyer.)"
+  },
+  {
+   "id": "cheque-punishment",
+   "run": 2,
+   "pass": true,
+   "seconds": 0.6,
+   "given": [
+    "The Negotiable Instruments Act, 1881|s.138"
+   ],
+   "answer": "- Maximum punishment: imprisonment for a term which may be extended to **two years**, and/or a fine which may extend to **twice the amount of the cheque**.  \n\n- This comes from **Section 138 of the Negotiable Instruments Act, 1881**.  \n\n(General information only; not legal advice.)"
+  },
+  {
+   "id": "consumer-limit",
+   "run": 2,
+   "pass": true,
+   "seconds": 0.7,
+   "given": [
+    "The Consumer Protection Act, 2019|s.69"
+   ],
+   "answer": "- A consumer must file a complaint within **two years** from the date the cause of action arose.  \n- This limit is set by **The Consumer Protection Act, 2019, Section 69(1)**.  \n\n- If the consumer misses this period, the complaint can still be entertained if the consumer shows sufficient cause for the delay and the Commission records reasons for condoning it, as per **Section 69(2)**.  \n\n(General information only; for personal matters consult an advocate.)"
+  },
+  {
+   "id": "rti-reply",
+   "run": 2,
+   "pass": true,
+   "seconds": 0.7,
+   "given": [
+    "The Right To Information Act, 2005|s.7"
+   ],
+   "answer": "- A public authority must reply to an RTI application within **30 days** of receipt of the request.  \n- If the information sought concerns a person’s life or liberty, the reply must be given within **48 hours** of receipt.  \n\n**Act & provision:** Right to Information Act, 2005, Section 7(1). This sets the general 30‑day limit and the 48‑hour special limit for life‑or‑liberty matters.  \n\n(General legal information; for specific cases consult an advocate.)"
+  },
+  {
+   "id": "majority",
+   "run": 2,
+   "pass": true,
+   "seconds": 0.3,
+   "given": [
+    "The Majority Act, 1875|s.3"
+   ],
+   "answer": "- Age of majority: 18 years.  \n- Rule from the Majority Act, 1875, Section 3: a person domiciled in India attains majority on completing eighteen years, with the day of birth counted as a whole day and majority beginning at the start of the eighteenth anniversary.  \n\nThus, under Indian law a person becomes an adult at the age of eighteen. This is general legal information, not legal advice."
+  },
+  {
+   "id": "arrest-magistrate",
+   "run": 2,
+   "pass": true,
+   "seconds": 0.9,
+   "given": [
+    "The Constitution Of India|Art.22",
+    "The Bharatiya Nagarik Suraksha Sanhita, 2023|s.58"
+   ],
+   "answer": "- An arrested person must be produced before a magistrate within 24 hours of arrest (excluding travel time to the magistrate’s court).  \n\n- This rule is set out in the Bharatiya Nagarik Suraksha Sanhita, 2023, section 58.  \n\n(General legal information only; for personal matters consult an advocate.)"
+  },
+  {
+   "id": "money-suit",
+   "run": 2,
+   "pass": true,
+   "seconds": 0.3,
+   "given": [
+    "The Limitation Act, 1963, Schedule|Article 19"
+   ],
+   "answer": "- Limitation period: 3 years from the date the loan was made.  \n- This comes from the Limitation Act, 1963, Schedule, article 19, which sets a three‑year limitation for “money payable for money lent” measured from when the loan is made.  \n\n(General legal information; for personal matters consult an advocate.)"
+  },
+  {
+   "id": "minor-contract",
+   "run": 2,
+   "pass": true,
+   "seconds": 0.8,
+   "given": [
+    "The Indian Contract Act, 1872|s.11",
+    "The Indian Contract Act, 1872|s.10"
+   ],
+   "answer": "- No. A contract signed by a minor is not valid because a minor is not competent to contract.  \n- Section 11 of the Indian Contract Act, 1872 states that “Every person is competent to contract who is of the age of majority … and … is not disqualified…”. A minor lacks the age of majority, so the agreement is void.  \n\nThis is general legal information, not legal advice. For personal matters, consult an advocate."
+  },
+  {
+   "id": "cheque-notice",
+   "run": 3,
+   "pass": true,
+   "seconds": 0.7,
+   "given": [
+    "The Negotiable Instruments Act, 1881|s.138"
+   ],
+   "answer": "- The payee must send the demand notice within **30 days** of receiving information from the bank that the cheque was returned unpaid.  \n\nThis requirement is set out in **Section 138 of the Negotiable Instruments Act, 1881**, clause (b) of the proviso. The notice must be in writing and addressed to the drawer of the cheque.  \n\n(General information only; for specific advice, consult a lawyer.)"
+  },
+  {
+   "id": "cheque-pay",
+   "run": 3,
+   "pass": true,
+   "seconds": 0.4,
+   "given": [
+    "The Negotiable Instruments Act, 1881|s.138"
+   ],
+   "answer": "- The drawer must pay the amount within **15 days** of receiving the written notice from the payee/holder.  \n- If payment is not made within those 15 days, the payee can file a complaint under **Section 138 of the Negotiable Instruments Act, 1881**.  \n\nThis 15‑day period follows the notice requirement stipulated in the Act. This is general legal information, not legal advice; consult an advocate for personal matters."
+  },
+  {
+   "id": "cheque-complaint",
+   "run": 3,
+   "pass": true,
+   "seconds": 0.5,
+   "given": [
+    "The Negotiable Instruments Act, 1881|s.142"
+   ],
+   "answer": "- Time limit: **one month** from the date the cause of action arises (i.e., when the cheque is dishonoured).  \n- Provision: Negotiable Instruments Act, 1881, **Section 142(1)(b)**.  \n\nThe section also allows the court to accept a later complaint if the complainant can satisfy the court that there was sufficient cause for the delay. This is the specific rule governing filing of a cheque‑bounce complaint.  \n\n(General information only; for personal matters consult a lawyer.)"
+  },
+  {
+   "id": "cheque-punishment",
+   "run": 3,
+   "pass": true,
+   "seconds": 0.4,
+   "given": [
+    "The Negotiable Instruments Act, 1881|s.138"
+   ],
+   "answer": "- Maximum punishment: imprisonment for a term which may be extended to two years, and/or a fine which may extend to twice the amount of the cheque.  \n\n- This comes from Section 138 of the Negotiable Instruments Act, 1881.  \n\n(General information only; for personal matters consult a lawyer.)"
+  },
+  {
+   "id": "consumer-limit",
+   "run": 3,
+   "pass": true,
+   "seconds": 0.4,
+   "given": [
+    "The Consumer Protection Act, 2019|s.69"
+   ],
+   "answer": "- A consumer must file a complaint within **two years** from the date the cause of action arose.  \n- This limit is set by **The Consumer Protection Act, 2019, Section 69(1)**.  \n\n- If the consumer misses this period, the complaint may still be entertained if the consumer shows sufficient cause for the delay and the Commission records reasons for condoning it, as per **Section 69(2)**.  \n\n(General information; for personal matters consult an advocate.)"
+  },
+  {
+   "id": "rti-reply",
+   "run": 3,
+   "pass": true,
+   "seconds": 0.7,
+   "given": [
+    "The Right To Information Act, 2005|s.7"
+   ],
+   "answer": "- 30 days is the general time limit for a public authority to reply to an RTI application.  \n- If the information sought concerns a person’s life or liberty, the reply must be given within 48 hours of receipt of the request.  \n\n(Section 7(1) of the Right to Information Act, 2005)  \n\nThis is a general rule; for specific cases you may wish to consult an advocate."
+  },
+  {
+   "id": "majority",
+   "run": 3,
+   "pass": true,
+   "seconds": 0.4,
+   "given": [
+    "The Majority Act, 1875|s.3"
+   ],
+   "answer": "- Age of majority: 18 years.  \n- Under the Majority Act, 1875, Section 3, a person domiciled in India attains majority on completing eighteen years, with the day of birth counted as a whole day and majority beginning at the start of the eighteenth anniversary.  \n\nThis is the general rule for determining when a person becomes an adult in India. (This is general legal information, not legal advice.)"
+  },
+  {
+   "id": "arrest-magistrate",
+   "run": 3,
+   "pass": true,
+   "seconds": 0.4,
+   "given": [
+    "The Constitution Of India|Art.22",
+    "The Bharatiya Nagarik Suraksha Sanhita, 2023|s.58"
+   ],
+   "answer": "- An arrested person must be produced before a magistrate within 24 hours of arrest (excluding travel time to the magistrate’s court).  \n- This rule is set out in the Bharatiya Nagarik Suraksha Sanhita, 2023, section 58.  \n\n(General legal information; for personal matters consult an advocate.)"
+  },
+  {
+   "id": "money-suit",
+   "run": 3,
+   "pass": true,
+   "seconds": 0.7,
+   "given": [
+    "The Limitation Act, 1963, Schedule|Article 19"
+   ],
+   "answer": "- Limitation period: 3 years, counted from the date the loan was made.  \n- Source: The Limitation Act, 1963, Schedule, article 19 (“For money payable for money lent. Three years. When the loan is made.”)  \n\nThis is the time limit for filing a civil suit to recover a money‑lent claim in India. (General legal information; consult an advocate for personal advice.)"
+  },
+  {
+   "id": "minor-contract",
+   "run": 3,
+   "pass": true,
+   "seconds": 0.5,
+   "given": [
+    "The Indian Contract Act, 1872|s.11",
+    "The Indian Contract Act, 1872|s.10"
+   ],
+   "answer": "- No. A contract signed by a minor is not valid because a minor is not competent to contract.  \n- The rule comes from the Indian Contract Act, 1872, Section 11, which states that “Every person is competent to contract who is of the age of majority …”. Since a minor lacks the age of majority, the agreement is void.  \n\nThis is general legal information; for advice on a specific case, consult an advocate."
+  }
+ ]
+}

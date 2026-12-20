@@ -104,3 +104,8 @@ Thumbs.db
 # =========================
 backend/uploads/
 frontend/static/uploads/
+
+# =========================
+# Law text and search index (built by services/statutes/build.py; never committed)
+# =========================
+backend/law_data/

@@ -21,7 +21,8 @@ SUMMARY = {'unsupported': []}  # tests can set the fact-check result the stub re
 chat_stub = types.ModuleType('services.chat')
 def _ask(prompt):
     PROMPTS.append(prompt)
-    return f'{prompt}\nStub answer about Indian law.'
+    return {'answer': f'{prompt}\nStub answer about Indian law.',
+            'sources': [{'label': 'Stub Act, 2000, section 1: Short title', 'cited': True}], 'unchecked': []}
 chat_stub.ask = _ask
 sys.modules['services.chat'] = chat_stub
 

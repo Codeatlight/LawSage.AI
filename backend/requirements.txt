@@ -13,6 +13,10 @@ PyMySQL==1.1.2  # only needed when DATABASE_URL points at MySQL
 groq==1.7.0
 python-dotenv==1.2.4
 
+# Law search (build the index once: python -m services.statutes.build)
+fastembed==0.10.0  # small embedding model run with onnxruntime; no PyTorch needed
+numpy==2.3.5
+
 # Document processing
 pdfplumber==0.11.8
 pdfminer.six==20251107

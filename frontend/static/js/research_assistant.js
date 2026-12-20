@@ -33,6 +33,47 @@ document.addEventListener('DOMContentLoaded', () => {
         return message;
     }
 
+    // Under an answer: the sections it cites, any citation that wasn't among the law it was given,
+    // and (folded) every section it was given.
+    function addSources(message, sources, unchecked) {
+        const cited = sources.filter((s) => s.cited);
+        if (cited.length) {
+            const based = document.createElement('div');
+            based.className = 'based-on';
+            const head = document.createElement('p');
+            head.textContent = 'Based on the text of:';
+            const list = document.createElement('ul');
+            cited.forEach((s) => {
+                const li = document.createElement('li');
+                li.textContent = s.label;
+                list.appendChild(li);
+            });
+            based.append(head, list);
+            message.appendChild(based);
+        }
+        if (unchecked.length) {
+            const warn = document.createElement('p');
+            warn.className = 'cite-warn';
+            warn.textContent = `Not checked against the law text: ${unchecked.join(', ')}. Verify before relying on it.`;
+            message.appendChild(warn);
+        }
+        if (sources.length) {
+            const box = document.createElement('details');
+            box.className = 'sources';
+            const summary = document.createElement('summary');
+            summary.textContent = `All ${sources.length} sections LawSage looked up`;
+            const list = document.createElement('ul');
+            sources.forEach((s) => {
+                const li = document.createElement('li');
+                li.textContent = s.label;
+                list.appendChild(li);
+            });
+            box.append(summary, list);
+            message.appendChild(box);
+        }
+        message.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    }
+
     function clearThread() {
         thread.querySelectorAll('.message:not(.welcome)').forEach((m) => m.remove());
         const welcome = thread.querySelector('.welcome');
@@ -60,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(({ ok, data }) => {
                 if (!ok) throw new Error(data.error || 'Sorry, there was an error processing your request.');
                 pending.remove();
-                addMessage(data.response, 'ai');
+                addSources(addMessage(data.response, 'ai'), data.sources || [], data.unchecked || []);
                 if (data.model) document.getElementById('model-name').textContent = data.model;
                 addToList(message, data.response);
             })

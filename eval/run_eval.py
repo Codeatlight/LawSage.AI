@@ -40,19 +40,28 @@ def passes(answer, item):
     return not any(k in text for k in item.get('none_of', []))
 
 
-def run_chat(label, repeat=1):
+def run_chat(label, repeat=1, gap=0):
     from services.chat import ask
     with open(os.path.join(ROOT, 'eval', 'legal_questions.json'), encoding='utf-8') as f:
         items = json.load(f)
     rows = []
     for item in [i for _ in range(repeat) for i in items]:
         start = time.perf_counter()
-        answer = ask(item['question'])
+        result = ask(item['question'])
         secs = time.perf_counter() - start
+        answer = result['answer']
         ok = passes(answer, item)
-        rows.append({'id': item['id'], 'pass': ok, 'seconds': round(secs, 1),
-                     'expected': item['answer'], 'answer': answer})
-        print(f"{'PASS' if ok else 'FAIL'}  {secs:6.1f}s  {item['id']}", flush=True)
+        # 'sections' in a question lists labels (or the start of labels) of the law that answers it.
+        found = None if 'sections' not in item else any(
+            src['label'].lower().startswith(want.lower()) for want in item['sections'] for src in result['sources'])
+        rows.append({'id': item['id'], 'pass': ok, 'seconds': round(secs, 1), 'expected': item['answer'],
+                     'answer': answer, 'sources': result['sources'], 'unchecked': result['unchecked'],
+                     'found_section': found})
+        print(f"{'PASS' if ok else 'FAIL'}  {secs:6.1f}s  {item['id']}"
+              + ('' if found is None else '  section found' if found else '  SECTION MISSED')
+              + (f"  unchecked: {', '.join(result['unchecked'])}" if result['unchecked'] else ''), flush=True)
+        if gap:
+            time.sleep(gap)   # stay under the free tier's tokens-per-minute limit
     score = sum(r['pass'] for r in rows)
     times = sorted(r['seconds'] for r in rows)
     per_run = [sum(r['pass'] for r in rows[i:i + len(items)]) for i in range(0, len(rows), len(items))]
@@ -102,11 +111,12 @@ if __name__ == '__main__':
     parser.add_argument('kind', choices=['chat', 'summaries', 'regrade'])
     parser.add_argument('--label', required=True)
     parser.add_argument('--repeat', type=int, default=1, help='ask every question this many times')
+    parser.add_argument('--gap', type=float, default=0, help='seconds to wait between chat questions')
     args = parser.parse_args()
     os.makedirs(RESULTS, exist_ok=True)
     if args.kind == 'regrade':  # score saved chat answers again with the current rules
         result, kind = regrade(args.label), 'chat'
     else:
-        result, kind = (run_chat(args.label, args.repeat), 'chat') if args.kind == 'chat' else (run_summaries(args.label), 'summaries')
+        result, kind = (run_chat(args.label, args.repeat, args.gap), 'chat') if args.kind == 'chat' else (run_summaries(args.label), 'summaries')
     with open(os.path.join(RESULTS, f'{args.label}_{kind}.json'), 'w', encoding='utf-8') as f:
         json.dump(result, f, indent=2, ensure_ascii=False)

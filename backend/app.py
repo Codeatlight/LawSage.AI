@@ -57,11 +57,13 @@ app.config['REMEMBER_COOKIE_SAMESITE'] = 'Lax'
 
 
 def answer(prompt):
-    """Ask the chat model and tidy the reply. Raises LLMError when the model can't answer."""
-    response = clean_response(prompt, ask(prompt))
+    """Ask the chat model and tidy the reply. Returns {'response', 'sources', 'unchecked'}.
+    Raises LLMError when the model can't answer."""
+    result = ask(prompt)
+    response = clean_response(prompt, result['answer'])
     if len(response) > MAX_RESPONSE_CHARS:
         response = response[:MAX_RESPONSE_CHARS] + "... [Response truncated]"
-    return response
+    return {'response': response, 'sources': result['sources'], 'unchecked': result['unchecked']}
 
 
 def clean_response(prompt, response):
@@ -211,11 +213,11 @@ def chat():
         if error:
             return jsonify({'error': error}), 400
         try:
-            response = answer(user_input)
+            result = answer(user_input)
         except LLMError as e:
             return jsonify({'error': str(e)}), 503
-        save_chat(user_input, response)
-        return jsonify({'response': response, 'model': used_model().split('/')[-1]})
+        save_chat(user_input, result['response'])
+        return jsonify({**result, 'model': used_model().split('/')[-1]})
 
     # ChatHistory has a column named `query`, which hides the usual ChatHistory.query helper.
     previous_chats = db.session.scalars(
@@ -280,11 +282,11 @@ def chat_api():
     if error:
         return jsonify({'error': error}), 400
     try:
-        response = answer(user_input)
+        result = answer(user_input)
     except LLMError as e:
         return jsonify({'error': str(e)}), 503
-    save_chat(user_input, response)
-    return jsonify({'response': response})
+    save_chat(user_input, result['response'])
+    return jsonify(result)
 
 
 @app.route('/api/chat/model-info', methods=['GET'])
@@ -303,7 +305,9 @@ if __name__ == '__main__':
         app.run(debug=True, threaded=True, use_reloader=False, host='127.0.0.1', port=port)
     else:
         from waitress import serve
+        from services import statutes
         host = os.getenv('HOST', '0.0.0.0')
         logging.basicConfig(level=logging.INFO)
+        statutes.library()   # load the law index now, so the first question isn't slower
         logging.info('LawSage.AI serving on http://%s:%s', host, port)
         serve(app, host=host, port=port, threads=4)

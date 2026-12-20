@@ -241,3 +241,14 @@ body.auth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 .check-warn ul { margin: 0; padding-left: 18px; }
 .check-warn small { color: inherit; opacity: .8; }
 .check-ok { color: var(--ink); }
+
+/* Under an answer: the sections of law it was given, and citations that couldn't be checked */
+.message .sources { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.message .sources summary { cursor: pointer; width: fit-content; }
+.message .sources summary:hover { color: var(--ink); }
+.message .sources ul { margin: 6px 0 0; padding-left: 18px; }
+.message .sources li { margin: 2px 0; }
+.message .cite-warn { color: var(--warn); font-size: 13px; }
+.message .based-on { margin-top: 12px; padding: 10px 14px; background: var(--active); border-radius: var(--r-ctl); font-size: 13px; }
+.message .based-on p { margin: 0 0 4px; color: var(--muted); }
+.message .based-on ul { margin: 0; padding-left: 18px; }
