@@ -19,6 +19,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'backend'))
 RESULTS = os.path.join(ROOT, 'eval', 'results')
 
+try:   # GROQ_API_KEY can live in backend/.env, as for the app
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(ROOT, 'backend', '.env'))
+except ImportError:
+    pass
+
 
 def normalize(text):
     # models often write '2\u202fyears' or 'twenty\u2011four': use plain spaces and hyphens
@@ -40,9 +46,9 @@ def passes(answer, item):
     return not any(k in text for k in item.get('none_of', []))
 
 
-def run_chat(label, repeat=1, gap=0):
+def run_chat(label, repeat=1, gap=0, questions='legal_questions.json'):
     from services.chat import ask
-    with open(os.path.join(ROOT, 'eval', 'legal_questions.json'), encoding='utf-8') as f:
+    with open(os.path.join(ROOT, 'eval', questions), encoding='utf-8') as f:
         items = json.load(f)
     rows = []
     for item in [i for _ in range(repeat) for i in items]:
@@ -65,17 +71,20 @@ def run_chat(label, repeat=1, gap=0):
     score = sum(r['pass'] for r in rows)
     times = sorted(r['seconds'] for r in rows)
     per_run = [sum(r['pass'] for r in rows[i:i + len(items)]) for i in range(0, len(rows), len(items))]
-    summary = {'label': label, 'passed': score, 'total': len(rows), 'runs': repeat, 'passed_per_run': per_run,
-               'median_seconds': times[len(times) // 2], 'rows': rows}
-    print(f"\n{label}: {score}/{len(rows)} correct over {repeat} run(s) {per_run}, median {summary['median_seconds']} s per answer")
+    checked = [r for r in rows if r['found_section'] is not None]
+    summary = {'label': label, 'questions': questions, 'passed': score, 'total': len(rows), 'runs': repeat,
+               'passed_per_run': per_run, 'median_seconds': times[len(times) // 2],
+               'section_found': sum(r['found_section'] for r in checked), 'section_checked': len(checked), 'rows': rows}
+    print(f"\n{label}: {score}/{len(rows)} correct over {repeat} run(s) {per_run}, median {summary['median_seconds']} s per answer"
+          + (f", right section found {summary['section_found']}/{len(checked)}" if checked else ''))
     return summary
 
 
 def regrade(label):
-    with open(os.path.join(ROOT, 'eval', 'legal_questions.json'), encoding='utf-8') as f:
-        items = {i['id']: i for i in json.load(f)}
     with open(os.path.join(RESULTS, f'{label}_chat.json'), encoding='utf-8') as f:
         result = json.load(f)
+    with open(os.path.join(ROOT, 'eval', result.get('questions', 'legal_questions.json')), encoding='utf-8') as f:
+        items = {i['id']: i for i in json.load(f)}
     for row in result['rows']:
         row['pass'] = passes(row['answer'], items[row['id']])
         print(f"{'PASS' if row['pass'] else 'FAIL'}  {row['id']}")
@@ -112,11 +121,12 @@ if __name__ == '__main__':
     parser.add_argument('--label', required=True)
     parser.add_argument('--repeat', type=int, default=1, help='ask every question this many times')
     parser.add_argument('--gap', type=float, default=0, help='seconds to wait between chat questions')
+    parser.add_argument('--questions', default='legal_questions.json', help='question file in eval/')
     args = parser.parse_args()
     os.makedirs(RESULTS, exist_ok=True)
     if args.kind == 'regrade':  # score saved chat answers again with the current rules
         result, kind = regrade(args.label), 'chat'
     else:
-        result, kind = (run_chat(args.label, args.repeat, args.gap), 'chat') if args.kind == 'chat' else (run_summaries(args.label), 'summaries')
+        result, kind = (run_chat(args.label, args.repeat, args.gap, args.questions), 'chat') if args.kind == 'chat' else (run_summaries(args.label), 'summaries')
     with open(os.path.join(RESULTS, f'{args.label}_{kind}.json'), 'w', encoding='utf-8') as f:
         json.dump(result, f, indent=2, ensure_ascii=False)

@@ -141,6 +141,7 @@ To try summarization, upload any PDF from [`sample_documents/`](sample_documents
 | `GROQ_API_KEY` | none | Required. Your Groq key; keep it in `backend/.env`, which is never committed. |
 | `GROQ_MODEL` | `openai/gpt-oss-120b` | Model for answers and summaries. Change it here if Groq retires the model. |
 | `GROQ_FALLBACK_MODEL` | `openai/gpt-oss-20b` | Writes summaries when the main model's daily limit is reached. |
+| `GROQ_SEARCH_MODEL` | `qwen/qwen3.8-27b` | Turns each chat question into the legal terms the Acts use, for the law search. Skipped if it is slow (over 3 s) or over its limit. Set it empty to turn it off. |
 | `MAX_UPLOAD_MB` | `10` | Largest PDF accepted |
 | `HOST` / `PORT` | `0.0.0.0` / `5000` | Address the server listens on |
 | `FLASK_DEBUG` | unset | `1` runs Flask's debugger on `127.0.0.1` (never on a public server) |
@@ -149,7 +150,7 @@ Uploaded PDFs are deleted as soon as their text is read, so no user's documents 
 
 ### Law text
 
-Chat answers come from the text of 47 Acts that people ask about most (5,435 sections): for each question LawSage finds the 8 closest sections, gives them to the model, and checks every section the answer cites against them. The law text is not stored in this repository; `python -m services.statutes.build` downloads one copy into `backend/law_data/` from:
+Chat answers come from the text of 47 Acts that people ask about most (5,435 sections): for each question LawSage finds the 8 closest sections (by keywords, by meaning and by section heading, after adding the legal terms for the question: from a glossary of everyday words such as "rent agreement" or "WhatsApp chat", and from a small, fast model, `GROQ_SEARCH_MODEL`; see `services/statutes/`), gives them to the model, and checks every section the answer cites against them. The law text is not stored in this repository; `python -m services.statutes.build` downloads one copy into `backend/law_data/` from:
 
 - [kanoonhq/open-laws](https://huggingface.co/datasets/kanoonhq/open-laws) (CC0 1.0), the text of India's Central Acts as published on India Code;
 - [India Code](https://www.indiacode.nic.in/), Legislative Department, Government of India: the official PDFs of the Bharatiya Nyaya Sanhita, 2023, the Bharatiya Nagarik Suraksha Sanhita, 2023, the Bharatiya Sakshya Adhiniyam, 2023, the Constitution of India and the Limitation Act, 1963 (for its Schedule of time limits).
@@ -166,13 +167,19 @@ pip install pytest
 python -m pytest ..\tests -q
 ```
 
-The 57 tests run offline in a few seconds: the model is replaced by stubs. They cover signup and login (duplicate accounts, password rules, safe redirects after login, logout), chat (history, per-user privacy, prompt limits, error messages when the model fails), uploads (every page read, files deleted afterwards, type and size limits), the PDF extractor, the fact check, the summary rewrite, the fallback model, and the law search and citation check.
+The 64 tests run offline in a few seconds: the model is replaced by stubs. They cover signup and login (duplicate accounts, password rules, safe redirects after login, logout), chat (history, per-user privacy, prompt limits, error messages when the model fails), uploads (every page read, files deleted afterwards, type and size limits), the PDF extractor, the fact check, the summary rewrite, the fallback model, and the law search and citation check.
 
 To measure accuracy against the real model (uses about 15 requests of your Groq allowance per run):
 
 ```powershell
 python eval\run_eval.py chat --label my-run
 python eval\run_eval.py summaries --label my-run
+```
+
+To check only the law search, with no requests (from `backend/`, after building the index):
+
+```powershell
+python ..\eval\check_search.py search_questions.json fresh_questions.json
 ```
 
 ## Deployment

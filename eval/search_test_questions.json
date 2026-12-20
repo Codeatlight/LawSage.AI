@@ -1,0 +1,276 @@
+[
+ {
+  "id": "dv-order",
+  "question": "My husband beats me and threatens me at home. Can a court order him to stop?",
+  "sections": [
+   "The Protection of Women From Domestic Violence Act, 2005, section 12:",
+   "The Protection of Women From Domestic Violence Act, 2005, section 18:"
+  ]
+ },
+ {
+  "id": "eve-teasing",
+  "question": "A man made sexual remarks and sent me vulgar messages at the bus stop.",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 75:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 79:"
+  ]
+ },
+ {
+  "id": "acid",
+  "question": "Someone threw acid on a girl in our area. What is the punishment?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 124:"
+  ]
+ },
+ {
+  "id": "ransom",
+  "question": "A gang took a child and is asking the parents for money to return him.",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 140:"
+  ]
+ },
+ {
+  "id": "partner-took",
+  "question": "My business partner took money from our firm account for himself.",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 314:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 316:"
+  ]
+ },
+ {
+  "id": "fake-id",
+  "question": "Someone made a fake ID card with my name and photo.",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 335:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 336:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 337:",
+   "The Information Technology Act, 2000, section 66C:"
+  ]
+ },
+ {
+  "id": "pay-or-harm",
+  "question": "A person keeps calling and says he will harm my family unless I pay him.",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 308:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 351:"
+  ]
+ },
+ {
+  "id": "house-search",
+  "question": "Can the police search my house without a warrant?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 185:",
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 103:"
+  ]
+ },
+ {
+  "id": "chargesheet-days",
+  "question": "How long can police keep someone in jail before filing the charge sheet?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 187:"
+  ]
+ },
+ {
+  "id": "appeal-conviction",
+  "question": "A magistrate found me guilty. Can I appeal?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 413:",
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 415:"
+  ]
+ },
+ {
+  "id": "last-words",
+  "question": "Before he died my uncle told the nurse who stabbed him. Can the court use what he said?",
+  "sections": [
+   "The Bharatiya Sakshya Adhiniyam, 2023, section 26:"
+  ]
+ },
+ {
+  "id": "spouse-testify",
+  "question": "Can my wife be made to tell the court what I told her in private?",
+  "sections": [
+   "The Bharatiya Sakshya Adhiniyam, 2023, section 128:"
+  ]
+ },
+ {
+  "id": "interfaith",
+  "question": "Can a Hindu man and a Christian woman marry without either converting?",
+  "sections": [
+   "The Special Marriage Act, 1954, section 4:"
+  ]
+ },
+ {
+  "id": "mental-illness-divorce",
+  "question": "Can a Hindu wife get a divorce if her husband has a serious mental illness?",
+  "sections": [
+   "The Hindu Marriage Act, 1955, section 13:"
+  ]
+ },
+ {
+  "id": "child-custody",
+  "question": "We are Hindu and separating. Who keeps our 4 year old child?",
+  "sections": [
+   "The Hindu Minority and Guardianship Act, 1956, section 6:",
+   "The Guardians and Wards Act, 1890, section 17:"
+  ]
+ },
+ {
+  "id": "adult-age",
+  "question": "My son is 17. At what age does he legally become an adult?",
+  "sections": [
+   "The Majority Act, 1875, section 3:"
+  ]
+ },
+ {
+  "id": "defective-machine",
+  "question": "My new washing machine stopped working and the shop will not replace it.",
+  "sections": [
+   "The Consumer Protection Act, 2019, section 35:",
+   "The Consumer Protection Act, 2019, section 39:"
+  ]
+ },
+ {
+  "id": "stamp-rent",
+  "question": "Do I have to pay stamp duty on a rent agreement?",
+  "sections": [
+   "The Indian Stamp Act, 1899, section 3:"
+  ]
+ },
+ {
+  "id": "sublet",
+  "question": "Can my tenant rent out part of my flat to someone else?",
+  "sections": [
+   "The Transfer of Property Act, 1882, section 108:"
+  ]
+ },
+ {
+  "id": "plot-deed",
+  "question": "I paid for a plot. Do I need a registered sale deed for it to become mine?",
+  "sections": [
+   "The Transfer of Property Act, 1882, section 54:",
+   "The Registration Act, 1908, section 17:"
+  ]
+ },
+ {
+  "id": "home-loan-mortgage",
+  "question": "The bank wants my house as security for a loan. What does that mean legally?",
+  "sections": [
+   "The Transfer of Property Act, 1882, section 58:"
+  ]
+ },
+ {
+  "id": "company-owes",
+  "question": "A company owes me money for work and is not paying. Can I start insolvency against it?",
+  "sections": [
+   "The Insolvency and Bankruptcy Code, 2016, section 7:",
+   "The Insolvency and Bankruptcy Code, 2016, section 8:",
+   "The Insolvency and Bankruptcy Code, 2016, section 9:"
+  ]
+ },
+ {
+  "id": "leave-partnership",
+  "question": "I want to leave our partnership business. How do I retire?",
+  "sections": [
+   "The Indian Partnership Act, 1932, section 32:"
+  ]
+ },
+ {
+  "id": "buyer-wont-pay",
+  "question": "I delivered goods but the buyer refuses to pay the price.",
+  "sections": [
+   "The Sale of Goods Act, 1930, section 55:"
+  ]
+ },
+ {
+  "id": "gst-appeal",
+  "question": "How do I challenge a GST demand order?",
+  "sections": [
+   "The Central Goods and Services Tax Act, 2017, section 107:"
+  ]
+ },
+ {
+  "id": "stop-building",
+  "question": "Can a court stop my neighbour from building on my land?",
+  "sections": [
+   "The Specific Relief Act, 1963, section 37:",
+   "The Specific Relief Act, 1963, section 38:",
+   "The Specific Relief Act, 1963, section 39:"
+  ]
+ },
+ {
+  "id": "where-to-sue",
+  "question": "Which court do I file a civil case in, where I live or where the other side lives?",
+  "sections": [
+   "The Code of Civil Procedure, 1908, section 16:",
+   "The Code of Civil Procedure, 1908, section 19:",
+   "The Code of Civil Procedure, 1908, section 20:"
+  ]
+ },
+ {
+  "id": "why-arrested",
+  "question": "The police arrested me and will not say why. Is that allowed?",
+  "sections": [
+   "The Constitution of India, article 22:",
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 47:"
+  ]
+ },
+ {
+  "id": "abandon-parent",
+  "question": "My brother left our old father alone and stopped caring for him. Is that a crime?",
+  "sections": [
+   "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 24:"
+  ]
+ },
+ {
+  "id": "fir-copy",
+  "question": "Do I get a free copy of the FIR?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 173:"
+  ]
+ },
+ {
+  "id": "hidden-camera",
+  "question": "A man secretly filmed women in a changing room.",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 77:",
+   "The Information Technology Act, 2000, section 66E:"
+  ]
+ },
+ {
+  "id": "fired-pregnant",
+  "question": "Can my employer dismiss me because I am pregnant?",
+  "sections": [
+   "The Maternity Benefit Act, 1961, section 12:"
+  ]
+ },
+ {
+  "id": "song-used",
+  "question": "Someone used my song in their video without permission.",
+  "sections": [
+   "The Copyright Act, 1957, section 14:",
+   "The Copyright Act, 1957, section 51:"
+  ]
+ },
+ {
+  "id": "oppose-mark",
+  "question": "Someone applied to register a brand name like mine. Can I object?",
+  "sections": [
+   "The Trade Marks Act, 1999, section 21:"
+  ]
+ },
+ {
+  "id": "gift-cancel",
+  "question": "I gifted my house to my son. Can I take the gift back?",
+  "sections": [
+   "The Transfer of Property Act, 1882, section 126:"
+  ]
+ },
+ {
+  "id": "phone-back",
+  "question": "The police took my phone during an investigation. How do I get it back?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 497:",
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 503:"
+  ]
+ }
+]

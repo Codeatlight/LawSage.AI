@@ -9,6 +9,7 @@ from services import statutes
 from services.statutes import build
 from services.statutes import sources as acts
 from services.statutes.citations import cited, sources, unchecked
+from services.statutes.glossary import expand
 
 NI = 'The Negotiable Instruments Act, 1881'
 SECTIONS = [
@@ -53,6 +54,35 @@ def test_nothing_is_returned_when_no_section_is_close():
     assert lib.find('what is the capital of France?') == []
 
 
+def test_everyday_words_get_the_legal_terms():
+    asked = 'Is a WhatsApp chat printout accepted as evidence in court?'
+    search = expand(asked)
+    assert search.startswith(asked)
+    assert 'electronic record' in search and 'admissibility' in search
+    assert 'lease' in expand('How much notice must my landlord give?')
+    assert expand('What is GDP?') == 'What is GDP?'
+
+
+def test_a_section_named_in_the_question_ranks_first():
+    bns = 'The Bharatiya Nyaya Sanhita, 2023'
+    theft = {'key': f'{bns}|s.303', 'label': f'{bns}, section 303: Theft',
+             'text': 'Whoever intending to take dishonestly any movable property out of the possession of any '
+                     'person without consent moves that property ' * 5 + 'commits theft.'}
+    clerk = {'key': f'{bns}|s.306', 'label': f'{bns}, section 306: Theft by clerk or servant',
+             'text': 'Whoever being a clerk commits theft shall be punished for theft.'}
+    lib = statutes.Library([clerk, theft])
+    assert lib.keyword_ranking('jail term for theft')[0] == 0      # keywords alone prefer the clerk
+    assert lib.find('What is the jail term for theft?')[0]['key'] == f'{bns}|s.303'
+
+
+def test_closeness_is_judged_on_the_users_own_words():
+    # The added term "theft" would match a section, but the question itself is not about law.
+    vectors = np.eye(4, dtype=np.float32)
+    lib = statutes.Library(SECTIONS, vectors,
+                           embed_query=lambda q: [0, 0, 1, 0] if 'theft' in q else [0.3, 0.3, 0.3, 0.3])
+    assert lib.find('My dog stole my sandwich') == []
+
+
 def test_an_unbuilt_library_finds_nothing(tmp_path):
     lib = statutes.load(str(tmp_path))
     assert lib.sections == [] and lib.find('cheque') == []
@@ -86,8 +116,9 @@ def test_prompt_includes_the_found_law():
 def test_ask_returns_sources_and_flags_unsupported_citations(monkeypatch):
     chat = real_chat()
     seen = {}
-    monkeypatch.setattr(chat.statutes, 'find', lambda q: SECTIONS[:2])
+    monkeypatch.setattr(chat.statutes, 'find', lambda q, terms='': seen.update(terms=terms) or SECTIONS[:2])
     monkeypatch.setattr(chat.statutes, 'available', lambda: True)
+    monkeypatch.setattr(chat, 'legal_terms', lambda q: 'dishonour of cheque')
     def fake_complete(messages, **kwargs):
         seen.update(kwargs, system=messages[0]['content'])
         return 'Send notice within 30 days (section 138). Also see section 420.'
@@ -96,6 +127,52 @@ def test_ask_returns_sources_and_flags_unsupported_citations(monkeypatch):
     assert result['sources'] == [{'label': SECTIONS[0]['label'], 'cited': True}, {'label': SECTIONS[1]['label'], 'cited': False}]
     assert result['unchecked'] == ['section 420']
     assert seen['allow_fallback'] is False and 'Cognizance of offences' in seen['system']
+    assert seen['terms'] == 'dishonour of cheque'
+
+
+class FakeGroq:
+    """Stands in for the Groq client: replies with `reply`, or raises `error`."""
+    def __init__(self, reply='', error=None):
+        self.reply, self.error, self.calls = reply, error, 0
+        self.chat = self.completions = self
+
+    def with_options(self, **kwargs):
+        return self
+
+    def create(self, **kwargs):
+        self.calls += 1
+        if self.error:
+            raise self.error
+        message = type('M', (), {'content': self.reply})
+        return type('R', (), {'choices': [type('C', (), {'message': message})]})
+
+
+def test_search_terms_come_from_the_small_model(monkeypatch):
+    from services import llm
+    from services.statutes import terms
+    fake = FakeGroq(reply='  kidnapping for ransom,\n Bharatiya Nyaya Sanhita ')
+    monkeypatch.setattr(llm, '_client', lambda: fake)
+    assert terms.legal_terms('They took a child and want money') == 'kidnapping for ransom, Bharatiya Nyaya Sanhita'
+    fake.reply = 'NONE'
+    assert terms.legal_terms('Tell me a joke') == ''
+
+
+def test_search_goes_ahead_without_terms_when_the_small_model_fails(monkeypatch):
+    from services import llm
+    from services.statutes import terms
+    monkeypatch.setattr(llm, '_client', lambda: FakeGroq(error=TimeoutError()))
+    assert terms.legal_terms('Cheque bounced?') == ''
+    fake = FakeGroq(reply='dishonour of cheque')
+    monkeypatch.setattr(llm, '_client', lambda: fake)
+    monkeypatch.setenv('GROQ_SEARCH_MODEL', '')      # turned off: no request at all
+    assert terms.legal_terms('Cheque bounced?') == '' and fake.calls == 0
+
+
+def test_terms_from_the_search_model_let_short_questions_through():
+    vectors = np.eye(4, dtype=np.float32)
+    lib = statutes.Library(SECTIONS, vectors, embed_query=lambda q: [0.3, 0.3, 0.3, 0.3])
+    assert lib.find('my cheque came back') == []
+    assert lib.find('my cheque came back', terms='dishonour of cheque')[0]['key'] == f'{NI}|s.138'
 
 
 def test_pdf_sections_are_split_and_cleaned():
@@ -147,3 +224,13 @@ def test_long_sections_drop_illustrations_so_the_punishment_fits():
     assert 'Illustrations' not in shown and '(a) A deceives' not in shown
     assert shown.startswith('318. Cheating.') and shown.endswith('up to three years.')
     assert chat.passage('x' * 5000).endswith('[... rest of section not shown]')
+
+
+def test_very_long_sections_keep_their_punishment():
+    chat = real_chat()
+    text = ('356. Defamation.\u2014(1) Whoever by words makes any imputation is said to defame.\n'
+            + 'Exception. A true imputation made for the public good is not defamation.\n' * 60
+            + '(2) Whoever defames another shall be punished with simple imprisonment up to two years.')
+    shown = chat.passage(text)
+    assert shown.startswith('356. Defamation.') and shown.endswith('up to two years.')
+    assert len(shown) <= chat.PASSAGE_CHARS + 10

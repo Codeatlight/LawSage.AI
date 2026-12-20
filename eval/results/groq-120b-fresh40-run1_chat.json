@@ -1,0 +1,1741 @@
+{
+  "label": "groq-120b-fresh40-run1",
+  "questions": "fresh_questions.json",
+  "passed": 30,
+  "total": 40,
+  "runs": 1,
+  "passed_per_run": [
+    30
+  ],
+  "median_seconds": 0.9,
+  "section_found": 28,
+  "section_checked": 40,
+  "rows": [
+    {
+      "id": "cheating-online",
+      "pass": false,
+      "seconds": 3.5,
+      "expected": "Up to seven years and a fine: cheating that makes the victim hand over property.",
+      "answer": "- Maximum punishment: imprisonment for up to **three years** and a fine of up to **₹1 lakh**.\n\n**Why:**  \n- The act was done online, i.e., by means of a computer or communication device.  \n- Under the **Information Technology Act, 2000, section 66D** (“Punishment for cheating by personation by using computer resource”), anyone who cheats by personation through a computer resource is liable to imprisonment of either description for a term which may extend to **three years** and may also be fined up to **₹1 lakh**.\n\n**Other provision:**  \n- The **Bharatiya Nyaya Sanhita, 2023, section 319** (Cheating by personation) also covers this conduct and provides for imprisonment of up to **five years** or a fine, or both. Because the IT Act specifically addresses computer‑based cheating, its penalty is the more directly applicable limit.\n\n**Practical next step:**  \n- File a complaint (FIR) at your local police station or online via the cyber‑crime portal **cybercrime.gov.in**.  \n- Mention the transaction details, screenshots, and any communication with the fraudster.  \n- If you need help with filing or legal representation, you can approach the **District Legal Services Authority** for free legal aid.  \n\n*(This is general information, not legal advice. For your specific case, consult a qualified advocate.)*",
+      "sources": [
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 319: Cheating by personation",
+          "cited": true
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 66D: Punishment for cheating by personation by using computer resource.",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 238: Effect of errors",
+          "cited": false
+        },
+        {
+          "label": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013, section 26: Penalty for non-compliance with provisions of Act.",
+          "cited": false
+        },
+        {
+          "label": "The Transfer of Property Act, 1882, section 79: Mortgage to secure uncertain amount when maximum is expressed.",
+          "cited": false
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 66: Computer related offences.",
+          "cited": false
+        },
+        {
+          "label": "The Transfer of Property Act, 1882, section 46: Transfer for consideration by persons having distinct interests.",
+          "cited": false
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 66B: Punishment for dishonestly receiving stolen computer resource or communication device.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": false
+    },
+    {
+      "id": "cruelty-husband",
+      "pass": true,
+      "seconds": 1.1,
+      "expected": "Up to three years and a fine.",
+      "answer": "- Punishment: Under the Bharatiya Nyaya Sanhita, 2023, section 85, a husband or any relative of the husband who subjects a woman to cruelty can be sentenced to imprisonment for a term that may extend to **three years** and may also be ordered to pay a fine.  \n\n- Definition of “cruelty”: Section 86 of the same Act defines cruelty as either (a) wilful conduct likely to drive the woman to suicide or cause grave injury or danger to her life, limb or health (mental or physical), or (b) harassment aimed at coercing her or her relatives to meet an unlawful demand for property or valuable security.  \n\n**Practical next step**  \n1. Register a **FIR** at the nearest police station (or online via cybercrime.gov.in if the harassment is electronic).  \n2. The police must take cognizance under section 85; if they refuse, you can invoke section 219 of the Bharatiya Nagarik Suraksha Sanhita, 2023, which requires a complaint by the aggrieved woman.  \n3. If you need assistance with filing or legal representation, approach the District Legal Services Authority for free legal aid.  \n\nThis is general information, not legal advice. For your specific case, consult a qualified family‑law advocate.",
+      "sources": [
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 85: Husband or relative of husband of a woman subjecting her to cruelty",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 219: Prosecution for offences against marriage",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 86: Cruelty defined",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Sakshya Adhiniyam, 2023, section 117: Presumption as to abetment of suicide by a married woman",
+          "cited": false
+        },
+        {
+          "label": "The Special Marriage Act, 1954, section 44: Punishment of bigamy.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 80: Dowry death",
+          "cited": false
+        },
+        {
+          "label": "The Hindu Marriage Act, 1955, section 17: Punishment of bigamy.",
+          "cited": false
+        },
+        {
+          "label": "The Juvenile Justice (Care and Protection of Children) Act, 2015, section 75: Punishment for cruelty to child.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "stalking",
+      "pass": true,
+      "seconds": 0.7,
+      "expected": "Up to three years and a fine on first conviction; up to five years after that.",
+      "answer": "- Punishment for stalking (Bharatiya Nyaya Sanhita, 2023, section 78):\n  - First conviction: imprisonment of either description for up to three years and/or a fine.\n  - Second or subsequent conviction: imprisonment of either description for up to five years and/or a fine.\n\nIf you are being stalked, you can file a police complaint (FIR) at the nearest police station or through the cyber‑crime portal cybercrime.gov.in (helpline 1930). The police can then investigate and, if the offence is proved, the offender may be prosecuted under the above provision. If cost is a concern, you may seek free legal aid from the District Legal Services Authority. This is general information, not legal advice; consult a qualified advocate for your specific case.",
+      "sources": [
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 78: Stalking",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 75: Sexual harassment",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Sakshya Adhiniyam, 2023, section 132: Professional communications",
+          "cited": false
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 84B: Punishment for abetment of offences.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 249: Harbouring offender",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 81: Cohabitation caused by man deceitfully inducing belief of lawful marriage",
+          "cited": false
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 67B: Punishment for publishing or transmitting of material depicting children in sexually explicit act, etc., in electronic form.",
+          "cited": false
+        },
+        {
+          "label": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013, section 26: Penalty for non-compliance with provisions of Act.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "defamation",
+      "pass": true,
+      "seconds": 1.1,
+      "expected": "Simple imprisonment up to two years, or fine, or both, or community service.",
+      "answer": "- Punishment: Simple imprisonment for a term which may extend to **two years**, or a fine, or both (and community service is also permissible).  \n\n- Legal basis: **Bharatiya Nyaya Sanhita, 2023, section 356(2)**.  \n\n- Explanation: Defamation occurs when a person makes or publishes any imputation about another, intending to harm or knowing it will likely harm the person’s reputation. The offence is punishable as above; the law also covers printed or engraved material (section 356(3)) and sale of such material (section 356(4)) with the same penalty.  \n\n- Practical next step: If you are the aggrieved party, you must **file a complaint** (a police FIR) because, under section 222 of the Bharatiya Nagarik Suraksha Sanhita, a court takes cognizance of defamation only on a complaint by the person aggrieved. You can lodge the FIR at the nearest police station or, for online harassment, at the cyber‑crime portal **cybercrime.gov.in** (helpline 1930).  \n\n- If you cannot afford a lawyer, approach the **District Legal Services Authority** for free legal aid.  \n\n(These are general legal information, not personal legal advice. For your specific case, consult a qualified advocate.)",
+      "sources": [
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 222: Prosecution for defamation",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 356: Defamation",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 355: Misconduct in public by a drunken person",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Children From Sexual Offences Act, 2012, section 22: Punishment for false complaint or false information.",
+          "cited": false
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 66F: Punishment for cyber terrorism.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 292: Punishment for public nuisance in cases not otherwise provided for",
+          "cited": false
+        },
+        {
+          "label": "The Consumer Protection Act, 2019, section 89: Punishment for false or misleading advertisement.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 174: Punishment for undue influence or personation at an election",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "theft",
+      "pass": false,
+      "seconds": 0.9,
+      "expected": "Up to three years, or fine, or both.",
+      "answer": "- Maximum jail term for theft in India: **up to 10 years imprisonment** (with possible fine).\n\n**Basis:** Bharatiya Nyaya Sanhita, 2023, Section 307 – “Theft after preparation made for causing death, hurt or restraint … shall be punished with rigorous imprisonment for a term which may extend to ten years, and shall also be liable to fine.” This provision covers the most serious form of theft where the offender prepares violence or threat to commit the theft or to escape, and it carries the highest maximum sentence among the theft‑related offences listed.\n\n**Practical next step:** If you are a victim of such theft, file an FIR (First Information Report) at the nearest police station or online via the cyber‑crime portal (cybercrime.gov.in) if the theft involved electronic means. You may also approach a lawyer for advice on filing a legal notice or pursuing criminal prosecution. Free legal aid is available through the District Legal Services Authority if cost is a concern.",
+      "sources": [
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 307: Theft after preparation made for causing death, hurt or restraint in order to committing of theft",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 306: Theft by clerk or servant of property in possession of master",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 304: Snatching",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 134: Assault or criminal force in attempt to commit theft of property carried by a person",
+          "cited": false
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 66C: Punishment for identity theft.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 313: Punishment for belonging to gang of robbers, etc",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 305: Theft in a dwelling house, or means of transportation or place of worship, etc",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 112: Petty organised crime",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": false
+    },
+    {
+      "id": "death-threat",
+      "pass": true,
+      "seconds": 0.9,
+      "expected": "Criminal intimidation by threat of death: up to seven years, or fine, or both.",
+      "answer": "- Punishment: Threatening to kill you is “criminal intimidation” under **The Bharatiya Nyaya Sanhita, 2023, section 351(3)**.  \n  The offender can be sentenced to imprisonment of either description for a term **up to seven years**, and may also be fined, or both.\n\n- Explanation: Section 351(1) defines criminal intimidation as any threat to cause injury to a person’s life, reputation or property. Sub‑section (3) specifically deals with threats to cause death (or grievous hurt, etc.) and raises the maximum imprisonment to seven years.\n\n- Practical next step: If you feel unsafe, you can file an **FIR** (First Information Report) at the nearest police station. The FIR will trigger investigation under the above provision. If you need help with the process, you may approach the **District Legal Services Authority** for free legal aid. This is general information, not legal advice; consult a criminal lawyer for your specific case.",
+      "sources": [
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 351: Criminal intimidation",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 109: Attempt to murder",
+          "cited": false
+        },
+        {
+          "label": "The Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act, 1989, section 5: Enhanced punishment subsequent conviction.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 104: Punishment for murder by life-convict",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 10: Punishment of person guilty of one of several offences, judgment stating that it is doubtful of which",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Children From Sexual Offences Act, 2012, section 6: Punishment for aggravated penetrative sexual assault.",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Children From Sexual Offences Act, 2012, section 22: Punishment for false complaint or false information.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 262: Resistance or obstruction by a person to his lawful apprehension",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "dowry-death",
+      "pass": true,
+      "seconds": 0.6,
+      "expected": "At least seven years, up to imprisonment for life.",
+      "answer": "- Minimum punishment: imprisonment for **at least seven years**, which may be extended to life imprisonment.  \n\n**Legal basis**: Bharatiya Nyaya Sanhita, 2023, Section 80(2) – “Whoever commits dowry death shall be punished with imprisonment for a term which shall not be less than seven years but which may extend to imprisonment for life.”  \n\nNext step: If you are a victim’s relative, you can file an FIR (First Information Report) at the nearest police station. The police will investigate under this provision. If needed, you may also approach a lawyer for legal advice or seek free legal aid from the District Legal Services Authority. This is general information, not legal advice.",
+      "sources": [
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 80: Dowry death",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Sakshya Adhiniyam, 2023, section 118: Presumption as to dowry death",
+          "cited": false
+        },
+        {
+          "label": "The Dowry Prohibition Act, 1961, section 6: Dowry to be for the benefit of the wife or her heirs.",
+          "cited": false
+        },
+        {
+          "label": "The Dowry Prohibition Act, 1961, section 4: Penalty for demanding dowry.",
+          "cited": false
+        },
+        {
+          "label": "The Dowry Prohibition Act, 1961, section 5: Agreement for giving or taking dowry to be void.",
+          "cited": false
+        },
+        {
+          "label": "The Dowry Prohibition Act, 1961, section 3: Penalty for giving or taking dowry.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 103: Punishment for murder",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 55: Abetment of offence punishable with death or imprisonment for life",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "negligent-death",
+      "pass": true,
+      "seconds": 0.9,
+      "expected": "Up to five years and a fine.",
+      "answer": "- Punishment for causing death by negligence: imprisonment up to 5 years and a fine (Bharatiya Nyaya Sanhita, 2023 section 106 (1)).  \n- If the negligent act is done by a registered medical practitioner while performing a medical procedure, the maximum term is reduced to 2 years plus a fine (same section, sub‑clause).  \n- If the death results from rash and negligent driving and the offender fails to report it to a police officer or magistrate, the term can extend to 10 years plus a fine (section 106 (2)).  \n\nPractical step: file an FIR at the nearest police station (or online at cybercrime.gov.in if it involves digital evidence). You may also approach a lawyer to send a legal notice to the responsible party. Free legal aid is available from the District Legal Services Authority if cost is a concern. This is general information, not legal advice; consult an advocate for your specific case.",
+      "sources": [
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 106: Causing death by negligence",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 66: Punishment for causing death or resulting in persistent vegetative state of victim",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 102: Culpable homicide by causing death of person other than person whose death was intended",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 42: When such right extends to causing any harm other than death",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 109: Attempt to murder",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 104: Punishment for murder by life-convict",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 90: Death caused by act done with intent to cause miscarriage",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 103: Punishment for murder",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "police-confession",
+      "pass": true,
+      "seconds": 0.9,
+      "expected": "No: a confession to a police officer cannot be proved against the accused.",
+      "answer": "- No. A confession made to a police officer cannot be proved against the accused in court.  \n- This rule is in the Bharatiya Sakshya Adhiniyam, 2023, **section 23(1)**, which says a confession to a police officer “shall not be proved as against a person accused of any offence.”  \n\n- A confession made while the accused is in police custody can be used only if it is made **in the immediate presence of a Magistrate** (section 23(2)).  \n\nPractical step: If you have given a confession to police and wish to challenge its use, you can raise the objection before the trial court under section 23. If needed, consult a criminal defence advocate. Free legal aid is available from the District Legal Services Authority if cost is a barrier. This is general information, not legal advice.",
+      "sources": [
+        {
+          "label": "The Bharatiya Sakshya Adhiniyam, 2023, section 23: Confession to police officer",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 183: Recording of confessions and statements",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Sakshya Adhiniyam, 2023, section 24: Consideration of proved confession affecting person making it and others jointly under trial for same offence",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 181: Statements to police and use thereof",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Sakshya Adhiniyam, 2023, section 22: Confession caused by inducement, threat, coercion or promise, when irrelevant in criminal proceeding",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Children From Sexual Offences Act, 2012, section 24: Recording of statement of a child.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 358: Power to proceed against other persons appearing to be guilty of offence",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 299: Statements of accused not to be used",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "whatsapp-evidence",
+      "pass": false,
+      "seconds": 1.1,
+      "expected": "Yes, as an electronic record, with a certificate submitted along with it.",
+      "answer": "- Yes. A printed WhatsApp chat can be admitted as documentary evidence in an Indian court, provided it is properly authenticated.\n\n- Under the Bharatiya Sakshya Adhiniyam, 2023 (BSA), section 147, a witness may be asked to produce the original document or, if the original is not available, the court may allow secondary evidence (e.g., a printout) once the party shows that the original cannot be produced and that the secondary evidence is reliable.\n\n- The party offering the chat must:\n  - Show the printout is a true copy of the electronic message (e.g., by having the phone or device shown to the court, or by a forensic expert confirming the content and timestamp).\n  - Explain how the printout was generated (screen‑capture, export, etc.) and preserve the metadata if possible.\n  - If the opposite party objects, the court may order the original device or the electronic record to be produced, or may direct further evidence under BNS section 432 (appellate court) or BSA section 147.\n\nPractical next step in India:\n- File a **legal notice** attaching the printout and a brief affidavit stating its authenticity.\n- If the matter proceeds to court, be ready to produce the phone/device or a forensic report for the judge’s verification.\n- If you cannot afford a lawyer, seek free legal aid from the District Legal Services Authority.",
+      "sources": [
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 432: Appellate Court may take further evidence or direct it to be taken",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Sakshya Adhiniyam, 2023, section 147: Evidence as to matters in writing",
+          "cited": true
+        },
+        {
+          "label": "The Arbitration and Conciliation Act, 1996, section 27: Court assistance in taking evidence.",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Children From Sexual Offences Act, 2012, section 38: Assistance of an interpreter or expert while recording evidence of child.",
+          "cited": false
+        },
+        {
+          "label": "The Code of Civil Procedure, 1908, section 138: Power of High Court to require evidence to be recorded in English.",
+          "cited": false
+        },
+        {
+          "label": "The Trade Marks Act, 1999, section 98: Appearance of Registrar in legal proceedings.",
+          "cited": false
+        },
+        {
+          "label": "The Negotiable Instruments Act, 1881, section 145: Evidence on affidavit.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Sakshya Adhiniyam, 2023, section 167: Using, as evidence, of document production of which was refused on notice",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": false
+    },
+    {
+      "id": "police-custody",
+      "pass": true,
+      "seconds": 1.2,
+      "expected": "At most fifteen days in all, in one go or in parts.",
+      "answer": "- Under the Bharatiya Nagarik Suraksha Sanhita, 2023 (the criminal procedure code), a person arrested without a warrant must be produced before a Magistrate or the officer in charge of the police station “without unnecessary delay” and cannot be detained for more than **24 hours** (Section 58), unless a Magistrate issues a special order under Section 187.\n\n- If the investigation cannot be completed within those 24 hours, the police must forward the accused and the case diary to the nearest Magistrate (Section 187(1)). The Magistrate may then authorise further detention:\n  - Up to **15 days** in total during the initial 40‑day (or 60‑day) investigation period (Section 187(2)).\n  - Beyond 15 days, the Magistrate may extend detention but not beyond **90 days** for offences punishable with death, life imprisonment, or ten‑year imprisonment, and **60 days** for all other offences (Section 187(3)).\n\n**Practical next step:** If you or someone you know is being held beyond 24 hours, ask the police to produce the person before a Magistrate. If the Magistrate’s order is not forthcoming, you may approach a senior police officer or file a complaint with the District Legal Services Authority for free legal aid. This is general information, not legal advice; consult a qualified advocate for your specific case.",
+      "sources": [
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 58: Person arrested not to be detained more than twenty-four hours",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 187: Procedure when investigation cannot be completed in twenty-four hours",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 40: Arrest by private person and procedure on such arrest",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 35: When police may arrest without warrant",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 49: Search of arrested person",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 170: Arrest to prevent commission of cognizable offences",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 202: Power to arrest without warrant.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 57: Person arrested to be taken before Magistrate or officer in charge of police station",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "e-fir",
+      "pass": true,
+      "seconds": 0.9,
+      "expected": "Within three days.",
+      "answer": "- Under the Bharatiya Nagarik Suraksha Sanhita, 2023, section 173(1)(ii), an information given by electronic communication must be signed by the informant **within three days** of sending it.  \n\n- The police officer then records the substance of that information in the prescribed register.  \n\n**Next step:** After sending the email, make sure you sign (or otherwise authenticate) the message within three days. Keep a copy of the signed email as proof. If you need further help, you can approach a local advocate or the District Legal Services Authority for free legal aid. This is general information, not legal advice.",
+      "sources": [
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 173: Information in cognizable cases",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 230: Supply to accused of copy of police report and otoher documents",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 262: When accused shall be discharged",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 193: Report of police officer on completion of investigation",
+          "cited": false
+        },
+        {
+          "label": "The Juvenile Justice (Care and Protection of Children) Act, 2015, section 74: Prohibition on disclosure of identity of children.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 59: Police to report apprehensions",
+          "cited": false
+        },
+        {
+          "label": "The Juvenile Justice (Care and Protection of Children) Act, 2015, section 13: Information to parents, guardian or probation officer.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 120: Forfeiture of property in certain cases",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "rti-life",
+      "pass": true,
+      "seconds": 1.0,
+      "expected": "Within 48 hours.",
+      "answer": "- Time limit: The public authority must provide the information within **48 hours** of receiving the request when the information concerns a person’s life or liberty.  \n\n- Legal basis: Right to Information Act, 2005, **Section 7(1)** – “Provided that where the information sought for concerns the life or liberty of a person, the same shall be provided within forty‑eight hours of the receipt of the request.”  \n\n- Explanation: Normally the RTI response time is 30 days, but the Act makes an exception for life‑or‑liberty matters, requiring a much faster turnaround of two days.  \n\n- Practical next step: Submit the RTI request in writing (or electronically) to the Central or State Public Information Officer, clearly stating that the information relates to life or liberty. If the authority does not respond within 48 hours, you can file a complaint with the State Information Commission (or Central Information Commission) and may seek a penalty of up to ₹25,000 under **Section 20**. Free legal aid is available from the District Legal Services Authority if cost is a barrier. This is general information, not legal advice; consult an advocate for your specific case.",
+      "sources": [
+        {
+          "label": "The Right to Information Act, 2005, section 7: Disposal of request.",
+          "cited": true
+        },
+        {
+          "label": "The Right to Information Act, 2005, section 20: Penalties.",
+          "cited": true
+        },
+        {
+          "label": "The Indian Succession Act, 1925, section 114: Rule against perpetuity.",
+          "cited": false
+        },
+        {
+          "label": "The Arbitration and Conciliation Act, 1996, section 29B: Fast track procedure.",
+          "cited": false
+        },
+        {
+          "label": "The Right to Information Act, 2005, section 6: Request for obtaining information.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Sakshya Adhiniyam, 2023, section 156: Exclusion of evidence to contradict answers to questions testing veracity",
+          "cited": false
+        },
+        {
+          "label": "The Code of Civil Procedure, 1908, section 77: Letter of request.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 115: Assistance in relation to orders of attachment or forfeiture of property",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "rti-appeal",
+      "pass": true,
+      "seconds": 0.8,
+      "expected": "Within 30 days of the decision (or of the deadline passing); a late appeal can be allowed for sufficient cause.",
+      "answer": "- Time limit: 30 days from the date the Central/Public Information Officer (CIO/PIO) gave the decision (or from the expiry of the statutory time‑limit for a decision).  \n\n- Basis: Right to Information Act 2005, Section 19(1). It says any person aggrieved by a decision of the CIO/PIO may, “within thirty days from the expiry of such period or from the receipt of such decision,” prefer an appeal to the senior officer.  \n\n- Practical step: Draft a written appeal to the senior officer (the officer senior in rank to the CIO/PIO) stating the RTI reference number, the decision you are challenging, and the grounds for appeal. Send it within the 30‑day window (or as soon as possible). If you miss the deadline, you can still apply, but you must show “sufficient cause” for the delay; the senior officer may admit the appeal up to an additional 30 days.  \n\n- If the senior officer’s decision is also unsatisfactory, you can file a second appeal to the Central Information Commission (or State Information Commission) within 90 days of the senior officer’s decision.  \n\n- If cost is a concern, you may seek free legal aid from the District Legal Services Authority.  \n\nThis is general information, not legal advice; consult an advocate for advice specific to your case.",
+      "sources": [
+        {
+          "label": "The Right to Information Act, 2005, section 19: Appeal.",
+          "cited": true
+        },
+        {
+          "label": "The Insolvency and Bankruptcy Code, 2016, section 100: Admission or rejection of application.",
+          "cited": false
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 62: Appeal to High Court.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 89: Appeal from order rejecting application for restoration of attached property",
+          "cited": false
+        },
+        {
+          "label": "The Insolvency and Bankruptcy Code, 2016, section 62: Appeal to Supreme Court.",
+          "cited": false
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 24: Procedure for grant or rejection of licence.",
+          "cited": false
+        },
+        {
+          "label": "The Central Goods and Services Tax Act, 2017, section 30: Revocation of cancellation of registration.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 214: Effect of appeal and revision on orders passed by original authority.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "mutual-divorce",
+      "pass": true,
+      "seconds": 0.7,
+      "expected": "At least six months (and not more than eighteen months).",
+      "answer": "- The second motion (the final filing for divorce) can be made **not earlier than six months and not later than eighteen months** after the date the joint petition for divorce was first presented.  \n\nThis rule comes from the mutual‑consent divorce provisions in both the Special Marriage Act, 1954 (section 28(2)) and the Hindu Marriage Act, 1955 (section 13B(2)).  \n\n**Practical next step:** File the first joint petition in the district court, wait at least six months, then file the second motion within the 18‑month window. If you need help drafting the petitions or navigating the court process, consult a family‑law advocate. Free legal aid may be available from the District Legal Services Authority if cost is a concern. This is general information, not legal advice.",
+      "sources": [
+        {
+          "label": "The Special Marriage Act, 1954, section 28: Divorce by mutual consent.",
+          "cited": true
+        },
+        {
+          "label": "The Hindu Marriage Act, 1955, section 13B: Divorce by mutual consent.",
+          "cited": true
+        },
+        {
+          "label": "The Special Marriage Act, 1954, section 29: Restriction on petitions for divorce during first one year after marriage.",
+          "cited": false
+        },
+        {
+          "label": "The Special Marriage Act, 1954, section 34: Duty of court in passing decrees.",
+          "cited": false
+        },
+        {
+          "label": "The Hindu Marriage Act, 1955, section 23: Decree in proceedings.",
+          "cited": false
+        },
+        {
+          "label": "The Consumer Protection Act, 2019, section 37: Reference to mediation.",
+          "cited": false
+        },
+        {
+          "label": "The Hindu Marriage Act, 1955, section 15: Divorced persons when may marry again.",
+          "cited": false
+        },
+        {
+          "label": "The Special Marriage Act, 1954, section 30: Remarriage of divorced persons.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "hindu-marriage-age",
+      "pass": true,
+      "seconds": 0.9,
+      "expected": "21 for the groom and 18 for the bride.",
+      "answer": "- Minimum age: Bride ≥ 18 years; Groom ≥ 21 years.  \n- This comes from the Hindu Marriage Act, 1955, **Section 5(iii)**, which sets the age condition for a valid Hindu marriage.  \n\nIf you need proof of marriage, you may register it under the Hindu Marriage Register (Section 8). For any dispute about age or consent, you can approach the family court. Free legal aid is available from the District Legal Services Authority if cost is a concern. This is general information, not legal advice; consult a family‑law advocate for your specific case.",
+      "sources": [
+        {
+          "label": "The Hindu Marriage Act, 1955, section 5: Conditions for a Hindu marriage.",
+          "cited": true
+        },
+        {
+          "label": "The Hindu Marriage Act, 1955, section 8: Registration of Hindu marriages.",
+          "cited": true
+        },
+        {
+          "label": "The Special Marriage Act, 1954, section 21A: Special provision in certain cases.",
+          "cited": false
+        },
+        {
+          "label": "The Hindu Marriage Act, 1955, section 29: Savings.",
+          "cited": false
+        },
+        {
+          "label": "The Hindu Marriage Act, 1955, section 1: Short title and extent.",
+          "cited": false
+        },
+        {
+          "label": "The Hindu Marriage Act, 1955, section 15: Divorced persons when may marry again.",
+          "cited": false
+        },
+        {
+          "label": "The Hindu Marriage Act, 1955, section 17: Punishment of bigamy.",
+          "cited": false
+        },
+        {
+          "label": "The Hindu Adoptions and Maintenance Act, 1956, section 10: Persons who may be adopted.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "court-marriage-notice",
+      "pass": true,
+      "seconds": 0.8,
+      "expected": "At least 30 days.",
+      "answer": "- The Special Marriage Act, 1954, section 5 requires that at least one of the parties must have **resided in the district for not less than thirty days** immediately before giving the written notice of the intended marriage to the Marriage Officer.  \n\nPractical step: stay in the district for at least 30 days, then submit the notice in the prescribed form to the local Marriage Officer. If you need help with the notice form, you can approach a family‑law advocate or the office of the Marriage Officer in that district. This is general information, not legal advice; consult a lawyer for your specific case.",
+      "sources": [
+        {
+          "label": "The Special Marriage Act, 1954, section 5: Notice of intended marriage.",
+          "cited": true
+        },
+        {
+          "label": "The Special Marriage Act, 1954, section 29: Restriction on petitions for divorce during first one year after marriage.",
+          "cited": false
+        },
+        {
+          "label": "The Special Marriage Act, 1954, section 14: New notice when marriage not solemnized within three months.",
+          "cited": false
+        },
+        {
+          "label": "The Special Marriage Act, 1954, section 28: Divorce by mutual consent.",
+          "cited": false
+        },
+        {
+          "label": "The Special Marriage Act, 1954, section 17: Appeals from orders under section 16.",
+          "cited": false
+        },
+        {
+          "label": "The Special Marriage Act, 1954, section 15: Registration of marriages celebrated in other forms.",
+          "cited": false
+        },
+        {
+          "label": "The Special Marriage Act, 1954, section 31: Court to which petition should be made.",
+          "cited": false
+        },
+        {
+          "label": "The Special Marriage Act, 1954, section 7: Objection to marriage.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "parent-maintenance",
+      "pass": true,
+      "seconds": 0.9,
+      "expected": "Up to Rs 10,000 a month (the State sets the limit within that).",
+      "answer": "- Maximum monthly maintenance a child can be ordered to pay a parent or senior citizen is **₹10,000 per month**.  \n\nThis limit comes from **The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, Section 9(2)**, which states that the State Government may prescribe a ceiling for the allowance, and that ceiling “shall not exceed ten thousand rupees per month.”  \n\nIn practice, the Tribunal will assess the applicant’s needs and the child’s means, but it cannot order more than the prescribed ceiling.  \n\n**Next step:** If you need a maintenance order, file an application under **Section 5** of the same Act with the Maintenance Tribunal. The Tribunal will hold a hearing, determine the amount (up to ₹10,000), and issue an order. If the child fails to comply, you can approach the court for execution of the order.  \n\n(If you cannot afford a lawyer, seek free legal aid from the District Legal Services Authority.)",
+      "sources": [
+        {
+          "label": "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 9: Order for maintenance.",
+          "cited": true
+        },
+        {
+          "label": "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 5: Application for maintenance.",
+          "cited": true
+        },
+        {
+          "label": "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 4: Maintenance of parents and senior citizens.",
+          "cited": false
+        },
+        {
+          "label": "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 1: Short title, extent, application and commencement.",
+          "cited": false
+        },
+        {
+          "label": "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 2: Definitions.",
+          "cited": false
+        },
+        {
+          "label": "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 13: Deposit of maintenance amount.",
+          "cited": false
+        },
+        {
+          "label": "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 12: Option regarding maintenance in certain cases.",
+          "cited": false
+        },
+        {
+          "label": "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 20: Medical support for senior citizens.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "posh-complaint",
+      "pass": true,
+      "seconds": 0.9,
+      "expected": "Within three months of the incident (or the last incident).",
+      "answer": "- Time limit: A woman must lodge a written complaint within **three months** of the incident.  \n- If the harassment is a series of incidents, the period is three months from the **last** incident.  \n- The Internal Committee (or Local Committee, if the Internal Committee is not formed) may, **in writing**, extend this period, but the total extension cannot exceed **another three months**.\n\n**Legal basis:** Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 – Section 9(1).\n\n**Practical next step:**  \n- Draft a written complaint and submit it to the Internal Committee of your employer (or the Local Committee if no Internal Committee exists).  \n- If you need assistance writing the complaint, ask the Committee’s presiding officer or any member for reasonable help, as the Act requires.  \n- Keep a copy of the complaint and any acknowledgment for your records.  \n\nIf the employer does not act or you face retaliation, you may approach the District Officer or the appropriate labour/consumer forum, and you can also seek free legal aid from the District Legal Services Authority. This is general information, not legal advice; consult a qualified advocate for advice specific to your case.",
+      "sources": [
+        {
+          "label": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013, section 9: Complaint of sexual harassment.",
+          "cited": true
+        },
+        {
+          "label": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013, section 3: Prevention of sexual harassment.",
+          "cited": false
+        },
+        {
+          "label": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013, section 19: Duties of employer.",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Children From Sexual Offences Act, 2012, section 12: Punishment for sexual harassment.",
+          "cited": false
+        },
+        {
+          "label": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013, section 13: Inquiry report.",
+          "cited": false
+        },
+        {
+          "label": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013, section 16: Prohibition of publication or making known contents of complaint and inquiry proceedings.",
+          "cited": false
+        },
+        {
+          "label": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013, section 1: Short title, extent and commencement.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 75: Sexual harassment",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "drunk-driving",
+      "pass": true,
+      "seconds": 0.9,
+      "expected": "Up to six months, or a fine of Rs 10,000, or both.",
+      "answer": "- **Punishment for a first‑time offence of drunk driving** – Motor Vehicles Act, 1988, **section 185**.  \n  - Imprisonment up to **six months**, **or** a fine of **₹10,000**, **or** both.\n\n- This applies when a driver’s blood‑alcohol level exceeds 30 mg per 100 ml, or when under the influence of drugs to the extent of losing control of the vehicle.\n\n**Practical next step**  \nIf you have been charged, you may file a defence before the magistrate handling the case. If you are the victim or a concerned citizen, you can lodge an FIR (First Information Report) at the nearest police station. For legal help, you can approach a criminal defence lawyer; if cost is a barrier, apply for free legal aid through the District Legal Services Authority. This information is general and not legal advice.",
+      "sources": [
+        {
+          "label": "The Motor Vehicles Act, 1988, section 185: Driving by a drunken person or by a person under the influence of drugs.",
+          "cited": true
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 186: Driving when mentally or physically unfit to drive.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 184: Driving dangerously.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 196: Driving uninsured vehicle.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 19: Power of licensing authority to disqualify from holding a driving licence or revoke such licence.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 177: General provision for punishment of offences.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 199A: Offences by juveniles.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 21: Suspension of driving licence in certain cases.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "driving-age",
+      "pass": true,
+      "seconds": 0.7,
+      "expected": "18.",
+      "answer": "- Legal age to drive a car (a motor vehicle) in India: **18 years**.  \n\n**Why:** Section 4 of the Motor Vehicles Act, 1988 states that no person under the age of eighteen may drive a motor vehicle in any public place. The provision for younger drivers applies only to motorcycles up to 50 cc (age 16) and does not cover cars.  \n\n**Next step:** If you are 18 or older, apply for a learner’s licence and then a driving licence at the Regional Transport Office (RTO) in your state. If you need help with the application fee or documentation, you may seek free legal aid from the District Legal Services Authority.  \n\n*(This is general information, not legal advice. For personal issues, consult a qualified advocate.)*",
+      "sources": [
+        {
+          "label": "The Motor Vehicles Act, 1988, section 4: Age limit in connection with driving of motor vehicles.",
+          "cited": true
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 7: Restrictions on the granting of learner’s licences for certain vehicles.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 18: Driving Licences to drive motor vehicles, belonging to the Central Government.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 59: Power to fix the age limit of motor vehicle.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 180: Allowing unauthorised persons to drive vehicles.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 14: Currency of licences to drive motor vehicles.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 183: Driving at excessive speed, etc.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 9: Grant of driving licence.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "no-licence",
+      "pass": false,
+      "seconds": 1.0,
+      "expected": "Rs 5,000, or up to three months in prison, or both.",
+      "answer": "- Fine for driving without a licence: up to ₹10,000 (and/or imprisonment up to three months).  \n\nThis comes from the Motor Vehicles Act, 1988, **section 182(1)**, which penalises a person who is disqualified and drives a motor vehicle, or obtains a licence without disclosing prior endorsements. The provision specifies a fine not exceeding ten thousand rupees, or imprisonment for up to three months, or both.  \n\n**Next step in India:**  \nIf you have been stopped or charged, you may receive a notice from the police. You can contest the fine in the appropriate magistrate’s court. If you cannot afford a lawyer, apply for free legal aid through the District Legal Services Authority. This is general information, not legal advice; consult a qualified advocate for your specific case.",
+      "sources": [
+        {
+          "label": "The Motor Vehicles Act, 1988, section 182: Offences relating to licences.",
+          "cited": true
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 6: Restrictions on the holding of driving licences.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 3: Necessity for driving licence.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 7: Restrictions on the granting of learner’s licences for certain vehicles.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 9: Grant of driving licence.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 10: Form and contents of licences to drive.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 25: Transfer of endorsement and issue of driving licence free from endorsement.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 22: Suspension or cancellation of driving licence on conviction.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": false
+    },
+    {
+      "id": "identity-theft",
+      "pass": true,
+      "seconds": 1.0,
+      "expected": "Identity theft: up to three years and a fine up to Rs 1 lakh.",
+      "answer": "- Punishment: Imprisonment of either description for a term which may extend to three years and a fine which may extend to ₹1 lakh.  \n\n**Legal basis**  \n- *Information Technology Act, 2000, sec. 66C* – makes it an offence to fraudulently use another person’s electronic signature, password or any other unique identification feature.  \n- *Information Technology Act, 2000, sec. 66D* – also punishes cheating by personation using any communication device or computer resource. Both sections prescribe the same maximum penalty (up to three years’ imprisonment and a fine up to ₹1 lakh).  \n\n**Practical next step**  \n- File an FIR at the nearest police station (or online via cybercrime.gov.in) reporting unauthorised use of your password and impersonation.  \n- If you wish to claim damages, you may first send a legal notice to the offender.  \n\nIf cost is a concern, you can approach the District Legal Services Authority for free legal aid. This is general information, not legal advice; consult a lawyer for advice specific to your case.",
+      "sources": [
+        {
+          "label": "The Information Technology Act, 2000, section 66C: Punishment for identity theft.",
+          "cited": true
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 66D: Punishment for cheating by personation by using computer resource.",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 336: Forgery",
+          "cited": false
+        },
+        {
+          "label": "The Indian Succession Act, 1925, section 142: Specific legacy defined.",
+          "cited": false
+        },
+        {
+          "label": "The Indian Succession Act, 1925, section 152: Ademption explained.",
+          "cited": false
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 66B: Punishment for dishonestly receiving stolen computer resource or communication device.",
+          "cited": false
+        },
+        {
+          "label": "The Indian Succession Act, 1925, section 150: Demonstrative legacy defined.",
+          "cited": false
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 66E: Punishment for violation of privacy.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "obscene-online",
+      "pass": true,
+      "seconds": 0.9,
+      "expected": "Up to three years and a fine up to Rs 5 lakh.",
+      "answer": "- Punishment for the first conviction: imprisonment of either description for a term that may extend to **three years**, and a fine that may extend to **₹5 lakh**.  \n\nThis comes from **The Information Technology Act, 2000, Section 67**, which deals with publishing or transmitting obscene material in electronic form. “Obscene” means material that is lascivious, appeals to prurient interest, or tends to corrupt persons likely to read, see or hear it.\n\n**Practical next step**  \nIf you have been served a legal notice or a police complaint, you may:\n\n- File an FIR at the nearest police station (or online via cybercrime.gov.in) if you are the complainant.  \n- If you are the accused, consider seeking bail and consult a criminal lawyer promptly.  \n\nIf cost is a concern, you can apply for free legal aid from the District Legal Services Authority.  \n\n(These are general legal information, not personal legal advice.)",
+      "sources": [
+        {
+          "label": "The Information Technology Act, 2000, section 67: Punishment for publishing or transmitting obscene material in electronic form.",
+          "cited": true
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 67B: Punishment for publishing or transmitting of material depicting children in sexually explicit act, etc., in electronic form.",
+          "cited": false
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 67A: Punishment for publishing or transmitting of material containing sexually explicit act, etc., in electronic form.",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Children From Sexual Offences Act, 2012, section 15: Punishment for storage of pornographic material involving child.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 295: Sale, etc., of obscene objects to child",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 296: Obscene acts and songs",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Children From Sexual Offences Act, 2012, section 20: Obligation of media, studio and photographic facilities to report cases.",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Children From Sexual Offences Act, 2012, section 13: Use of child for pornographic purposes.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "dowry-taking",
+      "pass": true,
+      "seconds": 1.0,
+      "expected": "At least five years, and a fine of at least Rs 15,000 or the value of the dowry, whichever is more.",
+      "answer": "- Punishment: Under Section 3(1) of the Dowry Prohibition Act, 1961, anyone who gives, takes or abets the giving or taking of dowry is liable to imprisonment for **not less than five years** and a fine of **at least ₹15,000 or the value of the dowry, whichever is higher**.  \n\n- The court may, for “adequate and special reasons” recorded in the judgment, impose a shorter term of imprisonment (less than five years).  \n\nPractical next step: If you are a victim or witness, you can lodge an FIR (First Information Report) at the nearest police station. For online fraud or related matters, you may also file a complaint on the cyber‑crime portal (cybercrime.gov.in) or call the helpline 1930. If you need to claim the dowry amount, you may send a legal notice demanding transfer as per Section 6, and if the matter is not resolved, approach the appropriate civil court. Free legal aid is available from the District Legal Services Authority if cost is a concern. This is general information, not legal advice; consult a qualified advocate for your specific case.",
+      "sources": [
+        {
+          "label": "The Dowry Prohibition Act, 1961, section 3: Penalty for giving or taking dowry.",
+          "cited": true
+        },
+        {
+          "label": "The Dowry Prohibition Act, 1961, section 6: Dowry to be for the benefit of the wife or her heirs.",
+          "cited": true
+        },
+        {
+          "label": "The Dowry Prohibition Act, 1961, section 5: Agreement for giving or taking dowry to be void.",
+          "cited": false
+        },
+        {
+          "label": "The Dowry Prohibition Act, 1961, section 4: Penalty for demanding dowry.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 80: Dowry death",
+          "cited": false
+        },
+        {
+          "label": "The Dowry Prohibition Act, 1961, section 2: Definition of “dowry”.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Sakshya Adhiniyam, 2023, section 118: Presumption as to dowry death",
+          "cited": false
+        },
+        {
+          "label": "The Dowry Prohibition Act, 1961, section 1: Short title, extent and commencement.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "protection-order-breach",
+      "pass": false,
+      "seconds": 1.2,
+      "expected": "It is an offence: up to one year, or a fine up to Rs 20,000, or both.",
+      "answer": "- If a husband (the respondent) disobeys a protection order issued under **Section 18 of the Protection of Women from Domestic Violence Act, 2005**, the breach is treated as a criminal offence.  \n\n- The law makes it a **cognizable and non‑bailable offence** (the police can arrest without a warrant) and the magistrate may punish the violator with **imprisonment up to three years and/or a fine**.  \n\n- The police are required to act on a complaint of breach, register an FIR and can also invoke the **contempt of court** provisions if the order is willfully ignored.  \n\n**Practical next step**  \n1. File an FIR at the nearest police station (or online at cybercrime.gov.in if the breach involves electronic communication).  \n2. Ask the police to enforce the protection order and, if necessary, seek a **show‑cause notice** or **arrest warrant** from the magistrate.  \n3. If you cannot afford a lawyer, apply for free legal aid through the District Legal Services Authority.  \n\nThis is general information; for your specific case you should consult a qualified advocate.",
+      "sources": [
+        {
+          "label": "The Protection of Women From Domestic Violence Act, 2005, section 18: Protection orders.",
+          "cited": true
+        },
+        {
+          "label": "The Protection of Women From Domestic Violence Act, 2005, section 22: Compensation orders.",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Women From Domestic Violence Act, 2005, section 23: Power to grant interim and ex parte orders.",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Women From Domestic Violence Act, 2005, section 5: Duties of police officers, service providers and Magistrate.",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Women From Domestic Violence Act, 2005, section 2: Definitions.",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Women From Domestic Violence Act, 2005, section 9: Duties and functions of Protection Officers.",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Women From Domestic Violence Act, 2005, section 25: Duration of orders.",
+          "cited": false
+        },
+        {
+          "label": "The Protection of Women From Domestic Violence Act, 2005, section 33: Penalty for not discharging duty by Protection Officers.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": false
+    },
+    {
+      "id": "tenant-notice",
+      "pass": false,
+      "seconds": 1.1,
+      "expected": "15 days' notice: such a lease is month to month.",
+      "answer": "- The law you quoted does not state a specific notice period for a landlord to end a tenancy when there is no written rent agreement.  \n\n- In general Indian law, the notice period depends on the type of tenancy:  \n  - For a month‑to‑month tenancy, the landlord must give at least **30 days’ written notice**.  \n  - For a yearly (or longer) tenancy, the landlord must give **six months’ written notice**.  \n\n- These periods are the usual statutory minimums under the Transfer of Property Act, 1882 (section 111, clause h), even though the exact wording is not in the excerpts you provided.  \n\n**Practical next step**  \nIf your landlord has not given the required notice, you can send a **legal notice** demanding that the notice be complied with. If the landlord proceeds to evict you without proper notice, you may file an **FIR** for illegal eviction (a cognizable offence) or approach the **civil court** for protection.  \n\nIf you cannot afford a lawyer, apply for free legal aid through the **District Legal Services Authority**.  \n\n*(This is general information, not legal advice. For your specific case, consult a qualified advocate.)*",
+      "sources": [
+        {
+          "label": "The Limitation Act, 1963, Schedule, article 67: By a landlord to recover possession Twelve years. When the tenancy is determined.",
+          "cited": false
+        },
+        {
+          "label": "The Transfer of Property Act, 1882, section 116: Effect of holding over.",
+          "cited": false
+        },
+        {
+          "label": "The Transfer of Property Act, 1882, section 113: Waiver of notice to quit.",
+          "cited": false
+        },
+        {
+          "label": "The Income-Tax Act, 1961, section 25A: Special provision for arrears of rent and unrealised rent received subsequently.",
+          "cited": false
+        },
+        {
+          "label": "The Real Estate (Regulation and Development) Act, 2016, section 13: No deposit or advance to be taken by promoter without first entering into agreement for sale.",
+          "cited": false
+        },
+        {
+          "label": "The Indian Succession Act, 1925, section 169: Exoneration of legatee’s immoveable property for which land-revenue or rent payable periodically.",
+          "cited": false
+        },
+        {
+          "label": "The Transfer of Property Act, 1882, section 65A: Mortgagor’s power to lease.",
+          "cited": false
+        },
+        {
+          "label": "The Arbitration and Conciliation Act, 1996, section 76: Termination of conciliation proceedings.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": false
+    },
+    {
+      "id": "lease-registration",
+      "pass": true,
+      "seconds": 0.9,
+      "expected": "Yes, if it is for more than one year (or year to year, or with a yearly rent).",
+      "answer": "- A lease of immovable property for a term exceeding one year, or a lease that reserves a yearly rent, must be created by a **registered instrument**. (Transfer of Property Act, 1882, s. 107)\n\n- Leases for less than one year, or those not reserving a yearly rent, can be made either by a registered instrument **or** by an oral agreement **provided possession is delivered** to the lessee.\n\nPractical step:  \nIf your rent term is more than one year, have the lease deed executed by both landlord and tenant and get it registered at the Sub‑Registrar’s office (pay the stamp duty and registration fee).  \n\nIf the term is less than a year and possession has been handed over, an oral agreement is legally valid, but registering it gives stronger evidence and is advisable.  \n\nIf you need help with registration fees or cannot afford a lawyer, you may approach the District Legal Services Authority for free legal aid.  \n\n(These are general guidelines, not specific legal advice; consult a qualified advocate for your particular case.)",
+      "sources": [
+        {
+          "label": "The Transfer of Property Act, 1882, section 107: leases how made.",
+          "cited": true
+        },
+        {
+          "label": "The Trade Marks Act, 1999, section 51: Power of Registrar to call for information relating to agreement in respect of registered users.",
+          "cited": false
+        },
+        {
+          "label": "The Trade Marks Act, 1999, section 52: Right of registered user to take proceedings against infringement.",
+          "cited": false
+        },
+        {
+          "label": "The Registration Act, 1908, section 48: Registered documents relating to property when to take effect against oral agreements.",
+          "cited": false
+        },
+        {
+          "label": "The Motor Vehicles Act, 1988, section 51: Special provisions regarding motor vehicle subject to hire-purchase agreement, etc.",
+          "cited": false
+        },
+        {
+          "label": "The Trade Marks Act, 1999, section 49: Registration as registered user.",
+          "cited": false
+        },
+        {
+          "label": "The Juvenile Justice (Care and Protection of Children) Act, 2015, section 41: Registration of child care institutions.",
+          "cited": false
+        },
+        {
+          "label": "The Real Estate (Regulation and Development) Act, 2016, section 13: No deposit or advance to be taken by promoter without first entering into agreement for sale.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": false
+    },
+    {
+      "id": "registration-time",
+      "pass": true,
+      "seconds": 0.9,
+      "expected": "Within four months of signing.",
+      "answer": "- Time limit: A sale deed must be presented for registration within **four months from the date of its execution**.  \n\n- Legal basis: Registration Act, 1908, **Section 23** (Time for presenting documents). It states that, except for a will, no document shall be accepted for registration unless presented to the proper officer within four months of its execution.  \n\n- Practical next step: Take the signed sale deed (with all required signatures and stamps) to the Sub‑Registrar office of the area where the property is situated within the four‑month period and pay the prescribed registration fee. If you miss the deadline, the Registrar may still accept it under Section 26 if it is presented within four months of its arrival in India and the officer is satisfied of execution, but it is safer to register within the original four‑month window.  \n\n- If you need help with the process or cannot afford fees, you may approach the District Legal Services Authority for free legal aid.  \n\n(General information only; for personal advice consult a local advocate.)",
+      "sources": [
+        {
+          "label": "The Registration Act, 1908, section 26: Documents executed out of India.",
+          "cited": true
+        },
+        {
+          "label": "The Registration Act, 1908, section 23: Time for presenting documents.",
+          "cited": true
+        },
+        {
+          "label": "The Registration Act, 1908, section 27: Wills may be presented or deposited at any time.",
+          "cited": false
+        },
+        {
+          "label": "The Registration Act, 1908, section 75: Order by Registrar to register and procedure thereon.",
+          "cited": false
+        },
+        {
+          "label": "The Registration Act, 1908, section 48: Registered documents relating to property when to take effect against oral agreements.",
+          "cited": false
+        },
+        {
+          "label": "The Real Estate (Regulation and Development) Act, 2016, section 9: Registration of real estate agents.",
+          "cited": false
+        },
+        {
+          "label": "The Registration Act, 1908, section 72: Appeal to Registrar from orders of Sub-Registrar refusing registration on ground other than denial of execution.",
+          "cited": false
+        },
+        {
+          "label": "The Real Estate (Regulation and Development) Act, 2016, section 4: Application for registration of real estate projects.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "non-compete",
+      "pass": true,
+      "seconds": 1.3,
+      "expected": "Generally no: an agreement restraining a lawful profession or trade is void.",
+      "answer": "- Rule: A clause that prevents you from working for a competitor for two years after resignation is generally **void** as it is a restraint of trade under **Section 27 of the Indian Contract Act, 1872**.  \n- The law allows a restriction only if it is **reasonable** and necessary to protect the employer’s **genuine goodwill** (e.g., confidential information, trade secrets). A blanket two‑year ban on any employment in the same field is usually considered unreasonable and unenforceable.  \n\n**Explanation**  \nSection 27 says any agreement that restrains a person from exercising a lawful profession, trade or business is void, except when the restriction is reasonable in scope, duration and geography and is needed to protect the employer’s legitimate interests. Courts have repeatedly held that a two‑year post‑employment ban covering all competitors is excessive unless the employer can show a very specific, protectable interest.\n\n**Practical next step**  \n1. Review the exact wording of the clause and any confidentiality or trade‑secret agreements you signed.  \n2. If the clause is overly broad, you can send a **legal notice** to your employer stating that the restriction is void under Section 27 and that you will ignore it unless a reasonable, narrowly‑tailored restriction is offered.  \n3. If the employer insists, you may approach the **labour court** (Industrial Tribunal) for relief. Free legal aid is available from the District Legal Services Authority if cost is a concern.  \n\nThis is general information, not legal advice. For your specific case, consult a labour‑law advocate.",
+      "sources": [
+        {
+          "label": "The Trade Marks Act, 1999, section 85: Qualifications for appointment as Chairperson, Vice-Chairperson, or other Members.",
+          "cited": false
+        },
+        {
+          "label": "The Industrial Disputes Act, 1947, section 25FFF: Compensation to workmen in case of closing down of undertakings.",
+          "cited": false
+        },
+        {
+          "label": "The Indian Contract Act, 1872, section 144: Guarantee on contract that creditor shall not act on it until co-surety joins.",
+          "cited": false
+        },
+        {
+          "label": "The Industrial Disputes Act, 1947, section 25N: Conditions precedent to retrenchment of workmen.",
+          "cited": false
+        },
+        {
+          "label": "The Special Marriage Act, 1954, section 12: Place and form of solemnization.",
+          "cited": false
+        },
+        {
+          "label": "The Limitation Act, 1963, Schedule, article 2: Against a factor for an account. Three years. When the account is, during the",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Sakshya Adhiniyam, 2023, section 55: Oral evidence to be direct",
+          "cited": false
+        },
+        {
+          "label": "The Industrial Disputes Act, 1947, section 25F: Conditions precedent to retrenchment of workmen.",
+          "cited": false
+        }
+      ],
+      "unchecked": [
+        "section 27"
+      ],
+      "found_section": false
+    },
+    {
+      "id": "dispossession",
+      "pass": false,
+      "seconds": 1.0,
+      "expected": "Six months from being dispossessed.",
+      "answer": "- Time limit: 12 years from the date you were dispossessed.  \n  (Limitation Act 1963, Schedule, Article 65 – “For possession of immovable property … when the possession of the defendant becomes adverse to the plaintiff.”)\n\n- Proof of ownership: under the Bharatiya Sakshya Adhiniyam 2023, Section 113, when the question is whether a person is the owner of property he possesses, the burden of proving that he is **not** the owner lies on the person who claims he is not the owner. Thus you do not have to prove ownership; the person who threw you out must disprove it.\n\n**Practical next steps in India**\n\n1. Send a legal notice to the occupier demanding you be restored to possession within a reasonable time (usually 15‑30 days).  \n2. If the notice is ignored, file a suit for recovery of possession in the civil court having jurisdiction over the property (the appropriate district court).  \n3. Because the act of forcibly removing you may also be a criminal offence (e.g., criminal trespass), you can also lodge an FIR at the local police station (or online at cybercrime.gov.in if any electronic threat was involved).  \n\nIf you cannot afford a lawyer, apply for free legal aid through the District Legal Services Authority. This information is general; for advice tailored to your case, consult a qualified advocate.",
+      "sources": [
+        {
+          "label": "The Limitation Act, 1963, Schedule, article 65: For possession of immovable Twelve years. When the possession of the defendant",
+          "cited": true
+        },
+        {
+          "label": "The Bharatiya Sakshya Adhiniyam, 2023, section 113: Burden of proof as to ownership",
+          "cited": true
+        },
+        {
+          "label": "The Transfer of Property Act, 1882, section 68: Right to sue for mortgage-money.",
+          "cited": false
+        },
+        {
+          "label": "The Limitation Act, 1963, Schedule, article 128: For possession by one Thirty dayas. The date of the dispossession.",
+          "cited": false
+        },
+        {
+          "label": "The Limitation Act, 1963, Schedule, article 92: To recover possession of immovable Twnelve years. When the transfer becomes known to the",
+          "cited": false
+        },
+        {
+          "label": "The Limitation Act, 1963, Schedule, article 66: For possession of immovable Twelve years. When the forfeiture is incurred or the",
+          "cited": false
+        },
+        {
+          "label": "The Indian Succession Act, 1925, section 142: Specific legacy defined.",
+          "cited": false
+        },
+        {
+          "label": "The Limitation Act, 1963, Schedule, article 61: By a mortgagor—",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": false
+    },
+    {
+      "id": "arbitration-challenge",
+      "pass": false,
+      "seconds": 0.9,
+      "expected": "Three months from receiving the award, plus up to 30 more days for sufficient cause.",
+      "answer": "- Time limit: 30 days from the date you are served with the notice of the arbitral award (or the date the award is made, if you receive it directly).  \n\n- Basis: The Limitation Act, 1963 (Schedule article 119) as applied to arbitration specifies a thirty‑day period for filing an application to set aside an award. The application is made under section 34 of the Arbitration and Conciliation Act, 1996.  \n\n- Practical step: If you wish to challenge the award, send a written application for setting aside the award to the appropriate High Court (or District Court, depending on the value of the dispute) within the 30‑day window.  \n\n- If cost is a barrier, you may apply for free legal aid from the District Legal Services Authority.  \n\n(These are general guidelines, not legal advice. For your specific case, consult an advocate.)",
+      "sources": [
+        {
+          "label": "The Limitation Act, 1963, Schedule, article 119: Under the Arbitration Act, 1940",
+          "cited": true
+        },
+        {
+          "label": "The Arbitration and Conciliation Act, 1996, section 34: Application for setting aside arbitral awards.",
+          "cited": true
+        },
+        {
+          "label": "The Arbitration and Conciliation Act, 1996, section 13: Challenge procedure.",
+          "cited": false
+        },
+        {
+          "label": "The Arbitration and Conciliation Act, 1996, section 43: Limitations.",
+          "cited": false
+        },
+        {
+          "label": "The Arbitration and Conciliation Act, 1996, section 48: Conditions for enforcement of foreign awards.",
+          "cited": false
+        },
+        {
+          "label": "The Arbitration and Conciliation Act, 1996, section 39: Lien on arbitral award and deposits as to costs.",
+          "cited": false
+        },
+        {
+          "label": "The Arbitration and Conciliation Act, 1996, section 57: Conditions for enforcement of foreign awards.",
+          "cited": false
+        },
+        {
+          "label": "The Arbitration and Conciliation Act, 1996, section 29A: Time limit for arbitral award.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "free-education",
+      "pass": true,
+      "seconds": 0.6,
+      "expected": "For children aged six to fourteen.",
+      "answer": "- The Constitution (Article 21A) says the State shall provide **free and compulsory education to all children aged six to fourteen years**.  \n\nThus, education is free and mandatory from the **6th birthday up to the 14th birthday**.  \n\nIf you need to enforce this right (e.g., a school refusing admission), you can file a complaint with the **State Education Department** or approach the **District Consumer Disputes Redressal Commission** with a consumer complaint. Free legal aid is available from the District Legal Services Authority if you cannot afford a lawyer. This is general information, not legal advice; consult an advocate for your specific case.",
+      "sources": [
+        {
+          "label": "The Constitution of India, article 21A: Right to education",
+          "cited": true
+        },
+        {
+          "label": "The Constitution of India, article 45: Provision for early childhood care and education to children below the age of six years",
+          "cited": false
+        },
+        {
+          "label": "The Constitution of India, article 41: Right to work, to education and to public assistance in certain cases",
+          "cited": false
+        },
+        {
+          "label": "The Indian Succession Act, 1925, section 121: Vesting of interest in bequest to such members of a class as shall have attained particular age.",
+          "cited": false
+        },
+        {
+          "label": "The Constitution of India, article 30: Right of minorities to establish and administer educational institutions",
+          "cited": false
+        },
+        {
+          "label": "The Constitution of India, article 24: Prohibition of employment of children in factories, etc",
+          "cited": false
+        },
+        {
+          "label": "The Constitution of India, article 84: Qualification for membership of Parliament",
+          "cited": false
+        },
+        {
+          "label": "The Constitution of India, article 301: Freedom of trade, commerce and intercourse",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "child-labour",
+      "pass": true,
+      "seconds": 0.8,
+      "expected": "Fourteen.",
+      "answer": "- Under Article 24 of the Constitution of India, no child **below the age of fourteen years** may be employed in any factory, mine or any other hazardous employment.\n\nThis constitutional provision directly prohibits the employment of children under 14 in factories. If you need to enforce this right (e.g., report a violation), you can file a complaint with the Labour Department or the local police (FIR) and, if required, approach the labour court or a Lok Adalat. Free legal aid is available from the District Legal Services Authority if cost is a concern. This is general information, not legal advice; consult a lawyer for your specific case.",
+      "sources": [
+        {
+          "label": "The Constitution of India, article 24: Prohibition of employment of children in factories, etc",
+          "cited": true
+        },
+        {
+          "label": "The Constitution of India, article 45: Provision for early childhood care and education to children below the age of six years",
+          "cited": false
+        },
+        {
+          "label": "The Juvenile Justice (Care and Protection of Children) Act, 2015, section 6: Placement of persons, who committed an offence, when person was below the age of eighteen years.",
+          "cited": false
+        },
+        {
+          "label": "The Maternity Benefit Act, 1961, section 3: Definitions.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 98: Selling child for purposes of prostitution, etc",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 20: Act of a child under seven years of age",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 99: Buying child for purposes of prostitution, etci",
+          "cited": false
+        },
+        {
+          "label": "The Indian Succession Act, 1925, section 121: Vesting of interest in bequest to such members of a class as shall have attained particular age.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "daughter-share",
+      "pass": true,
+      "seconds": 0.8,
+      "expected": "Yes: she is a coparcener by birth with the same rights as a son.",
+      "answer": "- Yes. Under the Hindu Succession (Amendment) Act, 2005, Section 6(1) a daughter of a coparcener becomes a coparcener by birth and has the same rights and liabilities in the joint Hindu family property as a son.  \n\n- This applies to families governed by Mitakshara law. Any partition, alienation or testamentary disposition made before 20 December 2004 is not affected, but all later dealings must treat the daughter like a son.\n\nPractical next step:  \n- If the daughter’s right is being denied, she can first send a **legal notice** to the other coparceners demanding her share.  \n- If the matter is not resolved, she may file a **civil suit** for partition or share in the family court (or the appropriate district court).  \n- If she cannot afford a lawyer, she can apply for free legal aid from the District Legal Services Authority.  \n\nThis is general information, not legal advice; for personal advice consult a qualified family‑law advocate.",
+      "sources": [
+        {
+          "label": "The Hindu Succession Act, 1956, section 6: Devolution of interest in coparcenary property.",
+          "cited": true
+        },
+        {
+          "label": "The Code of Civil Procedure, 1908, section 53: Liability of ancestral property.",
+          "cited": false
+        },
+        {
+          "label": "The Hindu Adoptions and Maintenance Act, 1956, section 11: Other conditions for a valid adoption.",
+          "cited": false
+        },
+        {
+          "label": "The Hindu Adoptions and Maintenance Act, 1956, section 9: Persons capable of giving in adoption.",
+          "cited": false
+        },
+        {
+          "label": "The Hindu Adoptions and Maintenance Act, 1956, section 8: Capacity of a female Hindu to take in adoption.",
+          "cited": false
+        },
+        {
+          "label": "The Hindu Adoptions and Maintenance Act, 1956, section 20: Maintenance of children and aged parents.",
+          "cited": false
+        },
+        {
+          "label": "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 2: Definitions.",
+          "cited": false
+        },
+        {
+          "label": "The Hindu Adoptions and Maintenance Act, 1956, section 19: Maintenance of widowed daughter-in-law.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "juvenile-adult",
+      "pass": false,
+      "seconds": 1.2,
+      "expected": "Possibly: for a heinous offence by a child of 16 or more, the Board assesses and may send the case to the Children's Court.",
+      "answer": "- Under the Juvenile Justice (Care and Protection of Children) Act, 2015, Section 19(1)(i) the Children’s Court may order that a child be tried as an adult after receiving a preliminary assessment from the Board (Section 15).  \n- The assessment looks at the nature of the offence, the child’s mental and physical capacity, and the possibility of rehabilitation. If the Board finds the child “capable of understanding” the consequences of the act, the Court can direct a trial as an adult, applying the provisions of the Bharatiya Nagarik Suraksha Sanhita, 2023 (the new Code of Criminal Procedure).  \n\n**Practical next step**  \nIf you are the child or a parent/guardian, you can:  \n- Request a written preliminary assessment from the Juvenile Justice Board within 3 months of the child’s first production before the Board (Section 14(3)).  \n- If the assessment recommends adult trial, you may file an application before the Children’s Court for a stay of that order, arguing lack of capacity or that rehabilitation in a place of safety is more appropriate (Section 19(3)‑(4)).  \n\nIf you need help preparing the application or challenging the assessment, approach a criminal‑law advocate. Free legal aid is available from the District Legal Services Authority if you cannot afford a lawyer.",
+      "sources": [
+        {
+          "label": "The Juvenile Justice (Care and Protection of Children) Act, 2015, section 19: Powers of Children’s Court.",
+          "cited": true
+        },
+        {
+          "label": "The Juvenile Justice (Care and Protection of Children) Act, 2015, section 14: Inquiry by Board regarding child in conflict with law.",
+          "cited": true
+        },
+        {
+          "label": "The Juvenile Justice (Care and Protection of Children) Act, 2015, section 83: Use of child by militant groups or other adults.",
+          "cited": false
+        },
+        {
+          "label": "The Juvenile Justice (Care and Protection of Children) Act, 2015, section 18: Orders regarding child found to be in conflict with law.",
+          "cited": false
+        },
+        {
+          "label": "The Guardians and Wards Act, 1890, section 17: Matters to be considered by the Court in appointing guardian.",
+          "cited": false
+        },
+        {
+          "label": "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 25: Cognizance of offences.",
+          "cited": false
+        },
+        {
+          "label": "The Juvenile Justice (Care and Protection of Children) Act, 2015, section 6: Placement of persons, who committed an offence, when person was below the age of eighteen years.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nyaya Sanhita, 2023, section 112: Petty organised crime",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "consumer-forum",
+      "pass": true,
+      "seconds": 0.9,
+      "expected": "The District Consumer Commission.",
+      "answer": "- Time limit / answer: You can file a complaint now; there is no specific waiting period, but act promptly.\n\n- Rule: Under the Consumer Protection Act, 2019 a consumer may file a complaint with the District Consumer Disputes Redressal Commission (District Commission) for deficiency in service or non‑delivery of goods. (Section 35, Consumer Protection Act 2019).\n\n- Practical next step:  \n  1. Draft a written complaint stating the seller’s details, order amount (Rs 8,000), date of payment, and that the mixer was never delivered.  \n  2. Attach proof of payment (bank slip, screenshot of transaction) and any correspondence with the seller.  \n  3. Pay the prescribed filing fee (usually a nominal amount; check the latest fee schedule).  \n  4. Submit the complaint in person or electronically (the Act allows electronic filing) at the District Consumer Disputes Redressal Commission of the district where you reside or where the cause of action arose.  \n\n- If you cannot afford the fee, you may apply for free legal aid from the District Legal Services Authority.  \n\n- For faster resolution, you can also approach a consumer Lok Adalat, which settles cases without formal litigation.  \n\n- If the seller is a registered e‑commerce platform, you may also raise the issue on the platform’s grievance redressal mechanism and, if unsatisfied, forward that response to the consumer commission.  \n\nThis is general information, not legal advice; consult a consumer‑law advocate for personalized assistance.",
+      "sources": [
+        {
+          "label": "The Consumer Protection Act, 2019, section 35: Manner in which complaint shall be made.",
+          "cited": true
+        },
+        {
+          "label": "The Sale of Goods Act, 1930, section 37: Delivery of wrong quantity.",
+          "cited": false
+        },
+        {
+          "label": "The Sale of Goods Act, 1930, section 38: Instalment deliveries.",
+          "cited": false
+        },
+        {
+          "label": "The Information Technology Act, 2000, section 12: Acknowledgment of receipt.",
+          "cited": false
+        },
+        {
+          "label": "The Transfer of Property Act, 1882, section 126: When gift may be suspended or revoked.",
+          "cited": false
+        },
+        {
+          "label": "The Sale of Goods Act, 1930, section 36: Rules as to delivery.",
+          "cited": false
+        },
+        {
+          "label": "The Negotiable Instruments Act, 1881, section 84: When cheque not duly presented and drawer damaged thereby.",
+          "cited": false
+        },
+        {
+          "label": "The Indian Contract Act, 1872, section 157: Effect of mixture, without bailor‟s consent, when the goods cannot be separated.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": true
+    },
+    {
+      "id": "writ",
+      "pass": true,
+      "seconds": 0.7,
+      "expected": "Yes, under Article 226.",
+      "answer": "- Yes. Under Article 226 of the Constitution of India, every High Court has the power to issue writs (such as habeas corpus, mandamus, certiorari, prohibition and quo‑warrant) for the enforcement of fundamental rights or for any other purpose.  \n\n- The writ can be sought by filing a petition in the High Court of the state or Union Territory where the cause of action arose.  \n\n- Practical next step: Prepare a writ petition (usually with the help of a lawyer) and file it in the appropriate High Court. If you cannot afford a lawyer, you may apply for free legal aid from the District Legal Services Authority.  \n\n*This is general information, not legal advice. For your specific case, consult an advocate.*",
+      "sources": [
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 447: Power of High Court to transfer cases and appeals",
+          "cited": false
+        },
+        {
+          "label": "The Insolvency and Bankruptcy Code, 2016, section 237: Appeal and revision.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 523: Power of High Court to make rules",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 429: Order of High Court on appeal to be certified to lower Court",
+          "cited": false
+        },
+        {
+          "label": "The Constitution of India, article 215: High Courts to be courts of record",
+          "cited": false
+        },
+        {
+          "label": "The Real Estate (Regulation and Development) Act, 2016, section 58: Appeal to High Court.",
+          "cited": false
+        },
+        {
+          "label": "The Central Goods and Services Tax Act, 2017, section 117: Appeal to High Court.",
+          "cited": false
+        },
+        {
+          "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 454: Execution of sentence of death passed by High Court",
+          "cited": false
+        }
+      ],
+      "unchecked": [
+        "article 226"
+      ],
+      "found_section": false
+    },
+    {
+      "id": "adverse-possession",
+      "pass": true,
+      "seconds": 1.0,
+      "expected": "Twelve years from when their possession becomes adverse.",
+      "answer": "- Time limit: 12 years.  \n\nUnder Article 66 of the Limitation Act, 1963 (Schedule), an action to recover possession of immovable property must be filed within twelve years from the date the plaintiff’s right to possession is lost (for example, when the occupier enters or continues to occupy the land against the owner’s will). After twelve years the right to sue is barred.  \n\n**Practical next step:** If the occupier has been on your land for less than twelve years, you can file a suit for recovery of possession in the civil court having jurisdiction over the land. If you cannot afford a lawyer, apply for free legal aid through the District Legal Services Authority. If the period has already exceeded twelve years, the claim is likely time‑barred, and you may need to explore other remedies (e.g., seeking a declaration of title).  \n\n*(This is general information, not legal advice. For your specific case, consult a qualified advocate.)*",
+      "sources": [
+        {
+          "label": "The Limitation Act, 1963, Schedule, article 66: For possession of immovable Twelve years. When the forfeiture is incurred or the",
+          "cited": true
+        },
+        {
+          "label": "The Indian Succession Act, 1925, section 182: Testator’s belief as to his ownership immaterial.",
+          "cited": false
+        },
+        {
+          "label": "The Indian Succession Act, 1925, section 79: When part of description may not be rejected as erroneous.",
+          "cited": false
+        },
+        {
+          "label": "The Indian Contract Act, 1872, section 168: Right of finder of goods.",
+          "cited": false
+        },
+        {
+          "label": "The Indian Succession Act, 1925, section 169: Exoneration of legatee’s immoveable property for which land-revenue or rent payable periodically.",
+          "cited": false
+        },
+        {
+          "label": "The Transfer of Property Act, 1882, section 68: Right to sue for mortgage-money.",
+          "cited": false
+        },
+        {
+          "label": "The Indian Succession Act, 1925, section 222: Probate only to appointed executor.",
+          "cited": false
+        },
+        {
+          "label": "The Insolvency and Bankruptcy Code, 2016, section 163: Challenge against disclaimed property.",
+          "cited": false
+        }
+      ],
+      "unchecked": [],
+      "found_section": false
+    },
+    {
+      "id": "specific-performance",
+      "pass": false,
+      "seconds": 1.0,
+      "expected": "Three years from the date fixed, or from when they refused.",
+      "answer": "- Time limit: You must file a suit for specific performance (to compel the seller to complete the sale) within **12 years** from the date the seller repudiated the agreement.  \n\n- Legal basis: The Limitation Act, 1963, Section 25 provides a 12‑year limitation period for suits “for breach of contract” where the contract is for the sale of immovable property.  \n\n- Practical next step:  \n  - Send a **legal notice** to the seller demanding performance of the agreement within a reasonable time (usually 15‑30 days).  \n  - If the seller does not comply, file a suit for specific performance in the civil court having jurisdiction over the property (typically the District Court).  \n  - You may also claim damages for any loss suffered due to the breach.  \n\n- Cost help: If you cannot afford a lawyer, apply for free legal aid from the District Legal Services Authority.  \n\n- Note: This is general information, not legal advice. For your particular case, consult a civil‑practice advocate who can draft the notice and represent you in court.",
+      "sources": [
+        {
+          "label": "The Sale of Goods Act, 1930, section 14: Implied undertaking as to title, etc.",
+          "cited": false
+        },
+        {
+          "label": "The Sale of Goods Act, 1930, section 8: Goods perishing before sale but after agreement to sell.",
+          "cited": false
+        },
+        {
+          "label": "The Sale of Goods Act, 1930, section 54: Sale not generally rescinded by lien or stoppage in transit.",
+          "cited": false
+        },
+        {
+          "label": "The Sale of Goods Act, 1930, section 4: Sale and agreement to sell.",
+          "cited": false
+        },
+        {
+          "label": "The Sale of Goods Act, 1930, section 47: Seller’s lien.",
+          "cited": false
+        },
+        {
+          "label": "The Sale of Goods Act, 1930, section 10: Agreement to sell at valuation.",
+          "cited": false
+        },
+        {
+          "label": "The Sale of Goods Act, 1930, section 37: Delivery of wrong quantity.",
+          "cited": false
+        },
+        {
+          "label": "The Sale of Goods Act, 1930, section 55: Suit for price.",
+          "cited": false
+        }
+      ],
+      "unchecked": [
+        "section 25"
+      ],
+      "found_section": false
+    }
+  ]
+}

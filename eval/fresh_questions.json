@@ -1,0 +1,545 @@
+[
+ {
+  "id": "cheating-online",
+  "question": "Someone cheated me out of Rs 50,000 by pretending to sell a phone online. What is the maximum punishment?",
+  "answer": "Up to seven years and a fine: cheating that makes the victim hand over property.",
+  "source": "Bharatiya Nyaya Sanhita, 2023, s. 318(4)",
+  "any_of": [
+   "seven years",
+   "7 years"
+  ],
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 318:"
+  ]
+ },
+ {
+  "id": "cruelty-husband",
+  "question": "My husband and in-laws keep harassing me. What is the punishment for cruelty by a husband or his relatives?",
+  "answer": "Up to three years and a fine.",
+  "source": "Bharatiya Nyaya Sanhita, 2023, s. 85",
+  "any_of": [
+   "three years",
+   "3 years"
+  ],
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 85:"
+  ]
+ },
+ {
+  "id": "stalking",
+  "question": "A man keeps following me and messaging me online even after I said no. What is the punishment for stalking?",
+  "answer": "Up to three years and a fine on first conviction; up to five years after that.",
+  "source": "Bharatiya Nyaya Sanhita, 2023, s. 78(2)",
+  "any_of": [
+   "three years",
+   "3 years"
+  ],
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 78:"
+  ]
+ },
+ {
+  "id": "defamation",
+  "question": "What is the punishment for defamation in India?",
+  "answer": "Simple imprisonment up to two years, or fine, or both, or community service.",
+  "source": "Bharatiya Nyaya Sanhita, 2023, s. 356(2)",
+  "any_of": [
+   "two years",
+   "2 years"
+  ],
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 356:"
+  ]
+ },
+ {
+  "id": "theft",
+  "question": "What is the maximum jail term for theft?",
+  "answer": "Up to three years, or fine, or both.",
+  "source": "Bharatiya Nyaya Sanhita, 2023, s. 303(2)",
+  "any_of": [
+   "three years",
+   "3 years"
+  ],
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 303:"
+  ]
+ },
+ {
+  "id": "death-threat",
+  "question": "Someone threatened to kill me. What is the punishment for that?",
+  "answer": "Criminal intimidation by threat of death: up to seven years, or fine, or both.",
+  "source": "Bharatiya Nyaya Sanhita, 2023, s. 351(3)",
+  "any_of": [
+   "seven years",
+   "7 years"
+  ],
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 351:"
+  ]
+ },
+ {
+  "id": "dowry-death",
+  "question": "What is the minimum punishment for dowry death?",
+  "answer": "At least seven years, up to imprisonment for life.",
+  "source": "Bharatiya Nyaya Sanhita, 2023, s. 80(2)",
+  "any_of": [
+   "seven years",
+   "7 years"
+  ],
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 80:"
+  ]
+ },
+ {
+  "id": "negligent-death",
+  "question": "What is the punishment for causing someone's death by negligence?",
+  "answer": "Up to five years and a fine.",
+  "source": "Bharatiya Nyaya Sanhita, 2023, s. 106(1)",
+  "any_of": [
+   "five years",
+   "5 years"
+  ],
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 106:"
+  ]
+ },
+ {
+  "id": "police-confession",
+  "question": "Can a confession made to the police be used against the accused in court?",
+  "answer": "No: a confession to a police officer cannot be proved against the accused.",
+  "source": "Bharatiya Sakshya Adhiniyam, 2023, s. 23",
+  "any_of": [
+   "cannot",
+   "not admissible",
+   "inadmissible",
+   "can't",
+   "not be proved",
+   "no confession"
+  ],
+  "sections": [
+   "The Bharatiya Sakshya Adhiniyam, 2023, section 23:"
+  ]
+ },
+ {
+  "id": "whatsapp-evidence",
+  "question": "Is a WhatsApp chat printout accepted as evidence in court?",
+  "answer": "Yes, as an electronic record, with a certificate submitted along with it.",
+  "source": "Bharatiya Sakshya Adhiniyam, 2023, s. 63(4)",
+  "any_of": [
+   "certificate"
+  ],
+  "sections": [
+   "The Bharatiya Sakshya Adhiniyam, 2023, section 63:"
+  ]
+ },
+ {
+  "id": "police-custody",
+  "question": "How many days can the police keep an arrested person in police custody?",
+  "answer": "At most fifteen days in all, in one go or in parts.",
+  "source": "Bharatiya Nagarik Suraksha Sanhita, 2023, s. 187(2)",
+  "any_of": [
+   "15 days",
+   "fifteen days"
+  ],
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 187:"
+  ]
+ },
+ {
+  "id": "e-fir",
+  "question": "If I report a crime to the police by email, within how many days must I sign it?",
+  "answer": "Within three days.",
+  "source": "Bharatiya Nagarik Suraksha Sanhita, 2023, s. 173(1)(ii)",
+  "any_of": [
+   "three days",
+   "3 days"
+  ],
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 173:"
+  ]
+ },
+ {
+  "id": "rti-life",
+  "question": "How fast must an RTI request be answered when someone's life or liberty is at stake?",
+  "answer": "Within 48 hours.",
+  "source": "Right to Information Act, 2005, s. 7(1) proviso",
+  "any_of": [
+   "48 hours",
+   "forty-eight hours"
+  ],
+  "sections": [
+   "The Right to Information Act, 2005, section 7:"
+  ]
+ },
+ {
+  "id": "rti-appeal",
+  "question": "My RTI application was rejected. How long do I have to file the first appeal?",
+  "answer": "Within 30 days of the decision (or of the deadline passing); a late appeal can be allowed for sufficient cause.",
+  "source": "Right to Information Act, 2005, s. 19(1)",
+  "any_of": [
+   "30 days",
+   "thirty days"
+  ],
+  "sections": [
+   "The Right to Information Act, 2005, section 19:"
+  ]
+ },
+ {
+  "id": "mutual-divorce",
+  "question": "In a mutual consent divorce, how long must we wait after the first motion before the second motion?",
+  "answer": "At least six months (and not more than eighteen months).",
+  "source": "Hindu Marriage Act, 1955, s. 13B(2)",
+  "any_of": [
+   "six months",
+   "6 months"
+  ],
+  "sections": [
+   "The Hindu Marriage Act, 1955, section 13B:"
+  ]
+ },
+ {
+  "id": "hindu-marriage-age",
+  "question": "What is the minimum age to marry under the Hindu Marriage Act?",
+  "answer": "21 for the groom and 18 for the bride.",
+  "source": "Hindu Marriage Act, 1955, s. 5(iii)",
+  "all_of": [
+   [
+    "21",
+    "twenty-one"
+   ],
+   [
+    "18",
+    "eighteen"
+   ]
+  ],
+  "sections": [
+   "The Hindu Marriage Act, 1955, section 5:"
+  ]
+ },
+ {
+  "id": "court-marriage-notice",
+  "question": "For a court marriage under the Special Marriage Act, how long must one of us have lived in the district before giving notice?",
+  "answer": "At least 30 days.",
+  "source": "Special Marriage Act, 1954, s. 5",
+  "any_of": [
+   "30 days",
+   "thirty days"
+  ],
+  "sections": [
+   "The Special Marriage Act, 1954, section 5:"
+  ]
+ },
+ {
+  "id": "parent-maintenance",
+  "question": "What is the most monthly maintenance parents can get from their children under the Senior Citizens Act?",
+  "answer": "Up to Rs 10,000 a month (the State sets the limit within that).",
+  "source": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007, s. 9(2)",
+  "any_of": [
+   "10,000",
+   "10000",
+   "ten thousand"
+  ],
+  "sections": [
+   "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 9:"
+  ]
+ },
+ {
+  "id": "posh-complaint",
+  "question": "How long does a woman have to complain about sexual harassment at work?",
+  "answer": "Within three months of the incident (or the last incident).",
+  "source": "Sexual Harassment of Women at Workplace Act, 2013, s. 9(1)",
+  "any_of": [
+   "three months",
+   "3 months"
+  ],
+  "sections": [
+   "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013, section 9:"
+  ]
+ },
+ {
+  "id": "drunk-driving",
+  "question": "What is the punishment for drunk driving the first time?",
+  "answer": "Up to six months, or a fine of Rs 10,000, or both.",
+  "source": "Motor Vehicles Act, 1988, s. 185",
+  "any_of": [
+   "six months",
+   "6 months",
+   "10,000",
+   "ten thousand"
+  ],
+  "sections": [
+   "The Motor Vehicles Act, 1988, section 185:"
+  ]
+ },
+ {
+  "id": "driving-age",
+  "question": "At what age can someone legally drive a car in India?",
+  "answer": "18.",
+  "source": "Motor Vehicles Act, 1988, s. 4(1)",
+  "any_of": [
+   "18",
+   "eighteen"
+  ],
+  "sections": [
+   "The Motor Vehicles Act, 1988, section 4:"
+  ]
+ },
+ {
+  "id": "no-licence",
+  "question": "What is the fine for driving without a licence?",
+  "answer": "Rs 5,000, or up to three months in prison, or both.",
+  "source": "Motor Vehicles Act, 1988, s. 181",
+  "any_of": [
+   "5,000",
+   "5000",
+   "five thousand"
+  ],
+  "sections": [
+   "The Motor Vehicles Act, 1988, section 181:"
+  ]
+ },
+ {
+  "id": "identity-theft",
+  "question": "Someone used my password to log into my account and pretend to be me. What is the punishment?",
+  "answer": "Identity theft: up to three years and a fine up to Rs 1 lakh.",
+  "source": "Information Technology Act, 2000, s. 66C",
+  "any_of": [
+   "three years",
+   "3 years",
+   "1 lakh",
+   "one lakh"
+  ],
+  "sections": [
+   "The Information Technology Act, 2000, section 66C:",
+   "The Information Technology Act, 2000, section 66D:"
+  ]
+ },
+ {
+  "id": "obscene-online",
+  "question": "What is the punishment for posting obscene material online for the first time?",
+  "answer": "Up to three years and a fine up to Rs 5 lakh.",
+  "source": "Information Technology Act, 2000, s. 67",
+  "any_of": [
+   "three years",
+   "3 years",
+   "5 lakh",
+   "five lakh"
+  ],
+  "sections": [
+   "The Information Technology Act, 2000, section 67:"
+  ]
+ },
+ {
+  "id": "dowry-taking",
+  "question": "What is the punishment for giving or taking dowry?",
+  "answer": "At least five years, and a fine of at least Rs 15,000 or the value of the dowry, whichever is more.",
+  "source": "Dowry Prohibition Act, 1961, s. 3(1)",
+  "any_of": [
+   "five years",
+   "5 years"
+  ],
+  "sections": [
+   "The Dowry Prohibition Act, 1961, section 3:"
+  ]
+ },
+ {
+  "id": "protection-order-breach",
+  "question": "What happens if my husband breaks a protection order under the domestic violence law?",
+  "answer": "It is an offence: up to one year, or a fine up to Rs 20,000, or both.",
+  "source": "Protection of Women from Domestic Violence Act, 2005, s. 31(1)",
+  "any_of": [
+   "one year",
+   "1 year",
+   "20,000",
+   "twenty thousand"
+  ],
+  "sections": [
+   "The Protection of Women From Domestic Violence Act, 2005, section 31:"
+  ]
+ },
+ {
+  "id": "tenant-notice",
+  "question": "There is no written rent agreement for my house. How much notice must my landlord give to end the tenancy?",
+  "answer": "15 days' notice: such a lease is month to month.",
+  "source": "Transfer of Property Act, 1882, s. 106(1)",
+  "any_of": [
+   "15 days",
+   "fifteen days"
+  ],
+  "sections": [
+   "The Transfer of Property Act, 1882, section 106:"
+  ]
+ },
+ {
+  "id": "lease-registration",
+  "question": "Does a rent agreement need to be registered?",
+  "answer": "Yes, if it is for more than one year (or year to year, or with a yearly rent).",
+  "source": "Registration Act, 1908, s. 17(1)(d)",
+  "any_of": [
+   "one year",
+   "1 year",
+   "12 months"
+  ],
+  "sections": [
+   "The Registration Act, 1908, section 17:"
+  ]
+ },
+ {
+  "id": "registration-time",
+  "question": "Within how long after signing must a sale deed be presented for registration?",
+  "answer": "Within four months of signing.",
+  "source": "Registration Act, 1908, s. 23",
+  "any_of": [
+   "four months",
+   "4 months"
+  ],
+  "sections": [
+   "The Registration Act, 1908, section 23:"
+  ]
+ },
+ {
+  "id": "non-compete",
+  "question": "My employer says I cannot join a competitor for two years after I resign. Is that legal?",
+  "answer": "Generally no: an agreement restraining a lawful profession or trade is void.",
+  "source": "Indian Contract Act, 1872, s. 27",
+  "any_of": [
+   "void",
+   "not enforceable",
+   "unenforceable"
+  ],
+  "sections": [
+   "The Indian Contract Act, 1872, section 27:"
+  ]
+ },
+ {
+  "id": "dispossession",
+  "question": "Someone forcibly threw me out of the house I was living in. How long do I have to sue to get possession back without proving ownership?",
+  "answer": "Six months from being dispossessed.",
+  "source": "Specific Relief Act, 1963, s. 6(2)(a)",
+  "any_of": [
+   "six months",
+   "6 months"
+  ],
+  "sections": [
+   "The Specific Relief Act, 1963, section 6:"
+  ]
+ },
+ {
+  "id": "arbitration-challenge",
+  "question": "How long do I have to challenge an arbitration award in court?",
+  "answer": "Three months from receiving the award, plus up to 30 more days for sufficient cause.",
+  "source": "Arbitration and Conciliation Act, 1996, s. 34(3)",
+  "any_of": [
+   "three months",
+   "3 months"
+  ],
+  "sections": [
+   "The Arbitration and Conciliation Act, 1996, section 34:"
+  ]
+ },
+ {
+  "id": "free-education",
+  "question": "Up to what age is education free and compulsory under the Constitution?",
+  "answer": "For children aged six to fourteen.",
+  "source": "Constitution of India, Art. 21A",
+  "any_of": [
+   "14",
+   "fourteen"
+  ],
+  "sections": [
+   "The Constitution of India, article 21A:"
+  ]
+ },
+ {
+  "id": "child-labour",
+  "question": "Below what age can a child not be employed in a factory under the Constitution?",
+  "answer": "Fourteen.",
+  "source": "Constitution of India, Art. 24",
+  "any_of": [
+   "14",
+   "fourteen"
+  ],
+  "sections": [
+   "The Constitution of India, article 24:"
+  ]
+ },
+ {
+  "id": "daughter-share",
+  "question": "Does a daughter have the same right as a son in ancestral property?",
+  "answer": "Yes: she is a coparcener by birth with the same rights as a son.",
+  "source": "Hindu Succession Act, 1956, s. 6(1)",
+  "any_of": [
+   "same",
+   "equal"
+  ],
+  "sections": [
+   "The Hindu Succession Act, 1956, section 6:"
+  ]
+ },
+ {
+  "id": "juvenile-adult",
+  "question": "Can a 17-year-old be tried as an adult for a serious crime?",
+  "answer": "Possibly: for a heinous offence by a child of 16 or more, the Board assesses and may send the case to the Children's Court.",
+  "source": "Juvenile Justice Act, 2015, s. 15",
+  "any_of": [
+   "16",
+   "sixteen"
+  ],
+  "sections": [
+   "The Juvenile Justice (Care and Protection of Children) Act, 2015, section 15:",
+   "The Juvenile Justice (Care and Protection of Children) Act, 2015, section 18:"
+  ]
+ },
+ {
+  "id": "consumer-forum",
+  "question": "An online seller took Rs 8,000 for a mixer and never delivered it. Where can I complain?",
+  "answer": "The District Consumer Commission.",
+  "source": "Consumer Protection Act, 2019, ss. 34-35",
+  "any_of": [
+   "district consumer",
+   "district commission"
+  ],
+  "sections": [
+   "The Consumer Protection Act, 2019, section 34:",
+   "The Consumer Protection Act, 2019, section 35:"
+  ]
+ },
+ {
+  "id": "writ",
+  "question": "Can I go to the High Court for a writ?",
+  "answer": "Yes, under Article 226.",
+  "source": "Constitution of India, Art. 226",
+  "any_of": [
+   "226"
+  ],
+  "sections": [
+   "The Constitution of India, article 226:"
+  ]
+ },
+ {
+  "id": "adverse-possession",
+  "question": "How long can someone occupy my land against my will before I lose the right to sue for it?",
+  "answer": "Twelve years from when their possession becomes adverse.",
+  "source": "Limitation Act, 1963, Schedule, Art. 65",
+  "any_of": [
+   "12 years",
+   "twelve years"
+  ],
+  "sections": [
+   "The Limitation Act, 1963, Schedule, article 65:"
+  ]
+ },
+ {
+  "id": "specific-performance",
+  "question": "The seller backed out of an agreement to sell me a flat. How long do I have to sue to make them complete the sale?",
+  "answer": "Three years from the date fixed, or from when they refused.",
+  "source": "Limitation Act, 1963, Schedule, Art. 54",
+  "any_of": [
+   "three years",
+   "3 years"
+  ],
+  "sections": [
+   "The Limitation Act, 1963, Schedule, article 54:"
+  ]
+ }
+]

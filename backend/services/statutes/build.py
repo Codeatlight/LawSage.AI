@@ -23,7 +23,7 @@ from services.statutes import sources
 BACKEND = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_DIR = os.getenv('LAW_DATA_DIR') or os.path.join(BACKEND, 'law_data')
 EMBED_MODEL = 'BAAI/bge-small-en-v1.5'
-MAX_SECTION_CHARS = 4000
+MAX_SECTION_CHARS = 12000      # whole sections: the punishment is often near the end
 # A section heading in the official PDFs: "58. Person arrested not to be detained more than twenty-four hours.—"
 # Amended ones start with a footnote mark ("2[226."), long ones wrap onto a second line, and the
 # dash can be an em dash, an en dash or unreadable.

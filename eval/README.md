@@ -26,6 +26,45 @@ What the hosted model still gets wrong, read by hand:
 - section numbers: for example s. 14(2) instead of s. 69 of the Consumer Protection Act, 2019, and "Section 5" instead of Article 19 of the Limitation Act;
 - names of laws: it once said the Negotiable Instruments Act had become a "Banking and Negotiable Instruments Act, 2024", and expanded BNSS as a "Bail and Nondisclosure of Suspects Act".
 
+## Chat: 40 fresh questions
+
+The search above was tuned on the same 10 questions it was scored on, so [`fresh_questions.json`](fresh_questions.json) adds 40 new ones, written before any tuning, in the words people use ("Someone threatened to kill me", "Does a rent agreement need to be registered?"). They cover 24 Acts: the new criminal codes, evidence, RTI, marriage and divorce, motor vehicles, cyber crime, dowry and domestic violence, tenancy and property, contracts, arbitration, the Constitution, juvenile justice and consumer complaints. Each expected answer was taken from the text of the section in LawSage's library, and each question lists that section, so the test scores two things: whether the answer is right, and whether the search handed the model the right section.
+
+| Run | Date | Correct | Right section among the 8 sent | Median time |
+|---|---|---|---|---|
+| [`groq-120b-fresh40-run1_chat.json`](results/groq-120b-fresh40-run1_chat.json) | 20 Dec 2026 | 30 / 40 | 28 / 40 | 0.9 s |
+
+Every answer was read by hand; the automatic score matched. What the run shows:
+- The search is now the weak part. Of the 12 questions where it missed the section, 8 were answered wrongly; of the 28 where it found it, 26 were right. The misses are mostly questions whose words differ from the Act's: "theft" found theft by a clerk and snatching (ss. 304-306) instead of s. 303; "notice to end a tenancy" did not find s. 106 of the Transfer of Property Act; "WhatsApp chat" did not find "electronic record" (BSA s. 63).
+- Without the section, the model falls back on memory, and its memory is often wrong: 30 days' notice for a monthly tenancy (it is 15), 12 years to sue after being thrown out of a house (it is 6 months, Specific Relief Act s. 6), 12 years for specific performance (it is 3). Only the last was flagged as unchecked in the app: the other two cited provisions that were among the sections supplied (or named in them), although those provisions do not say what the answer claimed.
+- With the section, two answers were still wrong: the arbitration time limit (the long s. 34 was cut before sub-section (3), so the model never saw "three months") and the age for trying a child as an adult (it described the procedure but not the age of 16).
+
+To fix next: better search for everyday wording, sending the right part of long sections, and stopping the model from giving a figure from memory when the search found nothing that answers the question. Runs 2 and 3 are on later days, to see how much the answers vary.
+
+## Search: everyday wording
+
+[`check_search.py`](check_search.py) scores the search on its own, with no model and no requests: is one of the expected sections among the 8 sent to the model? Besides the 40 questions above there are two sets of 36, both in everyday words and with the expected sections checked against the library: [`search_questions.json`](search_questions.json), written before any change and used while making it, and [`search_test_questions.json`](search_test_questions.json), also written before any change but scored only once, at the end.
+
+What changed (`backend/services/statutes/`): a glossary adds the legal terms for common everyday words before searching ("WhatsApp chat" gets "electronic record", "rent agreement" gets "lease", "jail" gets "imprisonment"); a third ranking puts first the sections whose heading is in the question (BNS s. 303 "Theft" was losing to "Theft by clerk or servant"); and the closeness cut-off is judged on the user's own words, so the added terms do not make "my dog stole my sandwich" look like a legal question.
+
+| Search | 40 fresh questions | 36 used while changing it | 36 scored once at the end | 10 original | Off-topic questions given sections |
+|---|---|---|---|---|---|
+| Before (20 Dec 2026) | 28 | 21 | 14 | 9 | 1 of 21 |
+| Glossary and headings | 37 | 32 | 16 | 9 | 1 of 21 |
+| Glossary, headings and terms from a small model | not run yet | 33 | 31 | not run yet | 1 of 21 |
+
+The glossary's gain on the first two sets overstates it: it was written after seeing which of those questions failed. The third set is the honest measure, and the glossary moved it only from 14 to 16 of 36. On new wording it still missed most questions whose words are not in the Act ("asking the parents for money to return him" for kidnapping for ransom; "what he said before he died" for a dying declaration), and three returned no sections at all because the question scored under the closeness cut-off (0.62). Lowering the cut-off is no fix: off-topic questions such as "Tell me a joke" (0.58) score as high.
+
+So before searching, the chat now asks a small, fast model (`qwen/qwen3.8-27b` on Groq, `backend/services/statutes/terms.py`) for the legal terms of the question: "A gang took a child and is asking the parents for money" becomes "kidnapping, abduction, ransom, extortion, Bharatiya Nyaya Sanhita". The terms are added to the search, and a question with terms is searched even when its own words score under the cut-off (the model answers NONE for questions not about law, which it did for all 21 off-topic ones). The prompt was written once, before any of its results were seen; four ways of combining its terms with the search were then compared on the two sets of 36, and the best kept, so the 31 is slightly flattering. With it the third set went from 16 to 31 of 36.
+
+What it costs and where it falls short:
+- One extra request per question, from that model's own limit of 100 a day (the same as the main model's, so it does not lower how many questions LawSage can answer). Across 93 requests the median time was 0.2 s; the slowest took 1.2 s.
+- Groq refuses it after about 5 requests in quick succession. Then, or when it takes over 3 seconds, the search goes ahead without its terms: the answer is never held up.
+- It wrongly answered NONE for 17 of 73 legal questions (among them sexual remarks at a bus stop, child custody, a hit-and-run, a builder's delay, maternity leave and a landlord keeping a deposit), which are then searched on their own words. The scores above include these misses. The next thing to try is a prompt that answers NONE only when a question clearly has nothing to do with law, scored again on all the sets.
+- The fresh 40 and the original 10 have not been run with it yet: the small model's 100 requests for the day were used by the two sets of 36 and the off-topic questions. A chat run with `run_eval.py` now uses one request of each model per question.
+
+Also tried, and not kept: a cross-encoder re-ranker (`ms-marco-MiniLM-L-6-v2`; +2 on each tuning set for about 0.7 s more per question), the larger `BAAI/bge-base-en-v1.5` embedding model (26 of 36 on the tuning set against 32, and 15 minutes to embed the library against 4), and changes to how the rankings are weighted (no gain).
+
 ## Summaries: the 5 sample documents
 
 Each PDF in [`sample_documents/`](../sample_documents) was summarized and the summary checked with [`services/fact_check.py`](../backend/services/fact_check.py) (amounts, currencies, dates, sections, Acts and courts) and by reading it against the document.

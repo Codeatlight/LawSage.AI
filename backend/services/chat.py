@@ -5,6 +5,7 @@ import re
 from services import statutes
 from services.llm import complete
 from services.statutes.citations import sources, unchecked
+from services.statutes.terms import legal_terms
 
 SYSTEM_PROMPT = """You are LawSage, an assistant that explains Indian law to ordinary people.
 
@@ -39,11 +40,20 @@ ILLUSTRATIONS = re.compile(r'\n?Illustrations?\.?\n.*?(?=\n\(\d+\) |\nExplanatio
 
 
 def passage(text):
-    """A section's text for the model. Long sections lose their illustrations first, so that
-    rules further down (often the punishment) still fit; anything still too long is marked cut."""
-    if len(text) > PASSAGE_CHARS:
-        text = ILLUSTRATIONS.sub('', text)
-    return text if len(text) <= PASSAGE_CHARS else text[:PASSAGE_CHARS] + ' [... rest of section not shown]'
+    """A section's text for the model. Long sections lose their illustrations first. If one is
+    still too long, it keeps its opening and the sub-sections that set a punishment, so the
+    penalty is never the part that is cut."""
+    if len(text) <= PASSAGE_CHARS:
+        return text
+    text = ILLUSTRATIONS.sub('', text)
+    if len(text) <= PASSAGE_CHARS:
+        return text
+    parts = re.split(r'\n(?=\(\d+[A-Z]?\) )', text)
+    penalties = [p for p in parts[1:] if re.search(r'shall be punish|shall be liable to', p)]
+    room = PASSAGE_CHARS - sum(len(p) + 1 for p in penalties)
+    if penalties and room >= 600:
+        return '\n'.join([parts[0][:room] + ' [...]'] + penalties)
+    return text[:PASSAGE_CHARS] + ' [... rest of section not shown]'
 
 
 def prompt_for(sections, have_library=True):
@@ -60,9 +70,10 @@ def ask(question):
     sources are the sections given to the model ({'label', 'cited'}, cited ones first),
     unchecked the citations that are not among them.
     Raises services.llm.LLMError on failure."""
-    sections = statutes.find(question)
+    have_library = statutes.available()
+    sections = statutes.find(question, terms=legal_terms(question)) if have_library else []
     answer = complete([
-        {'role': 'system', 'content': prompt_for(sections, statutes.available())},
+        {'role': 'system', 'content': prompt_for(sections, have_library)},
         {'role': 'user', 'content': question},
     ], max_tokens=1200, allow_fallback=False)
     return {'answer': answer, 'sources': sources(answer, sections), 'unchecked': unchecked(answer, sections)}

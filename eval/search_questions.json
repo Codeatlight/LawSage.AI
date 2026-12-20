@@ -1,0 +1,270 @@
+[
+ {
+  "id": "hurt",
+  "question": "My neighbour hit me and I was badly injured. What crime is that?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 115:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 117:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 118:"
+  ]
+ },
+ {
+  "id": "employee-stole",
+  "question": "My shop employee stole cash from the counter. Is there a special offence for that?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 306:"
+  ]
+ },
+ {
+  "id": "burglary",
+  "question": "Someone broke into my house at night and took my jewellery.",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 305:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 331:"
+  ]
+ },
+ {
+  "id": "chain-snatching",
+  "question": "A man on a bike grabbed my gold chain on the road and rode off.",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 304:"
+  ]
+ },
+ {
+  "id": "blackmail",
+  "question": "Someone is demanding money or they will leak my private photos.",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 308:"
+  ]
+ },
+ {
+  "id": "second-marriage",
+  "question": "My husband married another woman while still married to me.",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 82:"
+  ]
+ },
+ {
+  "id": "desertion",
+  "question": "My wife left me three years ago and never came back. Can I get a divorce?",
+  "sections": [
+   "The Hindu Marriage Act, 1955, section 13:"
+  ]
+ },
+ {
+  "id": "come-back",
+  "question": "My wife refuses to live with me. Can the court order her to come back?",
+  "sections": [
+   "The Hindu Marriage Act, 1955, section 9:"
+  ]
+ },
+ {
+  "id": "wife-maintenance",
+  "question": "Can a wife ask the court for monthly money from her husband to live on?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 144:"
+  ]
+ },
+ {
+  "id": "arrest-24h",
+  "question": "Police arrested my brother yesterday. How soon must they produce him before a judge?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 58:"
+  ]
+ },
+ {
+  "id": "arrest-no-warrant",
+  "question": "Can the police arrest someone without a warrant?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 35:"
+  ]
+ },
+ {
+  "id": "bail-before-arrest",
+  "question": "I fear I will be arrested in a false case. Can I get bail before the arrest?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 482:"
+  ]
+ },
+ {
+  "id": "police-refuse",
+  "question": "The police station refuses to register my complaint. What can I do?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 173:",
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 175:"
+  ]
+ },
+ {
+  "id": "hacked",
+  "question": "Someone hacked into my email account and changed the password.",
+  "sections": [
+   "The Information Technology Act, 2000, section 66:",
+   "The Information Technology Act, 2000, section 43:"
+  ]
+ },
+ {
+  "id": "private-photos",
+  "question": "Someone shared my private photos online without my consent.",
+  "sections": [
+   "The Information Technology Act, 2000, section 66E:"
+  ]
+ },
+ {
+  "id": "minor-contract",
+  "question": "My 16 year old son signed a contract to buy a bike. Is it binding?",
+  "sections": [
+   "The Indian Contract Act, 1872, section 11:"
+  ]
+ },
+ {
+  "id": "forced-sign",
+  "question": "I was threatened into signing an agreement. Can I get out of it?",
+  "sections": [
+   "The Indian Contract Act, 1872, section 15:",
+   "The Indian Contract Act, 1872, section 19:"
+  ]
+ },
+ {
+  "id": "seller-lied",
+  "question": "The seller lied about the car condition when I bought it. Can I cancel the deal?",
+  "sections": [
+   "The Indian Contract Act, 1872, section 17:",
+   "The Indian Contract Act, 1872, section 18:",
+   "The Indian Contract Act, 1872, section 19:"
+  ]
+ },
+ {
+  "id": "loan-limit",
+  "question": "I lent money to a friend without any paper. How long do I have to file a case to get it back?",
+  "sections": [
+   "The Limitation Act, 1963, Schedule, article 19:",
+   "The Limitation Act, 1963, Schedule, article 21:"
+  ]
+ },
+ {
+  "id": "late-appeal",
+  "question": "I missed the deadline to appeal because I was in hospital. Can the court still accept it?",
+  "sections": [
+   "The Limitation Act, 1963, section 5:"
+  ]
+ },
+ {
+  "id": "double-punish",
+  "question": "Can I be punished twice for the same crime?",
+  "sections": [
+   "The Constitution of India, article 20:"
+  ]
+ },
+ {
+  "id": "land-taken",
+  "question": "Can the government take away my land?",
+  "sections": [
+   "The Constitution of India, article 300A:"
+  ]
+ },
+ {
+  "id": "hit-and-run",
+  "question": "A car hit my father and drove away. Can we get compensation?",
+  "sections": [
+   "The Motor Vehicles Act, 1988, section 161:",
+   "The Motor Vehicles Act, 1988, section 134:"
+  ]
+ },
+ {
+  "id": "accident-claim",
+  "question": "Where do I file a claim for compensation after a road accident injury?",
+  "sections": [
+   "The Motor Vehicles Act, 1988, section 165:",
+   "The Motor Vehicles Act, 1988, section 166:"
+  ]
+ },
+ {
+  "id": "will-paper",
+  "question": "Can I write my will on plain paper and does it need witnesses?",
+  "sections": [
+   "The Indian Succession Act, 1925, section 63:"
+  ]
+ },
+ {
+  "id": "father-no-will",
+  "question": "My father died without a will. Who gets his property? We are Hindu.",
+  "sections": [
+   "The Hindu Succession Act, 1956, section 8:"
+  ]
+ },
+ {
+  "id": "logo-copy",
+  "question": "Another company is using a logo almost the same as my brand.",
+  "sections": [
+   "The Trade Marks Act, 1999, section 29:"
+  ]
+ },
+ {
+  "id": "book-copied",
+  "question": "Someone printed copies of my book and is selling them.",
+  "sections": [
+   "The Copyright Act, 1957, section 51:",
+   "The Copyright Act, 1957, section 63:"
+  ]
+ },
+ {
+  "id": "bribe-officer",
+  "question": "A government officer is asking me for a bribe to approve my file.",
+  "sections": [
+   "The Prevention of Corruption Act, 1988, section 7:"
+  ]
+ },
+ {
+  "id": "builder-delay",
+  "question": "The builder has not handed over my flat for three years. Can I get my money back?",
+  "sections": [
+   "The Real Estate (Regulation and Development) Act, 2016, section 18:"
+  ]
+ },
+ {
+  "id": "caste-abuse",
+  "question": "Someone insulted me in public using my caste name. I am from a Scheduled Caste.",
+  "sections": [
+   "The Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act, 1989, section 3:"
+  ]
+ },
+ {
+  "id": "maternity-leave",
+  "question": "How many weeks of paid leave do I get after having a baby?",
+  "sections": [
+   "The Maternity Benefit Act, 1961, section 5:"
+  ]
+ },
+ {
+  "id": "gratuity",
+  "question": "I worked at a company for six years and resigned. Am I owed gratuity?",
+  "sections": [
+   "The Payment of Gratuity Act, 1972, section 4:"
+  ]
+ },
+ {
+  "id": "adopt",
+  "question": "We are a Hindu couple. Can we adopt a child?",
+  "sections": [
+   "The Hindu Adoptions and Maintenance Act, 1956, section 7:",
+   "The Hindu Adoptions and Maintenance Act, 1956, section 8:"
+  ]
+ },
+ {
+  "id": "child-abuse",
+  "question": "A relative touched my child sexually. What law applies?",
+  "sections": [
+   "The Protection of Children From Sexual Offences Act, 2012, section 7:",
+   "The Protection of Children From Sexual Offences Act, 2012, section 8:",
+   "The Protection of Children From Sexual Offences Act, 2012, section 9:",
+   "The Protection of Children From Sexual Offences Act, 2012, section 10:"
+  ]
+ },
+ {
+  "id": "free-lawyer",
+  "question": "I cannot afford a lawyer. Can I get one for free?",
+  "sections": [
+   "The Legal Services Authorities Act, 1987, section 12:"
+  ]
+ }
+]

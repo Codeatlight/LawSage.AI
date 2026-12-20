@@ -2,8 +2,9 @@
 
 Two searches are combined: keyword search (BM25), which is good at exact terms such as
 "cheque" or "RTI", and meaning-based search (embeddings), which finds a section when the
-question uses different words from the law. Their rankings are merged with reciprocal rank
-fusion. Build the index first with `python -m services.statutes.build`; without it,
+question uses different words from the law. A third ranking puts first the sections whose heading
+appears in the question. The rankings are merged with reciprocal rank fusion. Before
+searching, everyday words get the legal terms the Acts use (see glossary.py). Build the index first with `python -m services.statutes.build`; without it,
 `find()` returns no sections and chat answers without law text, as in v2.0.
 """
 import gzip
@@ -14,6 +15,8 @@ import os
 import re
 import threading
 from collections import Counter
+
+from services.statutes.glossary import expand
 
 TOP_K = 8                # sections given to the model
 POOL = 100               # candidates taken from each search before merging
@@ -30,6 +33,11 @@ def words(text):
     return [w for w in re.findall(r'[a-z0-9]+', text.lower()) if w not in STOP]
 
 
+def heading(label):
+    """'The Bharatiya Nyaya Sanhita, 2023, section 303: Theft' -> 'Theft'."""
+    return label.split(': ', 1)[1] if ': ' in label else ''
+
+
 class Library:
     """Sections of law with a keyword index and, optionally, embedding vectors."""
 
@@ -37,6 +45,7 @@ class Library:
         self.sections = sections
         self.vectors = vectors
         self.embed_query = embed_query
+        self.headings = [set(words(heading(s['label']))) for s in sections]
         self.counts = [Counter(words(s['label'] + ' ' + s['text'])) for s in sections]
         self.lengths = [sum(c.values()) for c in self.counts]
         self.df = Counter(w for c in self.counts for w in c)
@@ -56,21 +65,40 @@ class Library:
                 scores.append((s, i))
         return [i for _, i in sorted(scores, reverse=True)[:n]]
 
-    def find(self, question, k=TOP_K):
-        """Return up to k sections, best first, or [] when nothing in the library is close."""
+    def heading_ranking(self, question, n=POOL):
+        """Sections whose whole heading is in the question ("theft", "specific performance of a
+        contract"), longest heading first. Long sections such as BNS 303 (Theft) rank low in
+        keyword search because their illustrations repeat other words."""
+        asked = set(words(question))
+        found = [(len(h), i) for i, h in enumerate(self.headings) if h and h <= asked]
+        return [i for _, i in sorted(found, reverse=True)[:n]]
+
+    def find(self, question, k=TOP_K, terms=''):
+        """Return up to k sections, best first, or [] when nothing in the library is close.
+        terms: legal terms for the question from terms.legal_terms(), searched with it."""
         if not self.sections:
             return []
+        search = expand(question) + ('\n' + terms if terms else '')
         score = Counter()
         if self.vectors is not None and self.embed_query is not None:
             import numpy as np
-            sims = self.vectors @ np.asarray(self.embed_query(question), dtype=np.float32)
-            order = np.argsort(-sims)[:POOL]
-            if sims[order[0]] < MIN_SIMILARITY:
+
+            def similarity(text):
+                return self.vectors @ np.asarray(self.embed_query(text), dtype=np.float32)
+
+            sims = similarity(search)
+            # Judge closeness on the user's own words: the glossary's terms would make
+            # off-topic questions ("a good sentence", "a judge on MasterChef") look legal.
+            # Short everyday questions ("he grabbed my chain") can score low, so terms from
+            # the search model, which answers NONE for questions not about law, also count.
+            own = sims if search == question else similarity(question)
+            if own.max() < MIN_SIMILARITY and not terms:
                 return []
-            for rank, i in enumerate(order):
+            for rank, i in enumerate(np.argsort(-sims)[:POOL]):
                 score[int(i)] += 1 / (RRF_K + rank)
-        for rank, i in enumerate(self.keyword_ranking(question)):
-            score[i] += 1 / (RRF_K + rank)
+        for ranking in (self.keyword_ranking(search), self.heading_ranking(search)):
+            for rank, i in enumerate(ranking):
+                score[i] += 1 / (RRF_K + rank)
         return [self.sections[i] for i, _ in score.most_common(k)]
 
 
@@ -116,5 +144,5 @@ def available():
     return bool(library().sections)
 
 
-def find(question, k=TOP_K):
-    return library().find(question, k)
+def find(question, k=TOP_K, terms=''):
+    return library().find(question, k, terms)
