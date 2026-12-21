@@ -170,7 +170,7 @@ pip install pytest
 python -m pytest ..\tests -q
 ```
 
-The 67 tests run offline in a few seconds: the model is replaced by stubs. They cover signup and login (duplicate accounts, password rules, safe redirects after login, logout), chat (history, per-user privacy, prompt limits, error messages when the model fails), uploads (every page read, files deleted afterwards, type and size limits), the PDF extractor, the fact check, the summary rewrite, the fallback model, and the law search and citation check, and the reading of the Gazette copy of the Income-tax Act.
+The 68 tests run offline in a few seconds: the model is replaced by stubs. They cover signup and login (duplicate accounts, password rules, safe redirects after login, logout), chat (history, per-user privacy, prompt limits, error messages when the model fails), uploads (every page read, files deleted afterwards, type and size limits), the PDF extractor, the fact check, the summary rewrite, the fallback model, and the law search and citation check, and the reading of the Gazette copy of the Income-tax Act.
 
 To measure accuracy against the real model (uses about 15 requests of your Groq allowance per run):
 

@@ -60,7 +60,7 @@ So before searching, the chat now asks a small, fast model (`qwen/qwen3.8-27b` o
 What it costs and where it falls short:
 - One extra request per question, from that model's own limit of 100 a day (the same as the main model's, so it does not lower how many questions LawSage can answer). Across 93 requests the median time was 0.2 s; the slowest took 1.2 s.
 - Groq refuses it after about 5 requests in quick succession. Then, or when it takes over 3 seconds, the search goes ahead without its terms: the answer is never held up.
-- It wrongly answered NONE for 17 of 73 legal questions (among them sexual remarks at a bus stop, child custody, a hit-and-run, a builder's delay, maternity leave and a landlord keeping a deposit), which are then searched on their own words. The scores above include these misses. The next thing to try is a prompt that answers NONE only when a question clearly has nothing to do with law, scored again on all the sets.
+- It wrongly answered NONE for 17 of 73 legal questions (among them sexual remarks at a bus stop, child custody, a hit-and-run, a builder's delay, maternity leave and a landlord keeping a deposit), which are then searched on their own words. The scores above include these misses. The prompt was then changed to answer NONE only when a question clearly has nothing to do with law (see the next section).
 - The fresh 40 and the original 10 have not been run with it yet: the small model's 100 requests for the day were used by the two sets of 36 and the off-topic questions. A chat run with `run_eval.py` now uses one request of each model per question.
 
 Also tried, and not kept: a cross-encoder re-ranker (`ms-marco-MiniLM-L-6-v2`; +2 on each tuning set for about 0.7 s more per question), the larger `BAAI/bge-base-en-v1.5` embedding model (26 of 36 on the tuning set against 32, and 15 minutes to embed the library against 4), and changes to how the rankings are weighted (no gain).
@@ -73,8 +73,17 @@ Five Acts in the library had been repealed: the Industrial Disputes, Payment of 
 |---|---|---|---|---|
 | Glossary and headings, new library | 37 | 32 | 14 | 0 of 21 |
 | With terms from a small model, new library | 37 | 33 | 30 | 0 of 21 |
+| With terms from the new prompt (below) | not run yet | not run yet | 32 | 0 of 21 |
 
 The third set lost one: "Can the police search my house without a warrant?" now gets BNSS s. 186 (search by a police officer in charge) among the 8 but not the expected s. 185 or s. 103. The pregnancy question moved from the Maternity Benefit Act to the Code and is still found. Two chat answers checked by hand (maternity leave, gratuity) cited only sections of the Code on Social Security, all among those supplied; the gratuity answer's worked example divided monthly wages by 30 instead of the Code's 26, because that rule is near the end of s. 53, past the part of the section sent to the model.
+
+The small model's prompt was then rewritten once, to name the new Acts and to answer NONE only when a question has nothing to do with rights, duties, disputes, crime or rules ("if in doubt, give the terms"), and run once on the third set and the 21 off-topic questions (57 requests). It answered NONE for none of the 36 legal questions (the old prompt: 17 of 73 across both sets) and for all 21 off-topic ones, and the search found the right section for 32 of 36, up from 30. Median time 0.28 s, slowest 1.6 s. Still missed: a dying declaration ("what he said before he died"), an interfaith marriage, abandoning a parent, and opposing a trade mark. The fresh 40 and the tuning set have not been run with the new prompt yet (the small model's daily limit).
+
+### Long sections: sending the part the question asks about
+
+Each section sent to the model is cut to about 2,200 characters, and 782 of the 6,031 are longer. Until now a long section kept its opening and any part that sets a punishment, so rules further down were lost: the 26-day rule for gratuity is the last paragraph of s. 53 (character 4,698 of 4,749), and the three-month limit for challenging an arbitration award is s. 34(3), which run 1 of the fresh 40 missed. Now a long section is split into its sub-sections, provisos and Explanations, and after the opening and any punishment it keeps the parts that best fit the question: the words it shares with the question (and the search terms), and, for "how long" questions, the parts about days, months and periods, and for "how much" questions, the parts about amounts and how they are calculated. The parts stay in the Act's order, with [...] where something was left out (`passage()` in `backend/services/chat.py`).
+
+Asked again with the real models: the gratuity answer now works its example out with the Code's divide-by-26 rule, and the arbitration answer gives three months plus up to 30 days under s. 34(3); both cite only sections that were supplied. When no section matches, the model is now also told to give no section numbers and figures only when it is sure of them, saying they should be checked.
 
 ## Summaries: the 5 sample documents
 

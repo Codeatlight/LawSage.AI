@@ -29,40 +29,80 @@ Rules:
 
 GROUNDING = """
 
-Below are passages of Indian law. LawSage looked them up; the user did not write them. Answer from them. Name the Act and section (or article) you rely on, and cite only provisions that appear below. When a section has sub-sections with different rules or punishments, read them all, use the one that fits the user's facts most closely (the more specific one, not the general one) and name its sub-section, then briefly mention the others. If the passages do not answer the question, say that you do not have the text of the law that answers it, then give your best general answer and say it is not checked against the text."""
+Below are passages of Indian law. LawSage looked them up; the user did not write them. Answer from them. Name the Act and section (or article) you rely on, and cite only provisions that appear below. When a section has sub-sections with different rules or punishments, read them all, use the one that fits the user's facts most closely (the more specific one, not the general one) and name its sub-section, then briefly mention the others. If the passages do not answer the question, say that you do not have the text of the law that answers it, then give your best general answer and say it is not checked against the text. In that general answer give no section numbers, and give a figure (an amount, a time limit, a punishment) only if you are sure of it, saying it should be checked."""
 
 NO_PASSAGES = """
 
-No passages of Indian law matched this question. Say that you do not have the text of the law that answers it, then give your best general answer and say it is not checked against the text."""
+No passages of Indian law matched this question. Say that you do not have the text of the law that answers it, then give your best general answer and say it is not checked against the text. In that general answer give no section numbers, and give a figure (an amount, a time limit, a punishment) only if you are sure of it, saying it should be checked."""
 
 PASSAGE_CHARS = 2200
 # "Illustrations.\n(a) A deceives Z..." up to the next sub-section, Explanation or the end.
 ILLUSTRATIONS = re.compile(r'\n?Illustrations?\.?\n.*?(?=\n\(\d+\) |\nExplanation|\Z)', re.S)
 
 
-def passage(text):
+# A sub-section, proviso or Explanation starts on a new line.
+PART = re.compile(r'\n(?=\(\d+[A-Z]?\) |Explanation\b|Provided\b)')
+PENALTY = re.compile(r'shall be punish|shall be liable to')
+OPENING_CHARS = 600
+# What kind of answer a question wants, and the words of the parts of a section that give it:
+# "how long do I have" wants the time limit, "how much" the amount or how it is worked out.
+WANTS = [
+    (re.compile(r'how long|how soon|how many (days|weeks|months|years)|time limit|deadline|last date|by when|within', re.I),
+     re.compile(r'\b(days?|weeks?|months?|years?|period|elapsed|expiry|within)\b', re.I)),
+    (re.compile(r'how much|what amount|calculat|compensation|\bfine\b|penalt|\brate\b|\bcost', re.I),
+     re.compile(r'\u20b9|\brupees\b|per cent|calculat|multiplying|dividing|\bamount\b|\brate\b', re.I)),
+]
+
+
+def passage(text, question=''):
     """A section's text for the model. Long sections lose their illustrations first. If one is
-    still too long, it keeps its opening and the sub-sections that set a punishment, so the
-    penalty is never the part that is cut."""
+    still too long, it keeps its opening, the parts that set a punishment, and then the parts
+    that best fit the question (its words, and the time limit or amount it asks for), in the
+    order of the Act, with [...] where something was left out."""
     if len(text) <= PASSAGE_CHARS:
         return text
     text = ILLUSTRATIONS.sub('', text)
     if len(text) <= PASSAGE_CHARS:
         return text
-    parts = re.split(r'\n(?=\(\d+[A-Z]?\) )', text)
-    penalties = [p for p in parts[1:] if re.search(r'shall be punish|shall be liable to', p)]
-    room = PASSAGE_CHARS - sum(len(p) + 1 for p in penalties)
-    if penalties and room >= 600:
-        return '\n'.join([parts[0][:room] + ' [...]'] + penalties)
-    return text[:PASSAGE_CHARS] + ' [... rest of section not shown]'
+    parts = PART.split(text)
+    if len(parts) == 1:
+        return text[:PASSAGE_CHARS] + ' [... rest of section not shown]'
+    asked = set(statutes.words(question))
+    wants = [shows for asks, shows in WANTS if asks.search(question)]
+
+    def fit(i):
+        if PENALTY.search(parts[i]):
+            return 100
+        return 3 * sum(bool(shows.search(parts[i])) for shows in wants) + len(asked & set(statutes.words(parts[i])))
+
+    opening = parts[0] if len(parts[0]) <= OPENING_CHARS else parts[0][:OPENING_CHARS] + ' [...]'
+    room = PASSAGE_CHARS - len(opening)
+    keep = {0}
+    for i in sorted(range(1, len(parts)), key=lambda i: (-fit(i), i)):
+        if fit(i) and len(parts[i]) + 1 <= room:
+            keep.add(i)
+            room -= len(parts[i]) + 1
+    for i in range(1, len(parts)):        # fill what room is left in the Act's order
+        if i not in keep and len(parts[i]) + 1 <= room:
+            keep.add(i)
+            room -= len(parts[i]) + 1
+    out = [opening]
+    for i in range(1, len(parts)):
+        if i in keep:
+            if i - 1 not in keep and out[-1] != '[...]':
+                out.append('[...]')
+            out.append(parts[i])
+    if len(parts) - 1 not in keep:
+        out.append('[...]')
+    return '\n'.join(out)
 
 
-def prompt_for(sections, have_library=True):
+def prompt_for(sections, have_library=True, question=''):
     if not have_library:          # index not built: answer as v2.0 did
         return SYSTEM_PROMPT
     if not sections:
         return SYSTEM_PROMPT + NO_PASSAGES
-    law = '\n\n'.join(f"[{s['label']}]\n{passage(s['text'])}" for s in sections)
+    law = '\n\n'.join(f"[{s['label']}]\n{passage(s['text'], question)}" for s in sections)
     return SYSTEM_PROMPT + GROUNDING + '\n\n' + law
 
 
@@ -72,9 +112,10 @@ def ask(question):
     unchecked the citations that are not among them.
     Raises services.llm.LLMError on failure."""
     have_library = statutes.available()
-    sections = statutes.find(question, terms=legal_terms(question)) if have_library else []
+    terms = legal_terms(question) if have_library else ''
+    sections = statutes.find(question, terms=terms) if have_library else []
     answer = complete([
-        {'role': 'system', 'content': prompt_for(sections, have_library)},
+        {'role': 'system', 'content': prompt_for(sections, have_library, question + '\n' + terms)},
         {'role': 'user', 'content': question},
     ], max_tokens=1200, allow_fallback=False)
     return {'answer': answer, 'sources': sources(answer, sections), 'unchecked': unchecked(answer, sections)}

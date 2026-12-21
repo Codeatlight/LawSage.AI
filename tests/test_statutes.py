@@ -257,3 +257,19 @@ def test_very_long_sections_keep_their_punishment():
     shown = chat.passage(text)
     assert shown.startswith('356. Defamation.') and shown.endswith('up to two years.')
     assert len(shown) <= chat.PASSAGE_CHARS + 10
+
+
+def test_long_sections_keep_the_part_the_question_asks_for():
+    chat = real_chat()
+    filler = '(2) An award may be set aside only if the party shows one of the grounds listed here. ' * 8
+    text = ('34. Application for setting aside award.\u2014(1) Recourse to a Court may be made only by an application.\n'
+            + filler + '\n' + filler.replace('(2)', '(4)') + '\n'
+            + '(3) An application may not be made after three months have elapsed from receiving the award.\n'
+            + filler.replace('(2)', '(5)') + '\n'
+            + 'Explanation 1.\u2014The wages shall be calculated by dividing the monthly wages by twenty-six.')
+    time_limit = chat.passage(text, 'How long do I have to challenge an award?')
+    assert 'three months have elapsed' in time_limit and '[...]' in time_limit
+    amount = chat.passage(text, 'How much will I get?')
+    assert 'dividing the monthly wages by twenty-six' in amount
+    assert len(time_limit) <= chat.PASSAGE_CHARS and len(amount) <= chat.PASSAGE_CHARS
+    assert time_limit.startswith('34. Application') and amount.startswith('34. Application')
