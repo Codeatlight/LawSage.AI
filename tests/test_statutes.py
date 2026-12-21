@@ -6,7 +6,7 @@ import numpy as np
 
 from conftest import BACKEND
 from services import statutes
-from services.statutes import build
+from services.statutes import build, gazette
 from services.statutes import sources as acts
 from services.statutes.citations import cited, sources, unchecked
 from services.statutes.glossary import expand
@@ -211,8 +211,31 @@ def test_cited_sections_are_listed_first():
 def test_act_titles_are_tidied():
     assert acts.tidy_title('THE INSOLVENCY AND BANKRUPTCY CODE, 2016 LAST UPDATE 01-6-2020') == 'The Insolvency and Bankruptcy Code, 2016'
     assert acts.tidy_title('THE CENTRAL GOODS AND SERVICES TAX ACT, 2017 (LAST UPDATED ON 17TH JUNE 2020)') == 'The Central Goods and Services Tax Act, 2017'
-    assert acts.is_key_act('THE EMPLOYEES\u201f PROVIDENT FUNDS AND MISCELLANEOUS PROVISIONS ACT, 1952')
+    assert acts.tidy_title('THE EMPLOYEES\u201f STATE INSURANCE ACT, 1948') == "The Employees' State Insurance Act, 1948"
+    assert acts.is_key_act('THE INDIAN CONTRACT ACT, 1872')
     assert not acts.is_key_act('THE GOA, DAMAN AND DIU (EXTENSION OF THE CODE OF CIVIL PROCEDURE AND THE ARBITRATION ACT) ACT, 1965')
+
+
+def test_replaced_acts_are_left_out():
+    for title in ('THE PAYMENT OF GRATUITY ACT, 1972', 'THE MATERNITY BENEFIT ACT, 1961', 'THE INDUSTRIAL DISPUTES ACT, 1947',
+                  'THE EMPLOYEES\u201f PROVIDENT FUNDS AND MISCELLANEOUS PROVISIONS ACT, 1952', 'THE INCOME-TAX ACT, 1961'):
+        assert not acts.is_key_act(title)
+        assert acts.tidy_title(title) in acts.REPLACED
+    titles = [t for t, _ in acts.OFFICIAL_PDFS.values()] + [t for t, _, _ in acts.GAZETTE_PDFS.values()]
+    assert 'The Code on Social Security, 2020' in titles and 'The Income-tax Act, 2025' in titles
+
+
+def test_gazette_margin_notes_become_headings():
+    margin = [('margin', 100, 490, 'Short title,'), ('margin', 112, 490, 'extent and'),
+              ('margin', 124, 490, 'commencement.'), ('margin', 300, 490, '21 of 1860.')]
+    assert gazette.margin_notes(margin) == [(100, 'Short title, extent and commencement.')]
+
+
+def test_gazette_table_rows_are_not_taken_for_sections():
+    # (line, section number, heading beside it): rows "1." to "3." of a table sit inside section 2.
+    starts = [(0, 1, 'Short title'), (5, 2, 'Definitions'), (9, 1, ''), (10, 2, ''), (11, 3, ''),
+              (40, 3, 'Definition of tax year'), (50, 4, 'Charge of income-tax'), (60, 6, 'Residence in India')]
+    assert [line for line, _, _ in gazette.longest_run(starts)] == [0, 5, 40, 50, 60]
 
 
 def test_long_sections_drop_illustrations_so_the_punishment_fits():

@@ -5,6 +5,8 @@ one copy of each source into backend/law_data/ and builds the search index there
 
 - kanoonhq/open-laws (CC0 1.0): the text of India's Central Acts, taken from India Code.
 - India Code (indiacode.gov.in): one official PDF each for laws the dataset lacks.
+- The Gazette of India (egazette.gov.in): the Income-tax Act, 2025, which India Code does
+  not have yet.
 """
 import re
 
@@ -20,8 +22,30 @@ OFFICIAL_PDFS = {
     'bsa': ('The Bharatiya Sakshya Adhiniyam, 2023', 'fa0f7526-d871-41f2-a644-2a42952211f5'),
     'constitution': ('The Constitution of India', '2bd776ff-891e-444c-9344-f63df7b299fc'),
     'limitation': ('The Limitation Act, 1963, Schedule', 'af37573a-01d1-4093-9b71-289aa4a19a82'),
+    # The four labour codes, in force from 21 November 2025 (see REPLACED below).
+    'wages': ('The Code on Wages, 2019', '7e3863af-0263-4c95-a42a-1bdd0a55a5fc'),
+    'industrial-relations': ('The Industrial Relations Code, 2020', '3445e64d-acb1-432d-9684-028ab37cb788'),
+    'social-security': ('The Code on Social Security, 2020', '0d5654a4-6119-4ef2-98d5-2a2fecd979dc'),
+    'osh': ('The Occupational Safety, Health and Working Conditions Code, 2020', '3a7333e5-1f94-4f64-aff7-be67c0e63435'),
 }
 OFFICIAL_URLS = {name: _INDIA_CODE.format(bitstream) for name, (_, bitstream) in OFFICIAL_PDFS.items()}
+
+GAZETTE_PDFS = {
+    # file name: (title used in answers, Gazette of India URL, number of the last section)
+    # As enacted on 21 August 2025; in force from 1 April 2026. The Income Tax Department's
+    # copy as amended by the Finance Act, 2026 cannot be downloaded by a script.
+    'income-tax-2025': ('The Income-tax Act, 2025', 'https://egazette.gov.in/WriteReadData/2025/265620.pdf', 536),
+}
+
+# Acts in the library that newer laws have replaced, and what replaced them. They are left
+# out so answers do not rely on repealed law.
+REPLACED = {
+    'The Industrial Disputes Act, 1947': 'The Industrial Relations Code, 2020 (from 21 November 2025)',
+    'The Payment of Gratuity Act, 1972': 'The Code on Social Security, 2020 (from 21 November 2025)',
+    'The Maternity Benefit Act, 1961': 'The Code on Social Security, 2020 (from 21 November 2025)',
+    "The Employees' Provident Funds and Miscellaneous Provisions Act, 1952": 'The Code on Social Security, 2020',
+    'The Income-Tax Act, 1961': 'The Income-tax Act, 2025 (from 1 April 2026, for tax year 2026-27 onwards)',
+}
 
 # The Acts ordinary people ask about most. Searching only these keeps the index small
 # and stops rarely used Acts from crowding out the right section (tested: 8/10 found
@@ -36,10 +60,9 @@ KEY_ACTS = [
     'indian partnership act', 'protection of children from sexual offences', 'juvenile justice',
     'maintenance and welfare of parents', 'legal services authorities act', 'sexual harassment of women at workplace',
     'hindu adoptions and maintenance', 'guardians and wards act', 'hindu minority and guardianship',
-    'real estate (regulation and development)', 'prevention of corruption act', 'payment of gratuity act',
-    'industrial disputes act', "employees' provident funds", 'maternity benefit act',
+    'real estate (regulation and development)', 'prevention of corruption act',
     'scheduled castes and the scheduled tribes (prevention of atrocities)', 'insolvency and bankruptcy code',
-    'copyright act, 1957', 'trade marks act', 'income-tax act, 1961', 'central goods and services tax act',
+    'copyright act, 1957', 'trade marks act', 'central goods and services tax act',
 ]
 
 

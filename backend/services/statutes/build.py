@@ -131,6 +131,29 @@ def official_acts(folder):
     return docs
 
 
+def gazette_acts(folder):
+    """Acts read from the Gazette of India. Reading the layout takes a few minutes, so the
+    sections are saved next to the PDF."""
+    from services.statutes import gazette
+    docs = []
+    for name, (title, url, last_section) in sources.GAZETTE_PDFS.items():
+        pdf_path = download(url, os.path.join(folder, name + '.pdf'))
+        cached = pdf_path[:-4] + '.sections.json'
+        if os.path.exists(cached):
+            with open(cached, encoding='utf-8') as f:
+                found = json.load(f)
+        else:
+            print('Reading', os.path.basename(pdf_path), '(a few minutes)', flush=True)
+            found = gazette.sections(pdf_path, last_section)
+            with open(cached, 'w', encoding='utf-8') as f:
+                json.dump(found, f, ensure_ascii=False)
+        for s in found:
+            key = f"{title}|s.{s['num']}"
+            docs.append({'key': key, 'label': f"{title}, section {s['num']}: {s['heading']}".strip().rstrip(':'),
+                         'text': clean(s['text'])[:MAX_SECTION_CHARS]})
+    return docs
+
+
 def embed(docs):
     import numpy as np
     from fastembed import TextEmbedding
@@ -148,7 +171,8 @@ def main():
     os.makedirs(folder, exist_ok=True)
     docs = central_acts(download(sources.OPEN_LAWS_URL, os.path.join(folder, 'open-laws.jsonl.gz')))
     docs += official_acts(folder)
-    docs = [d for d in docs if not is_dead(d)]
+    docs += gazette_acts(folder)
+    docs = [d for d in docs if not is_dead(d) and d['key'].split('|')[0] not in sources.REPLACED]
     acts = sorted({d['key'].split('|')[0] for d in docs})
     print(f'{len(docs)} sections from {len(acts)} Acts', flush=True)
 
@@ -160,6 +184,8 @@ def main():
     with open(os.path.join(DATA_DIR, 'meta.json'), 'w', encoding='utf-8') as f:
         json.dump({'sections': len(docs), 'acts': acts, 'embed_model': EMBED_MODEL,
                    'open_laws_revision': sources.OPEN_LAWS_REVISION, 'official_pdfs': sources.OFFICIAL_URLS,
+                   'gazette_pdfs': {name: url for name, (_, url, _) in sources.GAZETTE_PDFS.items()},
+                   'replaced': sources.REPLACED,
                    'built': time.strftime('%Y-%m-%d %H:%M')}, f, indent=1)
     print(f'Done in {round((time.time() - started) / 60, 1)} minutes. Index saved in {DATA_DIR}')
 

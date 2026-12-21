@@ -19,7 +19,7 @@ TIMEOUT = 3          # seconds; the answer must not wait on this
 MAX_CHARS = 300
 
 PROMPT = """You turn a question about Indian law into a search query for the text of Indian Acts.
-Write the legal terms and phrases the relevant sections would use, as in their headings (for example "dishonour of cheque", "criminal trespass", "maintenance of wife"), and name the Acts most likely to apply. For crimes, police and evidence use the Bharatiya Nyaya Sanhita, the Bharatiya Nagarik Suraksha Sanhita and the Bharatiya Sakshya Adhiniyam, not the IPC, CrPC or Evidence Act.
+Write the legal terms and phrases the relevant sections would use, as in their headings (for example "dishonour of cheque", "criminal trespass", "maintenance of wife"), and name the Acts most likely to apply. For crimes, police and evidence use the Bharatiya Nyaya Sanhita, the Bharatiya Nagarik Suraksha Sanhita and the Bharatiya Sakshya Adhiniyam, not the IPC, CrPC or Evidence Act. For work, wages, gratuity, provident fund and maternity leave use the Code on Wages, the Industrial Relations Code, the Code on Social Security and the Occupational Safety, Health and Working Conditions Code; for income tax use the Income-tax Act, 2025.
 Reply with one line of at most 30 words: no section numbers, no explanation.
 If the question is not about law or legal rights, reply exactly: NONE"""
 

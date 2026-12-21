@@ -65,6 +65,17 @@ What it costs and where it falls short:
 
 Also tried, and not kept: a cross-encoder re-ranker (`ms-marco-MiniLM-L-6-v2`; +2 on each tuning set for about 0.7 s more per question), the larger `BAAI/bge-base-en-v1.5` embedding model (26 of 36 on the tuning set against 32, and 15 minutes to embed the library against 4), and changes to how the rankings are weighted (no gain).
 
+### Replaced Acts (21 Dec 2026)
+
+Five Acts in the library had been repealed: the Industrial Disputes, Payment of Gratuity, Maternity Benefit and Employees' Provident Funds Acts (replaced by the four labour codes from 21 November 2025) and the Income-tax Act, 1961 (replaced by the Income-tax Act, 2025 from 1 April 2026). They were swapped for the four codes (India Code PDFs) and the Income-tax Act, 2025 (the Gazette of India copy, as enacted), giving 6,031 sections from 47 Acts. The three questions that expected a section of a repealed Act now expect the same rule in the Code on Social Security (s. 53 gratuity, s. 60 maternity benefit, s. 68 dismissal during pregnancy). Scored again, with the small model's terms from the runs above (its prompt now also names the new Acts, but its daily limit was used up, so the new prompt is not scored yet):
+
+| Search | 40 fresh questions | 36 used while changing it | 36 scored once at the end | Off-topic questions given sections |
+|---|---|---|---|---|
+| Glossary and headings, new library | 37 | 32 | 14 | 0 of 21 |
+| With terms from a small model, new library | 37 | 33 | 30 | 0 of 21 |
+
+The third set lost one: "Can the police search my house without a warrant?" now gets BNSS s. 186 (search by a police officer in charge) among the 8 but not the expected s. 185 or s. 103. The pregnancy question moved from the Maternity Benefit Act to the Code and is still found. Two chat answers checked by hand (maternity leave, gratuity) cited only sections of the Code on Social Security, all among those supplied; the gratuity answer's worked example divided monthly wages by 30 instead of the Code's 26, because that rule is near the end of s. 53, past the part of the section sent to the model.
+
 ## Summaries: the 5 sample documents
 
 Each PDF in [`sample_documents/`](../sample_documents) was summarized and the summary checked with [`services/fact_check.py`](../backend/services/fact_check.py) (amounts, currencies, dates, sections, Acts and courts) and by reading it against the document.

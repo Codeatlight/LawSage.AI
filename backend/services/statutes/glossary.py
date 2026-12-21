@@ -53,6 +53,9 @@ EVERYDAY = [
      'competent to contract age of majority'),
     (r'\blied\b|\bfalse promise|\bmisled', 'fraud misrepresentation'),
     (r'\bthreatened into|\bforced (me |him |her )?(to sign|into signing)', 'coercion'),
+    (r'\bsalary|\bpay ?cheque|\bpay ?check', 'wages'),
+    (r'\b(fired|sacked|laid off|let go)\b', 'termination of service retrenchment'),
+    (r'\bpf\b|\bprovident fund', "employees' provident fund"),
     # Rights and help
     (r'\bcopied my|\bcopies of my|\bpirated', 'copyright infringed'),
     (r'\b(government|state) (take|took|takes|acquire)\w*', 'deprived of property save by authority of law'),

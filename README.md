@@ -150,10 +150,13 @@ Uploaded PDFs are deleted as soon as their text is read, so no user's documents 
 
 ### Law text
 
-Chat answers come from the text of 47 Acts that people ask about most (5,435 sections): for each question LawSage finds the 8 closest sections (by keywords, by meaning and by section heading, after adding the legal terms for the question: from a glossary of everyday words such as "rent agreement" or "WhatsApp chat", and from a small, fast model, `GROQ_SEARCH_MODEL`; see `services/statutes/`), gives them to the model, and checks every section the answer cites against them. The law text is not stored in this repository; `python -m services.statutes.build` downloads one copy into `backend/law_data/` from:
+Chat answers come from the text of 47 Acts that people ask about most (6,031 sections): for each question LawSage finds the 8 closest sections (by keywords, by meaning and by section heading, after adding the legal terms for the question: from a glossary of everyday words such as "rent agreement" or "WhatsApp chat", and from a small, fast model, `GROQ_SEARCH_MODEL`; see `services/statutes/`), gives them to the model, and checks every section the answer cites against them. The law text is not stored in this repository; `python -m services.statutes.build` downloads one copy into `backend/law_data/` from:
 
 - [kanoonhq/open-laws](https://huggingface.co/datasets/kanoonhq/open-laws) (CC0 1.0), the text of India's Central Acts as published on India Code;
-- [India Code](https://www.indiacode.nic.in/), Legislative Department, Government of India: the official PDFs of the Bharatiya Nyaya Sanhita, 2023, the Bharatiya Nagarik Suraksha Sanhita, 2023, the Bharatiya Sakshya Adhiniyam, 2023, the Constitution of India and the Limitation Act, 1963 (for its Schedule of time limits).
+- [India Code](https://www.indiacode.nic.in/), Legislative Department, Government of India: the official PDFs of the Bharatiya Nyaya Sanhita, 2023, the Bharatiya Nagarik Suraksha Sanhita, 2023, the Bharatiya Sakshya Adhiniyam, 2023, the Constitution of India and the Limitation Act, 1963 (for its Schedule of time limits), and the four labour codes: the Code on Wages, 2019, the Industrial Relations Code, 2020, the Code on Social Security, 2020 and the Occupational Safety, Health and Working Conditions Code, 2020;
+- the [Gazette of India](https://egazette.gov.in/): the Income-tax Act, 2025 as enacted, which India Code does not have yet. Its headings are printed in the margin, so `services/statutes/gazette.py` reads the page layout to split it into sections (534 of its 536 found; two run on into the section before). Amendments made by the Finance Act, 2026 are not in this copy.
+
+The labour codes replaced the Industrial Disputes, Payment of Gratuity, Maternity Benefit and Employees' Provident Funds Acts from 21 November 2025, and the Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026, so those old Acts are left out (`REPLACED` in `services/statutes/sources.py`).
 
 Without the index the app still runs and answers as v2.0 did, without the law text.
 
@@ -167,7 +170,7 @@ pip install pytest
 python -m pytest ..\tests -q
 ```
 
-The 64 tests run offline in a few seconds: the model is replaced by stubs. They cover signup and login (duplicate accounts, password rules, safe redirects after login, logout), chat (history, per-user privacy, prompt limits, error messages when the model fails), uploads (every page read, files deleted afterwards, type and size limits), the PDF extractor, the fact check, the summary rewrite, the fallback model, and the law search and citation check.
+The 67 tests run offline in a few seconds: the model is replaced by stubs. They cover signup and login (duplicate accounts, password rules, safe redirects after login, logout), chat (history, per-user privacy, prompt limits, error messages when the model fails), uploads (every page read, files deleted afterwards, type and size limits), the PDF extractor, the fact check, the summary rewrite, the fallback model, and the law search and citation check, and the reading of the Gazette copy of the Income-tax Act.
 
 To measure accuracy against the real model (uses about 15 requests of your Groq allowance per run):
 
