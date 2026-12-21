@@ -81,9 +81,13 @@ The small model's prompt was then rewritten once, to name the new Acts and to an
 
 ### Long sections: sending the part the question asks about
 
-Each section sent to the model is cut to about 2,200 characters, and 782 of the 6,031 are longer. Until now a long section kept its opening and any part that sets a punishment, so rules further down were lost: the 26-day rule for gratuity is the last paragraph of s. 53 (character 4,698 of 4,749), and the three-month limit for challenging an arbitration award is s. 34(3), which run 1 of the fresh 40 missed. Now a long section is split into its sub-sections, provisos and Explanations, and after the opening and any punishment it keeps the parts that best fit the question: the words it shares with the question (and the search terms), and, for "how long" questions, the parts about days, months and periods, and for "how much" questions, the parts about amounts and how they are calculated. The parts stay in the Act's order, with [...] where something was left out (`passage()` in `backend/services/chat.py`).
+Each section sent to the model is cut to about 2,200 characters, and 782 of the 6,034 are longer. Until now a long section kept its opening and any part that sets a punishment, so rules further down were lost: the 26-day rule for gratuity is the last paragraph of s. 53 (character 4,698 of 4,749), and the three-month limit for challenging an arbitration award is s. 34(3), which run 1 of the fresh 40 missed. Now a long section is split into its sub-sections, provisos and Explanations, and after the opening and any punishment it keeps the parts that best fit the question: the words it shares with the question (and the search terms), and, for "how long" questions, the parts about days, months and periods, and for "how much" questions, the parts about amounts and how they are calculated. The parts stay in the Act's order, with [...] where something was left out (`passage()` in `backend/services/chat.py`).
 
 Asked again with the real models: the gratuity answer now works its example out with the Code's divide-by-26 rule, and the arbitration answer gives three months plus up to 30 days under s. 34(3); both cite only sections that were supplied. When no section matches, the model is now also told to give no section numbers and figures only when it is sure of them, saying they should be checked.
+
+### Watermark letters
+
+India Code prints "India Code" down each page in large grey letters, and reading the PDFs put them inside words ("Safedty", "right of ana employee"). They are now dropped when the PDFs are read (`not_watermark()` in `build.py`: grey characters larger than 20 points, exactly 9 per page on every India Code PDF). The cleaner text also let three section headings be found that had been missed (among them Article 326 of the Constitution, voting at 18), giving 6,034 sections. Search scores did not change.
 
 ## Summaries: the 5 sample documents
 

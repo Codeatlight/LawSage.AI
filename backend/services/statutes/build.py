@@ -82,13 +82,22 @@ def central_acts(path):
     return docs
 
 
+def not_watermark(obj):
+    """India Code prints "India Code" down each page in large grey letters. Read with the
+    text, its letters land inside words ("Safedty", "ana employee"), so they are dropped."""
+    if obj.get('object_type') != 'char' or obj.get('size', 0) < 20:
+        return True
+    color = obj.get('non_stroking_color')
+    return not (isinstance(color, (tuple, list)) and len(color) in (1, 3) and 0.3 < min(color) and max(color) < 0.9)
+
+
 def pdf_text(pdf_path):
     txt_path = pdf_path[:-4] + '.txt'
     if not os.path.exists(txt_path):
         import pdfplumber
         print('Reading', os.path.basename(pdf_path), flush=True)
         with pdfplumber.open(pdf_path) as pdf:
-            text = '\n'.join((page.extract_text() or '') for page in pdf.pages)
+            text = '\n'.join((page.filter(not_watermark).extract_text() or '') for page in pdf.pages)
         with open(txt_path, 'w', encoding='utf-8') as f:
             f.write(text)
     with open(txt_path, encoding='utf-8') as f:

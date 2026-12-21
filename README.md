@@ -150,7 +150,7 @@ Uploaded PDFs are deleted as soon as their text is read, so no user's documents 
 
 ### Law text
 
-Chat answers come from the text of 47 Acts that people ask about most (6,031 sections): for each question LawSage finds the 8 closest sections (by keywords, by meaning and by section heading, after adding the legal terms for the question: from a glossary of everyday words such as "rent agreement" or "WhatsApp chat", and from a small, fast model, `GROQ_SEARCH_MODEL`; see `services/statutes/`), gives them to the model, and checks every section the answer cites against them. The law text is not stored in this repository; `python -m services.statutes.build` downloads one copy into `backend/law_data/` from:
+Chat answers come from the text of 47 Acts that people ask about most (6,034 sections): for each question LawSage finds the 8 closest sections (by keywords, by meaning and by section heading, after adding the legal terms for the question: from a glossary of everyday words such as "rent agreement" or "WhatsApp chat", and from a small, fast model, `GROQ_SEARCH_MODEL`; see `services/statutes/`), gives them to the model, and checks every section the answer cites against them. The law text is not stored in this repository; `python -m services.statutes.build` downloads one copy into `backend/law_data/` from:
 
 - [kanoonhq/open-laws](https://huggingface.co/datasets/kanoonhq/open-laws) (CC0 1.0), the text of India's Central Acts as published on India Code;
 - [India Code](https://www.indiacode.nic.in/), Legislative Department, Government of India: the official PDFs of the Bharatiya Nyaya Sanhita, 2023, the Bharatiya Nagarik Suraksha Sanhita, 2023, the Bharatiya Sakshya Adhiniyam, 2023, the Constitution of India and the Limitation Act, 1963 (for its Schedule of time limits), and the four labour codes: the Code on Wages, 2019, the Industrial Relations Code, 2020, the Code on Social Security, 2020 and the Occupational Safety, Health and Working Conditions Code, 2020;
@@ -198,7 +198,7 @@ cd backend && env/bin/python -m services.statutes.build   # when the law sources
 sudo systemctl restart lawsage
 ```
 
-The service reads `GROQ_API_KEY` and `SECRET_KEY` from an environment file only root can read; [`deploy/lawsage.service`](deploy/lawsage.service) is an example unit.
+The service reads `GROQ_API_KEY` and `SECRET_KEY` from an environment file only root can read; [`deploy/lawsage.service`](deploy/lawsage.service) is an example unit. To update the VM, paste [`deploy/update_vm.sh`](deploy/update_vm.sh) into the Azure portal's Run command: it pulls the branch, installs packages, builds the law library when the code that builds it has changed (15–30 minutes the first time), restarts the app and checks it answers, and goes back to the previous version if anything fails.
 
 ## Versions
 
@@ -206,10 +206,11 @@ Each version is tagged, so the code can be browsed exactly as it was (on GitHub:
 
 | Version | What changed |
 |---------|--------------|
+| [v3.0](https://github.com/Codeatlight/LawSage.AI/tree/v3.0) | Chat answers grounded in the text of Indian law: 47 Acts (6,034 sections, including the new criminal codes, the four labour codes and the Income-tax Act, 2025) from official sources, searched by keywords, meaning and section heading, with a glossary and a small model turning everyday words into legal terms; every section an answer cites is checked against the text supplied. The right section is found for 37 of 40 fresh questions and 32 of 36 questions held back for the final score, up from 28 and 14. |
 | [v2.0](https://github.com/Codeatlight/LawSage.AI/tree/v2.0) | Answers and summaries from `gpt-oss-120b` on Groq instead of models on the server's CPU; a fact check of every summary against its document; accuracy tests in [`eval/`](eval/README.md). Correct answers on the test questions rose from 1/10 to 7–9/10, answers take about 1 s instead of 39 s, and the server needs about 100 MB instead of 6 GB. |
 | [v1.0](https://github.com/Codeatlight/LawSage.AI/tree/v1.0) | Models run on the server's own CPU: TinyLlama-1.1B for chat and Legal-Pegasus for summaries, on an Azure VM. Redesigned interface, accounts, OCR and 25 tests. |
 
-Next: answers grounded in the text of the Acts themselves, with every cited section checked against that text.
+Next: State laws (rent, stamp duty) and court judgments, which the library does not cover yet.
 
 ## License
 
