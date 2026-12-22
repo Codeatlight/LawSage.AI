@@ -9,8 +9,9 @@ text is stored here.
 Only changes in force are listed. Many amending Acts start in parts, on dates the government
 fixes by notification, so `sections` names the parts as the notifications do.
 
-To add a new one: its Gazette file and pages go in SOURCES, what it changes in UPDATES. The
-build prints every instruction it could not carry out.
+To add a new one: its Gazette file and pages go in SOURCES, the SHA-256 of that file in
+GAZETTE_SHA256 (sources.py), and what it changes in UPDATES. The build prints every
+instruction it could not carry out.
 """
 import re
 from collections import namedtuple

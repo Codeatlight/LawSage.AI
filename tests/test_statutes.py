@@ -1,14 +1,19 @@
 """Law search, the grounded prompt and the citation check, with a small made-up library."""
 import gzip
+import hashlib
 import importlib.util
+import io
 import json
 import os
+import ssl
+import urllib.error
 
 import numpy as np
+import pytest
 
 from conftest import BACKEND
 from services import statutes
-from services.statutes import build, gazette
+from services.statutes import build, changes, gazette
 from services.statutes import sources as acts
 from services.statutes.citations import cited, sources, unchecked
 from services.statutes.glossary import expand
@@ -335,6 +340,44 @@ def test_gazette_text_keeps_its_brackets(tmp_path, monkeypatch):
     text = '(1) The fee is [A] \u2013 [B].\n1. |  Rowing [as in section 2]. |  2%'
     (tmp_path / 'boats.sections.json').write_text(json.dumps([{'num': '1', 'heading': 'Fee', 'text': text}]), encoding='utf-8')
     assert build.gazette_acts(str(tmp_path))[0]['text'] == '(1) The fee is [A] \u2013 [B].\n1. | Rowing [as in section 2]. | 2%'
+
+
+def site_without_its_certificate(monkeypatch, body):
+    """The Gazette's website as Linux sees it. Returns a list that notes, for each try, whether the certificate was checked."""
+    checked = []
+
+    def urlopen(request, timeout, context=None):
+        checked.append(context is None or context.verify_mode != ssl.CERT_NONE)
+        if checked[-1]:
+            raise urllib.error.URLError(ssl.SSLCertVerificationError('unable to get local issuer certificate'))
+        return io.BytesIO(body)
+    monkeypatch.setattr(build.urllib.request, 'urlopen', urlopen)
+    return checked
+
+
+def test_a_file_is_checked_by_its_sha256_where_the_certificate_cannot_be(tmp_path, monkeypatch):
+    url, path = 'https://example.org/boats.pdf', str(tmp_path / 'boats.pdf')
+    monkeypatch.setattr(acts, 'SHA256', {url: hashlib.sha256(b'The Boats Act').hexdigest()})
+    site_without_its_certificate(monkeypatch, b'Some other Act')
+    with pytest.raises(ValueError, match='SHA-256'):
+        build.download(url, path)
+    assert os.listdir(tmp_path) == []                                          # the wrong file is not kept
+    site_without_its_certificate(monkeypatch, b'The Boats Act')
+    with open(build.download(url, path), 'rb') as f:
+        assert f.read() == b'The Boats Act'
+
+
+def test_the_certificate_check_stays_on_for_other_files(tmp_path, monkeypatch):
+    checked = site_without_its_certificate(monkeypatch, b'anything')
+    with pytest.raises(urllib.error.URLError):
+        build.download('https://example.org/boats.pdf', str(tmp_path / 'boats.pdf'))
+    assert checked == [True] and os.listdir(tmp_path) == []
+
+
+def test_every_gazette_file_has_its_sha256():
+    files = {url for _, url, _ in acts.GAZETTE_PDFS.values()} | {changes.GAZETTE.format(s.file) for s in changes.SOURCES.values()}
+    assert set(acts.SHA256) == files
+    assert all(len(digest) == 64 and int(digest, 16) for digest in acts.SHA256.values())
 
 
 def test_every_section_keeps_its_own_embedding(monkeypatch):

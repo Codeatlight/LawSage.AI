@@ -1,6 +1,6 @@
 """Download the law text, bring the older Acts up to date and build LawSage's search index.
 
-Run once from the backend folder (takes about 15 minutes, mostly the embedding step):
+Run once from the backend folder (takes about 10 minutes, mostly the embedding step):
 
     python -m services.statutes.build
 
@@ -11,11 +11,14 @@ It writes everything to backend/law_data/ (not committed):
     meta.json           sources, counts and the embedding model
 """
 import gzip
+import hashlib
 import json
 import os
 import re
+import ssl
 import sys
 import time
+import urllib.error
 import urllib.request
 from itertools import groupby
 
@@ -72,13 +75,30 @@ def is_dead(section):
 
 
 def download(url, path):
+    """Download a file once. If its SHA-256 is known (sources.SHA256), any other file is refused."""
     if os.path.exists(path) and os.path.getsize(path) > 0:
         return path
     print('Downloading', url, flush=True)
     request = urllib.request.Request(url, headers={'User-Agent': 'python-urllib'})
-    with urllib.request.urlopen(request, timeout=300) as response, open(path + '.part', 'wb') as out:
+    expected = sources.SHA256.get(url)
+    try:
+        response = urllib.request.urlopen(request, timeout=300)
+    except urllib.error.URLError as error:
+        if not (expected and isinstance(error.reason, ssl.SSLCertVerificationError)):
+            raise
+        # The site's certificate cannot be checked, so the file is: by its SHA-256, below.
+        context = ssl.create_default_context()
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+        response = urllib.request.urlopen(request, timeout=300, context=context)
+    digest = hashlib.sha256()
+    with response, open(path + '.part', 'wb') as out:
         while chunk := response.read(1 << 16):
+            digest.update(chunk)
             out.write(chunk)
+    if expected and digest.hexdigest() != expected:
+        os.remove(path + '.part')
+        raise ValueError(f'{url} is not the file LawSage was built with (its SHA-256 differs), so it was not used.')
     os.replace(path + '.part', path)
     return path
 
