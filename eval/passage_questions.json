@@ -1,0 +1,760 @@
+[
+ {
+  "id": "defamation",
+  "set": "used while writing it",
+  "question": "What is the punishment for defamation in India?",
+  "terms": "defamation, Bharatiya Nyaya Sanhita",
+  "section": "The Bharatiya Nyaya Sanhita, 2023, section 356:",
+  "answer": [
+   "two years"
+  ]
+ },
+ {
+  "id": "whatsapp-evidence",
+  "set": "used while writing it",
+  "question": "Is a WhatsApp chat printout accepted as evidence in court?",
+  "terms": "electronic records, admissibility of electronic evidence, authentication, Bharatiya Sakshya Adhiniyam",
+  "section": "The Bharatiya Sakshya Adhiniyam, 2023, section 63:",
+  "answer": [
+   "certificate"
+  ]
+ },
+ {
+  "id": "police-custody",
+  "set": "used while writing it",
+  "question": "How many days can the police keep an arrested person in police custody?",
+  "terms": "Police custody, detention, arrest, remand, Bharatiya Nagarik Suraksha Sanhita",
+  "section": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 187:",
+  "answer": [
+   "fifteen days"
+  ]
+ },
+ {
+  "id": "e-fir",
+  "set": "used while writing it",
+  "question": "If I report a crime to the police by email, within how many days must I sign it?",
+  "terms": "First Information Report, electronic communication, cognizable offence, Bharatiya Nagarik Suraksha Sanhita",
+  "section": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 173:",
+  "answer": [
+   "three days"
+  ]
+ },
+ {
+  "id": "rti-life",
+  "set": "used while writing it",
+  "question": "How fast must an RTI request be answered when someone's life or liberty is at stake?",
+  "terms": "Right to Information Act, 2005; \"life or liberty\"; \"forty-eight hours\"; \"disclosure of information\"; \"public authority\"; \"information officer\".",
+  "section": "The Right to Information Act, 2005, section 7:",
+  "answer": [
+   "forty-eight hours"
+  ]
+ },
+ {
+  "id": "rti-appeal",
+  "set": "used while writing it",
+  "question": "My RTI application was rejected. How long do I have to file the first appeal?",
+  "terms": "Right to Information Act, 2005; first appeal; time limit; appeal to first appellate authority; rejection of RTI application.",
+  "section": "The Right to Information Act, 2005, section 19:",
+  "answer": [
+   "thirty days"
+  ]
+ },
+ {
+  "id": "lease-registration",
+  "set": "used while writing it",
+  "question": "Does a rent agreement need to be registered?",
+  "terms": "Registration of lease, tenancy, Indian Registration Act, 2016, rent agreement, lease deed, tenancy agreement, registration of documents.",
+  "section": "The Registration Act, 1908, section 17:",
+  "answer": [
+   "one year"
+  ]
+ },
+ {
+  "id": "arbitration-challenge",
+  "set": "used while writing it",
+  "question": "How long do I have to challenge an arbitration award in court?",
+  "terms": "Arbitration and Conciliation Act, 1996; setting aside of arbitral award; limitation period; Section 34; three months.",
+  "section": "The Arbitration and Conciliation Act, 1996, section 34:",
+  "answer": [
+   "three months"
+  ]
+ },
+ {
+  "id": "daughter-share",
+  "set": "used while writing it",
+  "question": "Does a daughter have the same right as a son in ancestral property?",
+  "terms": "Hindu Succession (Amendment) Act, 2005, coparcener, ancestral property, equal rights, daughter, son, partition, joint family",
+  "section": "The Hindu Succession Act, 1956, section 6:",
+  "answer": [
+   "same",
+   "Equal"
+  ]
+ },
+ {
+  "id": "juvenile-adult",
+  "set": "used while writing it",
+  "question": "Can a 17-year-old be tried as an adult for a serious crime?",
+  "terms": "Bharatiya Nagarik Suraksha Sanhita, Juvenile Justice (Care and Protection of Children) Act, 2015, trial of juvenile, serious offence, transfer to adult court.",
+  "section": "The Juvenile Justice (Care and Protection of Children) Act, 2015, section 18:",
+  "answer": [
+   "sixteen"
+  ]
+ },
+ {
+  "id": "writ",
+  "set": "used while writing it",
+  "question": "Can I go to the High Court for a writ?",
+  "terms": "writ jurisdiction, writ petition, constitutional remedy, High Court, Article 226, writ of certiorari, mandamus, prohibition, quo warranto",
+  "section": "The Constitution of India, article 226:",
+  "answer": [
+   "226"
+  ]
+ },
+ {
+  "id": "gratuity-calc",
+  "set": "used while writing it",
+  "question": "I worked at a company for six years and my last salary was Rs 30,000 a month. How much gratuity will I get?",
+  "terms": "",
+  "section": "The Code on Social Security, 2020, section 53:",
+  "answer": [
+   "twenty-six"
+  ]
+ },
+ {
+  "id": "burglary",
+  "set": "checked while writing it",
+  "question": "Someone broke into my house at night and took my jewellery.",
+  "terms": "house-trespass, theft, burglary, night, Bharatiya Nyaya Sanhita",
+  "section": "The Bharatiya Nyaya Sanhita, 2023, section 331:",
+  "answer": [
+   "if the offence intended to be committed is theft",
+   "house-breaking after sunset and before sunrise, in order to the committing of any offence",
+   "house-breaking after sunset and before sunrise, having made"
+  ]
+ },
+ {
+  "id": "blackmail",
+  "set": "checked while writing it",
+  "question": "Someone is demanding money or they will leak my private photos.",
+  "terms": "criminal intimidation, extortion, publishing obscene objects, Bharatiya Nyaya Sanhita, Information Technology Act",
+  "section": "The Bharatiya Nyaya Sanhita, 2023, section 308:",
+  "answer": [
+   "Whoever commits extortion shall be punished"
+  ]
+ },
+ {
+  "id": "desertion",
+  "set": "checked while writing it",
+  "question": "My wife left me three years ago and never came back. Can I get a divorce?",
+  "terms": "divorce, desertion, Indian Divorce Act, Special Marriage Act, Hindu Marriage Act",
+  "section": "The Hindu Marriage Act, 1955, section 13:",
+  "answer": [
+   "deserted the petitioner for a continuous period of not less than two years"
+  ]
+ },
+ {
+  "id": "wife-maintenance",
+  "set": "checked while writing it",
+  "question": "Can a wife ask the court for monthly money from her husband to live on?",
+  "terms": "maintenance of wife, Bharatiya Nyaya Sanhita, Bharatiya Nagarik Suraksha Sanhita, Bharatiya Sakshya Adhiniyam",
+  "section": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 144:",
+  "answer": [
+   "his wife, unable to maintain herself"
+  ]
+ },
+ {
+  "id": "arrest-no-warrant",
+  "set": "checked while writing it",
+  "question": "Can the police arrest someone without a warrant?",
+  "terms": "arrest without warrant, cognizable offence, Bharatiya Nagarik Suraksha Sanhita",
+  "section": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 35:",
+  "answer": [
+   "without an order from a Magistrate and without a warrant, arrest"
+  ]
+ },
+ {
+  "id": "police-refuse",
+  "set": "checked while writing it",
+  "question": "The police station refuses to register my complaint. What can I do?",
+  "terms": "refusal to register FIR, complaint, Bharatiya Nagarik Suraksha Sanhita",
+  "section": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 173:",
+  "answer": [
+   "refusal on the part of an officer in charge of a police station to record"
+  ]
+ },
+ {
+  "id": "hacked",
+  "set": "checked while writing it",
+  "question": "Someone hacked into my email account and changed the password.",
+  "terms": "",
+  "section": "The Information Technology Act, 2000, section 43:",
+  "answer": [
+   "accesses or secures access to such computer"
+  ]
+ },
+ {
+  "id": "logo-copy",
+  "set": "checked while writing it",
+  "question": "Another company is using a logo almost the same as my brand.",
+  "terms": "trademark infringement, passing off, trade mark, Trade Marks Act, 1999",
+  "section": "The Trade Marks Act, 1999, section 29:",
+  "answer": [
+   "deceptively similar to"
+  ]
+ },
+ {
+  "id": "caste-abuse",
+  "set": "checked while writing it",
+  "question": "Someone insulted me in public using my caste name. I am from a Scheduled Caste.",
+  "terms": "offence of insult or intimidation with intent to humiliate, Scheduled Caste, Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act",
+  "section": "The Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act, 1989, section 3:",
+  "answer": [
+   "by caste name in any place within public view"
+  ]
+ },
+ {
+  "id": "maternity-leave",
+  "set": "checked while writing it",
+  "question": "How many weeks of paid leave do I get after having a baby?",
+  "terms": "",
+  "section": "The Code on Social Security, 2020, section 60:",
+  "answer": [
+   "twenty- six weeks"
+  ]
+ },
+ {
+  "id": "gratuity",
+  "set": "checked while writing it",
+  "question": "I worked at a company for six years and resigned. Am I owed gratuity?",
+  "terms": "gratuity, Payment of Gratuity Act, 1972",
+  "section": "The Code on Social Security, 2020, section 53:",
+  "answer": [
+   "not less than five years"
+  ]
+ },
+ {
+  "id": "child-abuse",
+  "set": "checked while writing it",
+  "question": "A relative touched my child sexually. What law applies?",
+  "terms": "POCSO Act, sexual assault, sexual abuse, child, Bharatiya Nyaya Sanhita, Bharatiya Nagarik Suraksha Sanhita, Bharatiya Sakshya Adhiniyam",
+  "section": "The Protection of Children From Sexual Offences Act, 2012, section 9:",
+  "answer": [
+   "relative of the child"
+  ]
+ },
+ {
+  "id": "partner-took",
+  "set": "checked while writing it",
+  "question": "My business partner took money from our firm account for himself.",
+  "terms": "criminal breach of trust, misappropriation of property, Bharatiya Nyaya Sanhita, Indian Penal Code",
+  "section": "The Bharatiya Nyaya Sanhita, 2023, section 316:",
+  "answer": [
+   "Whoever commits criminal breach of trust shall be punished"
+  ]
+ },
+ {
+  "id": "pay-or-harm",
+  "set": "checked while writing it",
+  "question": "A person keeps calling and says he will harm my family unless I pay him.",
+  "terms": "criminal intimidation, extortion, Bharatiya Nyaya Sanhita",
+  "section": "The Bharatiya Nyaya Sanhita, 2023, section 308:",
+  "answer": [
+   "puts any person in fear",
+   "put any person in fear",
+   "putting any person in fear"
+  ]
+ },
+ {
+  "id": "house-search",
+  "set": "checked while writing it",
+  "question": "Can the police search my house without a warrant?",
+  "terms": "search and seizure, power of police officer, house, warrant, Bharatiya Nagarik Suraksha Sanhita",
+  "section": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 103:",
+  "answer": [
+   "allow him free ingress"
+  ]
+ },
+ {
+  "id": "chargesheet-days",
+  "set": "checked while writing it",
+  "question": "How long can police keep someone in jail before filing the charge sheet?",
+  "terms": "Bharatiya Nagarik Suraksha Sanhita, charge sheet, period of investigation, custody, remand, limitation period, filing of report.",
+  "section": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 187:",
+  "answer": [
+   "total period exceeding— (i) ninety days"
+  ]
+ },
+ {
+  "id": "last-words",
+  "set": "checked while writing it",
+  "question": "Before he died my uncle told the nurse who stabbed him. Can the court use what he said?",
+  "terms": "dying declaration, admissibility of evidence, Bharatiya Sakshya Adhiniyam",
+  "section": "The Bharatiya Sakshya Adhiniyam, 2023, section 26:",
+  "answer": [
+   "as to the cause of his death"
+  ]
+ },
+ {
+  "id": "mental-illness-divorce",
+  "set": "checked while writing it",
+  "question": "Can a Hindu wife get a divorce if her husband has a serious mental illness?",
+  "terms": "Hindu Marriage Act, 1955; divorce; mental disorder; unsound mind; cruelty; irretrievable breakdown of marriage.",
+  "section": "The Hindu Marriage Act, 1955, section 13:",
+  "answer": [
+   "incurably of unsound mind"
+  ]
+ },
+ {
+  "id": "defective-machine",
+  "set": "checked while writing it",
+  "question": "My new washing machine stopped working and the shop will not replace it.",
+  "terms": "defective goods, consumer complaint, replacement of goods, Consumer Protection Act, 2019",
+  "section": "The Consumer Protection Act, 2019, section 39:",
+  "answer": [
+   "replace the goods"
+  ]
+ },
+ {
+  "id": "stamp-rent",
+  "set": "checked while writing it",
+  "question": "Do I have to pay stamp duty on a rent agreement?",
+  "terms": "Stamp duty, rent agreement, lease, tenancy, registration, Indian Stamp Act, 1899",
+  "section": "The Indian Stamp Act, 1899, section 3:",
+  "answer": [
+   "instruments shall be chargeable with duty",
+   "instrument mentioned in Schedule I-A as chargeable with duty"
+  ]
+ },
+ {
+  "id": "sublet",
+  "set": "checked while writing it",
+  "question": "Can my tenant rent out part of my flat to someone else?",
+  "terms": "sub-letting, sub-tenancy, lease, tenancy, transfer of lease, Indian Contract Act, 1872, Transfer of Property Act, 1882",
+  "section": "The Transfer of Property Act, 1882, section 108:",
+  "answer": [
+   "sub-lease"
+  ]
+ },
+ {
+  "id": "plot-deed",
+  "set": "checked while writing it",
+  "question": "I paid for a plot. Do I need a registered sale deed for it to become mine?",
+  "terms": "sale deed, registration, transfer of immovable property, conveyance, title, Transfer of Property Act, Registration Act",
+  "section": "The Registration Act, 1908, section 17:",
+  "answer": [
+   "right, title or interest, whether vested or contingent"
+  ]
+ },
+ {
+  "id": "home-loan-mortgage",
+  "set": "checked while writing it",
+  "question": "The bank wants my house as security for a loan. What does that mean legally?",
+  "terms": "mortgage, hypothecation, security interest, loan agreement, Code on Wages, Income-tax Act, 2025",
+  "section": "The Transfer of Property Act, 1882, section 58:",
+  "answer": [
+   "transfer of an interest in specific immoveable property"
+  ]
+ },
+ {
+  "id": "company-owes",
+  "set": "checked while writing it",
+  "question": "A company owes me money for work and is not paying. Can I start insolvency against it?",
+  "terms": "Insolvency and Bankruptcy Code, 2016, corporate insolvency resolution process, operational creditor, default, insolvency petition, National Company Law Tribunal.",
+  "section": "The Insolvency and Bankruptcy Code, 2016, section 9:",
+  "answer": [
+   "period of ten days from the date of delivery"
+  ]
+ },
+ {
+  "id": "gst-appeal",
+  "set": "checked while writing it",
+  "question": "How do I challenge a GST demand order?",
+  "terms": "appeal, revision, writ petition, Central Goods and Services Tax Act, 2017, demand notice, show cause notice, adjudicating authority",
+  "section": "The Central Goods and Services Tax Act, 2017, section 107:",
+  "answer": [
+   "within three months from the date"
+  ]
+ },
+ {
+  "id": "why-arrested",
+  "set": "checked while writing it",
+  "question": "The police arrested me and will not say why. Is that allowed?",
+  "terms": "arrest, detention, grounds of arrest, right to be informed, Bharatiya Nagarik Suraksha Sanhita",
+  "section": "The Constitution of India, article 22:",
+  "answer": [
+   "without being informed, as soon as may be, of the grounds"
+  ]
+ },
+ {
+  "id": "fir-copy",
+  "set": "checked while writing it",
+  "question": "Do I get a free copy of the FIR?",
+  "terms": "First Information Report, copy of FIR, Bharatiya Nagarik Suraksha Sanhita",
+  "section": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 173:",
+  "answer": [
+   "free of cost"
+  ]
+ },
+ {
+  "id": "song-used",
+  "set": "checked while writing it",
+  "question": "Someone used my song in their video without permission.",
+  "terms": "copyright infringement, musical work, cinematograph film, civil remedies, criminal offences, Copyright Act, 1957",
+  "section": "The Copyright Act, 1957, section 14:",
+  "answer": [
+   "communicate it to the public",
+   "communicate the sound recording to the public"
+  ]
+ },
+ {
+  "id": "car-sold",
+  "set": "checked once at the end",
+  "question": "I sold my car. How soon must I tell the RTO about the transfer?",
+  "terms": "",
+  "section": "The Motor Vehicles Act, 1988, section 50:",
+  "answer": [
+   "within fourteen days"
+  ]
+ },
+ {
+  "id": "rti-personal",
+  "set": "checked once at the end",
+  "question": "Can an office refuse my RTI because it asks for personal information about someone?",
+  "terms": "",
+  "section": "The Right to Information Act, 2005, section 8:",
+  "answer": [
+   "information which relates to personal information",
+   "exempts all personal information"
+  ]
+ },
+ {
+  "id": "consumer-time",
+  "set": "checked once at the end",
+  "question": "How long should a consumer case take to be decided?",
+  "terms": "",
+  "section": "The Consumer Protection Act, 2019, section 38:",
+  "answer": [
+   "within a period of three months from the date of receipt of notice"
+  ]
+ },
+ {
+  "id": "house-tax-dues",
+  "set": "checked once at the end",
+  "question": "When a house is sold, who pays the old property tax dues, the buyer or the seller?",
+  "terms": "",
+  "section": "The Transfer of Property Act, 1882, section 55:",
+  "answer": [
+   "to pay all public charges"
+  ]
+ },
+ {
+  "id": "sma-jail",
+  "set": "checked once at the end",
+  "question": "We had a court marriage and my husband has been in jail for years. Can I get a divorce?",
+  "terms": "",
+  "section": "The Special Marriage Act, 1954, section 27:",
+  "answer": [
+   "undergoing a sentence of imprisonment for seven years"
+  ]
+ },
+ {
+  "id": "take-possession",
+  "set": "checked once at the end",
+  "question": "How soon do I have to take possession of my flat once the occupancy certificate comes?",
+  "terms": "",
+  "section": "The Real Estate (Regulation and Development) Act, 2016, section 19:",
+  "answer": [
+   "within a period of two months"
+  ]
+ },
+ {
+  "id": "flat-cracks",
+  "set": "checked once at the end",
+  "question": "My new flat has cracks in the walls. How long is the builder responsible for repairing them?",
+  "terms": "",
+  "section": "The Real Estate (Regulation and Development) Act, 2016, section 14:",
+  "answer": [
+   "within a period of five years"
+  ]
+ },
+ {
+  "id": "pay-cut-absent",
+  "set": "checked once at the end",
+  "question": "My employer cut my salary for the days I was absent. Is that allowed?",
+  "terms": "",
+  "section": "The Code on Wages, 2019, section 18:",
+  "answer": [
+   "deductions for his absence from duty"
+  ]
+ },
+ {
+  "id": "min-bonus",
+  "set": "checked once at the end",
+  "question": "How much is the minimum bonus my company must pay me?",
+  "terms": "",
+  "section": "The Code on Wages, 2019, section 26:",
+  "answer": [
+   "eight and one-third per cent"
+  ]
+ },
+ {
+  "id": "strike-notice",
+  "set": "checked once at the end",
+  "question": "How much notice must workers give before they go on strike?",
+  "terms": "",
+  "section": "The Industrial Relations Code, 2020, section 62:",
+  "answer": [
+   "within fourteen days of giving such notice"
+  ]
+ },
+ {
+  "id": "retrench-pay",
+  "set": "checked once at the end",
+  "question": "How much must a factory pay a worker it retrenches with the government's permission?",
+  "terms": "",
+  "section": "The Industrial Relations Code, 2020, section 79:",
+  "answer": [
+   "fifteen days average pay"
+  ]
+ },
+ {
+  "id": "grievance-limit",
+  "set": "checked once at the end",
+  "question": "How long do I have to take my complaint to the grievance committee at work?",
+  "terms": "",
+  "section": "The Industrial Relations Code, 2020, section 4:",
+  "answer": [
+   "within one year from the date"
+  ]
+ },
+ {
+  "id": "death-at-work",
+  "set": "checked once at the end",
+  "question": "How much compensation does my family get if I die in an accident at the factory?",
+  "terms": "",
+  "section": "The Code on Social Security, 2020, section 76:",
+  "answer": [
+   "fifty per cent. of the monthly wages"
+  ]
+ },
+ {
+  "id": "drunk-at-work",
+  "set": "checked once at the end",
+  "question": "I was drunk when I got hurt at work. Does my employer still have to pay me?",
+  "terms": "",
+  "section": "The Code on Social Security, 2020, section 74:",
+  "answer": [
+   "influence of drink"
+  ]
+ },
+ {
+  "id": "pay-supplier",
+  "set": "checked once at the end",
+  "question": "Within how many days must I pay my supplier so that I do not lose the input tax credit?",
+  "terms": "",
+  "section": "The Central Goods and Services Tax Act, 2017, section 16:",
+  "answer": [
+   "one hundred and eighty days"
+  ]
+ },
+ {
+  "id": "rape-probe",
+  "set": "checked once at the end",
+  "question": "How long can the police take to finish investigating a rape case?",
+  "terms": "",
+  "section": "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 193:",
+  "answer": [
+   "within two months"
+  ]
+ },
+ {
+  "id": "locked-ten-days",
+  "set": "checked once at the end",
+  "question": "Someone kept me locked in a room for twelve days. What is the punishment?",
+  "terms": "",
+  "section": "The Bharatiya Nyaya Sanhita, 2023, section 127:",
+  "answer": [
+   "for ten days or more"
+  ]
+ },
+ {
+  "id": "five-people",
+  "set": "checked once at the end",
+  "question": "How many people does it take to make an unlawful assembly?",
+  "terms": "",
+  "section": "The Bharatiya Nyaya Sanhita, 2023, section 189:",
+  "answer": [
+   "five or more persons"
+  ]
+ },
+ {
+  "id": "private-college-quota",
+  "set": "checked once at the end",
+  "question": "Can the government reserve seats for backward classes in private colleges?",
+  "terms": "",
+  "section": "The Constitution of India, article 15:",
+  "answer": [
+   "including private educational institutions"
+  ]
+ },
+ {
+  "id": "speech-limits",
+  "set": "checked once at the end",
+  "question": "Can the government limit my freedom of speech?",
+  "terms": "",
+  "section": "The Constitution of India, article 19:",
+  "answer": [
+   "interests of the sovereignty and integrity of India"
+  ]
+ },
+ {
+  "id": "ews-jobs",
+  "set": "checked once at the end",
+  "question": "Is there job reservation for poor people from the general category?",
+  "terms": "",
+  "section": "The Constitution of India, article 16:",
+  "answer": [
+   "economically weaker sections"
+  ]
+ },
+ {
+  "id": "code-at-work",
+  "set": "checked once at the end",
+  "question": "I wrote a program as part of my job. Who owns the copyright, me or my employer?",
+  "terms": "",
+  "section": "The Copyright Act, 1957, section 17:",
+  "answer": [
+   "in the course of the author’s employment"
+  ]
+ },
+ {
+  "id": "parents-order-time",
+  "set": "checked once at the end",
+  "question": "How soon must the tribunal decide my application for maintenance from my son?",
+  "terms": "",
+  "section": "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 5:",
+  "answer": [
+   "within ninety days"
+  ]
+ },
+ {
+  "id": "leave-the-house",
+  "set": "checked once at the end",
+  "question": "Can the court order my violent husband to move out of our house?",
+  "terms": "",
+  "section": "The Protection of Women From Domestic Violence Act, 2005, section 19:",
+  "answer": [
+   "remove himself from the shared household"
+  ]
+ },
+ {
+  "id": "insults-violence",
+  "set": "checked once at the end",
+  "question": "My husband insults me every day but does not hit me. Is that domestic violence?",
+  "terms": "",
+  "section": "The Protection of Women From Domestic Violence Act, 2005, section 3:",
+  "answer": [
+   "verbal and emotional abuse"
+  ]
+ },
+ {
+  "id": "tax-slabs",
+  "set": "rows of tables",
+  "question": "How much income tax do I pay on a salary of 15 lakh under the new regime?",
+  "terms": "Income-tax Act, 2025, new tax regime, slab rates, basic exemption limit, surcharge, cess, salary income, taxable income.",
+  "section": "The Income-tax Act, 2025, section 202:",
+  "answer": [
+   "From ₹1200001 to ₹1600000 | 15%"
+  ]
+ },
+ {
+  "id": "return-last-date",
+  "set": "rows of tables",
+  "question": "What is the last date to file my income tax return?",
+  "terms": "income tax return, due date, filing deadline, Income-tax Act, 2025",
+  "section": "The Income-tax Act, 2025, section 263:",
+  "answer": [
+   "31st July."
+  ]
+ },
+ {
+  "id": "tds-rent",
+  "set": "rows of tables",
+  "question": "How much TDS should be deducted on rent paid to a landlord?",
+  "terms": "TDS on rent, Income-tax Act, 2025, deduction at source, landlord, tenant, threshold limit, rate of tax.",
+  "section": "The Income-tax Act, 2025, section 393:",
+  "answer": [
+   "Any income by way of rent. | Person other than specified person. | Rate: 2%"
+  ]
+ },
+ {
+  "id": "tds-senior-interest",
+  "set": "rows of tables",
+  "question": "What is the TDS limit on bank fixed deposit interest for senior citizens?",
+  "terms": "TDS, senior citizen, fixed deposit interest, threshold limit, Income-tax Act, 2025",
+  "section": "The Income-tax Act, 2025, section 393:",
+  "answer": [
+   "₹ 1,00,000 in the case of a senior citizen"
+  ]
+ },
+ {
+  "id": "tds-flat",
+  "set": "rows of tables",
+  "question": "Does the buyer have to deduct TDS when purchasing a flat for 80 lakh?",
+  "terms": "TDS on sale of immovable property, Income-tax Act, 2025",
+  "section": "The Income-tax Act, 2025, section 393:",
+  "answer": [
+   "Rate: 1% of— (a) consideration for transfer of the immovable property"
+  ]
+ },
+ {
+  "id": "tcs-studies-abroad",
+  "set": "rows of tables",
+  "question": "How much tax is collected at source when I send money abroad for my son's studies?",
+  "terms": "tax on remittance, tax deducted at source, foreign education, Income-tax Act, 2025",
+  "section": "The Income-tax Act, 2025, section 394:",
+  "answer": [
+   "2% for purposes of education or medical treatment"
+  ]
+ },
+ {
+  "id": "tcs-car",
+  "set": "rows of tables",
+  "question": "Do I pay TCS when I buy a car worth 12 lakh?",
+  "terms": "Tax Collected at Source, purchase of motor vehicle, Income-tax Act, 2025",
+  "section": "The Income-tax Act, 2025, section 394:",
+  "answer": [
+   "(a) motor vehicle; or (b) any other goods"
+  ]
+ },
+ {
+  "id": "gratuity-tax",
+  "set": "rows of tables",
+  "question": "Is gratuity taxable when I retire?",
+  "terms": "gratuity, tax exemption, retirement benefits, Income-tax Act, 2025",
+  "section": "The Income-tax Act, 2025, section 19:",
+  "answer": [
+   "Death-cum-retirement gratuity received"
+  ]
+ },
+ {
+  "id": "online-game-tax",
+  "set": "rows of tables",
+  "question": "How is winning from an online game taxed?",
+  "terms": "tax on winnings from online games, Income-tax Act, 2025",
+  "section": "The Income-tax Act, 2025, section 194:",
+  "answer": [
+   "net winnings from any online game"
+  ]
+ },
+ {
+  "id": "buyback-promoter",
+  "set": "rows of tables",
+  "question": "I am a promoter and my company is buying back my shares. What tax do I pay?",
+  "terms": "buyback of shares, capital gains, Income-tax Act, 2025",
+  "section": "The Income-tax Act, 2025, section 69:",
+  "answer": [
+   "| 9.5% | 17.5%"
+  ]
+ }
+]

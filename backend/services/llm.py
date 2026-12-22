@@ -2,7 +2,7 @@
 
 GROQ_API_KEY is read from the environment (or backend/.env). GROQ_MODEL picks the model,
 so a retired model is a one-line change on the server. When that model's limit for the day
-is used up (Groq's free tier allows 100 requests a day per model), requests go to
+is used up (Groq's free tier allows 100 requests and 200,000 tokens a day per model), requests go to
 GROQ_FALLBACK_MODEL instead, which has its own limit. Failures raise LLMError with a
 message that says what went wrong, which the pages show to the user.
 """

@@ -1,0 +1,321 @@
+[
+ {
+  "id": "slabs",
+  "set": "written first",
+  "question": "How much income tax do I pay on a salary of 15 lakh under the new regime?",
+  "sections": [
+   "The Income-tax Act, 2025, section 202:"
+  ]
+ },
+ {
+  "id": "rebate-12-lakh",
+  "set": "written first",
+  "question": "Is there no income tax up to 12 lakh?",
+  "sections": [
+   "The Income-tax Act, 2025, section 156:"
+  ]
+ },
+ {
+  "id": "return-last-date",
+  "set": "written first",
+  "question": "What is the last date to file my income tax return?",
+  "sections": [
+   "The Income-tax Act, 2025, section 263:"
+  ]
+ },
+ {
+  "id": "late-fee",
+  "set": "written first",
+  "question": "What is the late fee if I file my income tax return after the due date?",
+  "sections": [
+   "The Income-tax Act, 2025, section 428:"
+  ]
+ },
+ {
+  "id": "correct-return",
+  "set": "written first",
+  "question": "Can I correct a mistake in my income tax return after filing it?",
+  "sections": [
+   "The Income-tax Act, 2025, section 263:",
+   "The Income-tax Act, 2025, section 267:"
+  ]
+ },
+ {
+  "id": "gratuity-tax",
+  "set": "written first",
+  "question": "Is gratuity taxable when I retire?",
+  "sections": [
+   "The Income-tax Act, 2025, section 19:"
+  ]
+ },
+ {
+  "id": "rent-no-hra",
+  "set": "written first",
+  "question": "Can I claim house rent I pay if my employer gives no HRA?",
+  "sections": [
+   "The Income-tax Act, 2025, section 134:"
+  ]
+ },
+ {
+  "id": "health-insurance",
+  "set": "written first",
+  "question": "How much deduction do I get for health insurance premium for my parents?",
+  "sections": [
+   "The Income-tax Act, 2025, section 126:"
+  ]
+ },
+ {
+  "id": "education-loan",
+  "set": "written first",
+  "question": "Is interest on an education loan deductible from tax?",
+  "sections": [
+   "The Income-tax Act, 2025, section 129:"
+  ]
+ },
+ {
+  "id": "sell-house-buy-another",
+  "set": "written first",
+  "question": "Do I pay tax if I sell my house and buy another one?",
+  "sections": [
+   "The Income-tax Act, 2025, section 82:",
+   "The Income-tax Act, 2025, section 86:"
+  ]
+ },
+ {
+  "id": "shares-over-a-year",
+  "set": "written first",
+  "question": "What tax do I pay on profit from selling shares held for more than a year?",
+  "sections": [
+   "The Income-tax Act, 2025, section 198:",
+   "The Income-tax Act, 2025, section 197:"
+  ]
+ },
+ {
+  "id": "gifts-from-relatives",
+  "set": "written first",
+  "question": "Are gifts from relatives taxed?",
+  "sections": [
+   "The Income-tax Act, 2025, section 92:"
+  ]
+ },
+ {
+  "id": "tds-rent",
+  "set": "written first",
+  "question": "How much TDS should be deducted on rent paid to a landlord?",
+  "sections": [
+   "The Income-tax Act, 2025, section 393:"
+  ]
+ },
+ {
+  "id": "tds-commission",
+  "set": "written first",
+  "question": "What is the TDS on commission paid to an agent?",
+  "sections": [
+   "The Income-tax Act, 2025, section 393:"
+  ]
+ },
+ {
+  "id": "tcs-studies-abroad",
+  "set": "written first",
+  "question": "How much tax is collected at source when I send money abroad for my son's studies?",
+  "sections": [
+   "The Income-tax Act, 2025, section 394:"
+  ]
+ },
+ {
+  "id": "advance-tax",
+  "set": "written first",
+  "question": "When must I pay advance tax?",
+  "sections": [
+   "The Income-tax Act, 2025, section 408:",
+   "The Income-tax Act, 2025, section 404:",
+   "The Income-tax Act, 2025, section 403:"
+  ]
+ },
+ {
+  "id": "reopened-return",
+  "set": "written first",
+  "question": "The income tax office sent a notice reopening my old return. How far back can they go?",
+  "sections": [
+   "The Income-tax Act, 2025, section 280:",
+   "The Income-tax Act, 2025, section 282:",
+   "The Income-tax Act, 2025, section 279:",
+   "The Income-tax Act, 2025, section 281:"
+  ]
+ },
+ {
+  "id": "appeal-assessment",
+  "set": "written first",
+  "question": "How do I appeal against an income tax assessment order?",
+  "sections": [
+   "The Income-tax Act, 2025, section 357:",
+   "The Income-tax Act, 2025, section 356:",
+   "The Income-tax Act, 2025, section 358:"
+  ]
+ },
+ {
+  "id": "hiding-income",
+  "set": "written first",
+  "question": "What is the penalty for hiding income from the tax department?",
+  "sections": [
+   "The Income-tax Act, 2025, section 439:"
+  ]
+ },
+ {
+  "id": "jail-evasion",
+  "set": "written first",
+  "question": "Can I go to jail for evading income tax?",
+  "sections": [
+   "The Income-tax Act, 2025, section 478:"
+  ]
+ },
+ {
+  "id": "shop-audit",
+  "set": "written first",
+  "question": "Does a small shop have to get its accounts audited for income tax?",
+  "sections": [
+   "The Income-tax Act, 2025, section 63:",
+   "The Income-tax Act, 2025, section 58:"
+  ]
+ },
+ {
+  "id": "online-game",
+  "set": "written first",
+  "question": "How is winning from an online game taxed?",
+  "sections": [
+   "The Income-tax Act, 2025, section 194:",
+   "The Income-tax Act, 2025, section 393:"
+  ]
+ },
+ {
+  "id": "crypto",
+  "set": "written first",
+  "question": "What tax is there on profit from crypto?",
+  "sections": [
+   "The Income-tax Act, 2025, section 194:"
+  ]
+ },
+ {
+  "id": "late-refund",
+  "set": "written first",
+  "question": "My tax refund is late. Do I get interest on it?",
+  "sections": [
+   "The Income-tax Act, 2025, section 437:"
+  ]
+ },
+ {
+  "id": "pension",
+  "set": "written first",
+  "question": "Is my pension taxed?",
+  "sections": [
+   "The Income-tax Act, 2025, section 19:",
+   "The Income-tax Act, 2025, section 15:",
+   "The Income-tax Act, 2025, section 16:"
+  ]
+ },
+ {
+  "id": "tds-flat",
+  "set": "asked once",
+  "question": "Does the buyer have to deduct TDS when purchasing a flat for 80 lakh?",
+  "sections": [
+   "The Income-tax Act, 2025, section 393:"
+  ]
+ },
+ {
+  "id": "tds-fixed-deposit",
+  "set": "asked once",
+  "question": "Is there TDS on the interest from my fixed deposit?",
+  "sections": [
+   "The Income-tax Act, 2025, section 393:"
+  ]
+ },
+ {
+  "id": "tds-not-deposited",
+  "set": "asked once",
+  "question": "My employer cut TDS from my salary but never deposited it. What happens to him?",
+  "sections": [
+   "The Income-tax Act, 2025, section 398:",
+   "The Income-tax Act, 2025, section 476:",
+   "The Income-tax Act, 2025, section 396:",
+   "The Income-tax Act, 2025, section 392:"
+  ]
+ },
+ {
+  "id": "bitcoin",
+  "set": "asked once",
+  "question": "How is bitcoin profit taxed in India?",
+  "sections": [
+   "The Income-tax Act, 2025, section 194:"
+  ]
+ },
+ {
+  "id": "father-gift",
+  "set": "asked once",
+  "question": "Is money my father gifted me taxable?",
+  "sections": [
+   "The Income-tax Act, 2025, section 92:"
+  ]
+ },
+ {
+  "id": "plot-sold",
+  "set": "asked once",
+  "question": "I sold a plot of land last year. How is it taxed?",
+  "sections": [
+   "The Income-tax Act, 2025, section 197:",
+   "The Income-tax Act, 2025, section 67:",
+   "The Income-tax Act, 2025, section 72:",
+   "The Income-tax Act, 2025, section 196:"
+  ]
+ },
+ {
+  "id": "mutual-funds",
+  "set": "asked once",
+  "question": "What is the tax if I sell mutual funds within six months of buying?",
+  "sections": [
+   "The Income-tax Act, 2025, section 196:",
+   "The Income-tax Act, 2025, section 194:",
+   "The Income-tax Act, 2025, section 67:"
+  ]
+ },
+ {
+  "id": "itr-below-limit",
+  "set": "asked once",
+  "question": "Do I have to file an ITR if my income is below the taxable limit?",
+  "sections": [
+   "The Income-tax Act, 2025, section 263:"
+  ]
+ },
+ {
+  "id": "tcs-car",
+  "set": "asked once",
+  "question": "Do I pay TCS when I buy a car worth 12 lakh?",
+  "sections": [
+   "The Income-tax Act, 2025, section 394:"
+  ]
+ },
+ {
+  "id": "life-insurance-pf",
+  "set": "asked once",
+  "question": "Which section gives the deduction for life insurance and provident fund?",
+  "sections": [
+   "The Income-tax Act, 2025, section 123:"
+  ]
+ },
+ {
+  "id": "salary-arrears",
+  "set": "asked once",
+  "question": "Can I get tax relief for salary arrears paid this year?",
+  "sections": [
+   "The Income-tax Act, 2025, section 157:"
+  ]
+ },
+ {
+  "id": "updated-return",
+  "set": "asked once",
+  "question": "How long do I have to file an updated tax return?",
+  "sections": [
+   "The Income-tax Act, 2025, section 263:",
+   "The Income-tax Act, 2025, section 267:"
+  ]
+ }
+]

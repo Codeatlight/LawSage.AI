@@ -56,6 +56,16 @@ EVERYDAY = [
     (r'\bsalary|\bpay ?cheque|\bpay ?check', 'wages'),
     (r'\b(fired|sacked|laid off|let go)\b', 'termination of service retrenchment'),
     (r'\bpf\b|\bprovident fund', "employees' provident fund"),
+    # Tax and loans
+    (r'\btds\b', 'income-tax to be deducted at source'),
+    (r'\btcs\b', 'collection of tax at source'),
+    (r'\bitr\b|\btax returns?\b', 'return of income'),
+    (r'\bhra\b|\bhouse rent allowance', 'deductions in respect of rents paid'),
+    (r'\bcrypto|\bbitcoin', 'tax on certain incomes transfer of virtual digital asset'),
+    (r'\bgift\w*\b.*\btax|\btax\w*\b.*\bgift', 'income from other sources sum of money received without consideration'),
+    (r'\b(sell|selling|sold|sale)\b.*(?<!property )(?<!house )\btax|(?<!property )(?<!house )\btax\w*\b.*\b(sell|selling|sold|sale)\b',
+     'capital gains transfer of capital asset'),
+    (r'\bguarantor|\bstood guarantee', 'liability of surety co-extensive with principal debtor'),
     # Rights and help
     (r'\bcopied my|\bcopies of my|\bpirated', 'copyright infringed'),
     (r'\b(government|state) (take|took|takes|acquire)\w*', 'deprived of property save by authority of law'),

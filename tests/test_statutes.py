@@ -1,5 +1,7 @@
 """Law search, the grounded prompt and the citation check, with a small made-up library."""
+import gzip
 import importlib.util
+import json
 import os
 
 import numpy as np
@@ -60,7 +62,10 @@ def test_everyday_words_get_the_legal_terms():
     assert search.startswith(asked)
     assert 'electronic record' in search and 'admissibility' in search
     assert 'lease' in expand('How much notice must my landlord give?')
-    assert expand('What is GDP?') == 'What is GDP?'
+    assert 'deducted at source' in expand('What is the TDS on rent?') and 'surety' in expand('I was the guarantor of a loan')
+    assert 'capital gains' in expand('What tax do I pay when I sell my flat?')
+    for asked in ('What is GDP?', 'Who pays the property tax when a house is sold?'):
+        assert expand(asked) == asked
 
 
 def test_a_section_named_in_the_question_ranks_first():
@@ -185,6 +190,18 @@ def test_pdf_sections_are_split_and_cleaned():
     assert 'No police officer shall detain.' in docs[1]['text']
 
 
+def test_page_numbers_and_running_heads_are_dropped():
+    drop = build.drop_page_number
+    assert drop('the closure compensation shall be fifteen days\n45') == 'the closure compensation shall be fifteen days'
+    head = '(Part VI.\u2014The States)\n'
+    assert drop('104 THE CONSTITUTION OF INDIA\n' + head + '226. Power of High Courts') == '226. Power of High Courts'
+    assert drop('THE CONSTITUTION OF INDIA 105\n' + head + '227. Superintendence') == '227. Superintendence'
+    # Numbers that belong to the law stay: one page number at most is dropped from a page.
+    assert drop('of the Code of Civil Procedure,\n1908\n12') == 'of the Code of Civil Procedure,\n1908'
+    assert drop('104 THE CONSTITUTION OF INDIA\n' + head + 'not more than\n552') == 'not more than\n552'
+    assert drop('THE CONSTITUTION OF INDIA\nPREAMBLE') == 'THE CONSTITUTION OF INDIA\nPREAMBLE'
+
+
 def test_wrapped_amended_and_en_dash_headings_are_found():
     text = ('\nTHE FIRST SCHEDULE\nBODY\n2. Definitions. \u2013\u2013 In this Sanhita, words mean things.\n'
             '27. Act done in good faith for benefit of child or person of unsound mind, by, or by consent of\na\n'
@@ -195,6 +212,58 @@ def test_wrapped_amended_and_en_dash_headings_are_found():
     assert [d['key'] for d in docs] == ['Act|s.2', 'Act|s.27', 'Act|s.226']        # the Schedule is left out
     assert docs[1]['label'] == ('Act, section 27: Act done in good faith for benefit of child or person of '
                                 'unsound mind, by, or by consent of guardian')
+
+
+def test_footnotes_are_not_headings_and_omitted_articles_are_left_out():
+    text = ('\n101. Vacation of seats.\u2014(1) No person shall be a member of both Houses.\n'
+            '5. Ins. by s. 2, ibid. (w.e.f. 19-5-1974).\f\n'
+            '102. Disqualifications for membership.\u2014(1) A person shall be disqualified.\n'
+            '4. Subs. by s. 18, ibid., for "if the High Court certifies.\u2014" (w.e.f. 1-8-1979).\f\n'
+            '131A. [Exclusive jurisdiction of the Supreme Court.].\u2014Omitted by the Constitution (Forty-third Amendment) Act, 1977.\n'
+            '239AA. Special provisions with respect to Delhi.\u2014(1) The Union territory of Delhi.\n'
+            '325. No person to be ineligible for inclusion in, or to claim to be\nincluded in a special, electoral roll on grounds of '
+            'religion, race, caste or\nsex.\u2014There shall be one general electoral roll.\n'
+            '368. 1[Power of Parliament to amend the Constitution].\u2014(1) Parliament may amend it.\n')
+    docs = build.split_sections(text, 'C', build.PDF_HEADING, 'Art.')
+    assert [d['key'] for d in docs] == ['C|Art.101', 'C|Art.102', 'C|Art.239AA', 'C|Art.325', 'C|Art.368']
+    assert docs[1]['text'].startswith('102. Disqualifications for membership.\u2014(1) A person')
+    assert docs[3]['label'].endswith('on grounds of religion, race, caste or sex')
+    assert docs[4]['label'] == 'C, article 368: Power of Parliament to amend the Constitution'
+    assert not any('\f' in d['text'] for d in docs)
+
+
+def test_every_row_of_the_limitation_schedule_is_a_section():
+    text = ('\nTHE SCHEDULE\n4. Other suits by principals against Three years. When the neglect becomes known.\n'
+            '27. For compensation for breach of a promise Three years. When the time specified arrives.\n'
+            '35. On a bill of exchange or promissory Three years. The date of the bill or note.\nnote payable on demand.\n'
+            '44. (a) On a policy of insurance when Three years. The date of the death.\n1. Subs. by Act 10 of 1969, s. 2.\n'
+            '114. Appeal from an order of\nacquittal,\n117. From a decree or order of any High Thirty days. The date of the decree.\n')
+    docs = build.split_sections(text, 'L', build.SCHEDULE_ROW, 'Article ', start_marker='THE SCHEDULE', max_chars=900)
+    assert [d['key'] for d in docs] == [f'L|Article {n}' for n in (4, 27, 35, 44, 114, 117)]
+
+
+def test_sections_that_are_not_the_law_any_more_say_so_even_when_cut_short(capsys):
+    text = '2. Definitions.\u2014In this Act,\u2014\n' + '(a) the power of Parliament shall be limited;\n' * 90
+    chat = real_chat()
+    for key, note in acts.NOTES.items():
+        noted, other = build.with_notes([{'key': key, 'text': text}, {'key': 'The Constitution of India|Art.371', 'text': text}])
+        assert noted['text'].endswith(text) and other['text'] == text
+        assert chat.passage(noted['text'], 'Which laws apply in Kashmir?', chat.LOWER_CHARS).startswith(f'Note: {note}')
+    assert 'Notes for sections that were not found: The Arbitration' in capsys.readouterr().out     # the build log names them
+
+
+def test_marks_and_chapter_headings_are_cleaned_from_the_older_acts(tmp_path, monkeypatch):
+    monkeypatch.setattr(acts, 'SWALLOWED', {'The Majority Act, 1875|s.3': '3A'})
+    act = {'title': 'THE MAJORITY ACT, 1875', 'sections': [
+        {'section_number': 'Section 2.', 'heading': 'Savings', 'full_text': 'Nothing here affects 5*** marriage or dower* * * ; or adoption.\nCHAPTER II\nAGE OF MAJORITY'},
+        {'section_number': '3.', 'heading': 'Age', 'full_text': 'A person is of age at eighteen.\n3A. How age is counted.\u2014The day of birth counts as a whole day.'}]}
+    with gzip.open(tmp_path / 'acts.gz', 'wt', encoding='utf-8') as f:
+        f.write(json.dumps(act) + '\n' + json.dumps({'title': 'THE FERRIES ACT, 1878', 'sections': act['sections']}))
+    docs = {d['label']: d['text'] for d in build.central_acts(tmp_path / 'acts.gz')}
+    assert docs['The Majority Act, 1875, section 2: Savings'].split() == 'Nothing here affects marriage or dower or adoption.'.split()
+    assert docs['The Majority Act, 1875, section 3: Age'] == 'A person is of age at eighteen.'
+    assert docs['The Majority Act, 1875, section 3A: How age is counted'] == 'The day of birth counts as a whole day.'
+    assert len(docs) == 3                                     # the Ferries Act is not one people ask about
 
 
 def test_repealed_sections_are_left_out():
@@ -229,6 +298,10 @@ def test_gazette_margin_notes_become_headings():
     margin = [('margin', 100, 490, 'Short title,'), ('margin', 112, 490, 'extent and'),
               ('margin', 124, 490, 'commencement.'), ('margin', 300, 490, '21 of 1860.')]
     assert gazette.margin_notes(margin) == [(100, 'Short title, extent and commencement.')]
+    # Two notes close together, and a citation in the other margin at the same height as a line of the second.
+    margin = [('margin', 100, 50, 'Manner of'), ('margin', 109, 50, 'computing income.'), ('margin', 121, 50, 'Rent under'),
+              ('margin', 130, 50, 'section 9 of the 43 of 1961.'), ('margin', 143, 50, 'Income-tax Act,'), ('margin', 152, 50, '1961.')]
+    assert gazette.margin_notes(margin) == [(100, 'Manner of computing income.'), (121, 'Rent under section 9 of the Income-tax Act, 1961.')]
 
 
 def test_gazette_table_rows_are_not_taken_for_sections():
@@ -236,6 +309,57 @@ def test_gazette_table_rows_are_not_taken_for_sections():
     starts = [(0, 1, 'Short title'), (5, 2, 'Definitions'), (9, 1, ''), (10, 2, ''), (11, 3, ''),
               (40, 3, 'Definition of tax year'), (50, 4, 'Charge of income-tax'), (60, 6, 'Residence in India')]
     assert [line for line, _, _ in gazette.longest_run(starts)] == [0, 5, 40, 50, 60]
+
+
+def test_printed_lines_become_one_line_for_each_clause():
+    # (how far in the line starts, text): the first line of a paragraph starts 24 points further in than the rest of it.
+    printed = [(24, '5. (1)(a) No person shall ride without a licence, and the'), (0, 'Board may refuse one to\u2014'),
+               (72, '(i) a person under twelve;'), (72, '(ii) a person convicted of theft or of'), (48, 'cheating;'),
+               (48, '(b) the fee is'), (100, 'A x B'), (24, 'where,\u2014'), (48, 'A = the days of the'), (24, 'licence; and'), (48, 'B = \u20b9 5.'),
+               (24, '(2) The fines are in the Table, and a bell-'), (0, 'shaped mark is put on the licence.'),
+               (200, 'TABLE'), (10, 'Sl. No. | Offence | Fine'), (10, 'A | B | C'), (10, '1. | Riding at night. | \u20b9 100'),
+               (10, 'A | B | C'), (10, ' | Also without a bell. | '), (10, '2. | Racing. | \u20b9 200'),          # the next page
+               (24, '(3) The Board keeps the fines.'), (150, 'CHAPTER II'), (140, 'BOATS')]
+    assert gazette.paragraphs(printed).split('\n') == [
+        '5. (1) (a) No person shall ride without a licence, and the Board may refuse one to\u2014',
+        '(i) a person under twelve;', '(ii) a person convicted of theft or of cheating;',
+        '(b) the fee is A x B', 'where,\u2014', 'A = the days of the licence; and', 'B = \u20b9 5.',
+        '(2) The fines are in the Table, and a bell-shaped mark is put on the licence.',
+        'TABLE', 'Sl. No. | Offence | Fine', 'A | B | C', '1. | Riding at night. Also without a bell. | \u20b9 100', '2. | Racing. | \u20b9 200',
+        '(3) The Board keeps the fines.']
+
+
+def test_gazette_text_keeps_its_brackets(tmp_path, monkeypatch):
+    monkeypatch.setattr(build, 'download', lambda url, path: path)
+    monkeypatch.setattr(acts, 'GAZETTE_PDFS', {'boats': ('The Boats Act, 2025', 'https://example.org/boats.pdf', 1)})
+    text = '(1) The fee is [A] \u2013 [B].\n1. |  Rowing [as in section 2]. |  2%'
+    (tmp_path / 'boats.sections.json').write_text(json.dumps([{'num': '1', 'heading': 'Fee', 'text': text}]), encoding='utf-8')
+    assert build.gazette_acts(str(tmp_path))[0]['text'] == '(1) The fee is [A] \u2013 [B].\n1. | Rowing [as in section 2]. | 2%'
+
+
+def test_every_section_keeps_its_own_embedding(monkeypatch):
+    # They are made in order of length, to save time, and put back in the order of the sections.
+    class Model:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def embed(self, texts, batch_size):
+            return (np.array([ord(text[0]), len(text)]) for text in texts)
+    monkeypatch.setattr('fastembed.TextEmbedding', Model)
+    docs = [{'label': 'C', 'text': 'x' * 900}, {'label': 'A', 'text': 'x' * 5}, {'label': 'B', 'text': 'x' * 300}]
+    assert build.embed(docs)[:, 0].tolist() == [ord('C'), ord('A'), ord('B')]
+
+
+def test_a_question_gets_its_row_of_a_long_table():
+    chat = real_chat()
+    rows = [f'{n}. | Payment number {n} for goods of the kind the Board names in its rules, and for their carriage. | Any person. | {n}%' for n in range(1, 60)]
+    rows[40] = '41. | Rent of a house. | Tenant. | 7%'
+    shown = chat.passage('(1) Tax is deducted at the rates in the Table.\nTABLE\nSl. No. | Payment | Payer | Rate\n' + '\n'.join(rows), 'How much tax is deducted from rent?')
+    assert len(shown) <= chat.PASSAGE_CHARS and '41. | Rent of a house. | Tenant. | 7%' in shown.split('\n')
+    dates = '\n'.join(['(2) The dates are in this Table.', '1. | Companies. | 31st October.', '2. | Firms. | 31st August.', '3. | Everyone else. | 31st July.'])
+    text = '(1) Every person shall file a return for each tax year.\n' + '\n'.join(f'({c}) a person who has property of the kind named in rule {n} in a tax year from 1st April, 2026, or who had it before;' for n, c in enumerate('abcdefghijklmnopqrstuvwxyz')) + '\n' + dates
+    shown = chat.passage(text + '\n(3) The Board may make rules. ' * 60, 'What is the last date to file my return?')
+    assert '3. | Everyone else. | 31st July.' in shown and '[...]' in shown
 
 
 def test_long_sections_drop_illustrations_so_the_punishment_fits():
@@ -261,11 +385,11 @@ def test_very_long_sections_keep_their_punishment():
 
 def test_long_sections_keep_the_part_the_question_asks_for():
     chat = real_chat()
-    filler = '(2) An award may be set aside only if the party shows one of the grounds listed here. ' * 8
+    filler = 'An award may be set aside only if the party shows one of the grounds listed here. ' * 10
     text = ('34. Application for setting aside award.\u2014(1) Recourse to a Court may be made only by an application.\n'
-            + filler + '\n' + filler.replace('(2)', '(4)') + '\n'
+            + '(2) ' + filler + '\n(4) ' + filler + '\n'
             + '(3) An application may not be made after three months have elapsed from receiving the award.\n'
-            + filler.replace('(2)', '(5)') + '\n'
+            + '(5) ' + filler + '\n(6) ' + filler + '\n'
             + 'Explanation 1.\u2014The wages shall be calculated by dividing the monthly wages by twenty-six.')
     time_limit = chat.passage(text, 'How long do I have to challenge an award?')
     assert 'three months have elapsed' in time_limit and '[...]' in time_limit
@@ -273,3 +397,46 @@ def test_long_sections_keep_the_part_the_question_asks_for():
     assert 'dividing the monthly wages by twenty-six' in amount
     assert len(time_limit) <= chat.PASSAGE_CHARS and len(amount) <= chat.PASSAGE_CHARS
     assert time_limit.startswith('34. Application') and amount.startswith('34. Application')
+
+
+def test_only_the_best_matches_get_the_full_length():
+    chat = real_chat()
+    sections = [{'label': f'The Test Act, 2020, section {n}: Rule', 'text': f'{n}. Rule.\u2014' + 'A long rule. ' * 400} for n in range(1, 9)]
+    sizes = [len(text) for text in chat.passages(sections)]
+    assert all(size > chat.LOWER_CHARS + 100 for size in sizes[:chat.TOP_SECTIONS])
+    assert all(size <= chat.LOWER_CHARS + 40 for size in sizes[chat.TOP_SECTIONS:])
+    assert len(sizes) == 8 and all(s['label'] in chat.prompt_for(sections) for s in sections)
+
+
+def test_long_first_sub_sections_are_split_at_their_clauses_not_cut():
+    # BNSS s. 173: "signed within three days" used to fall just past a cut at 600 characters.
+    chat = real_chat()
+    text = ('173. Information in cognizable cases.\u2014(1) Every information may be given orally or by electronic communication, and if given\u2014\n'
+            + '(i) orally, it shall be reduced to writing' + ' and be read over to the informant' * 16 + ';\n'
+            + '(ii) by electronic communication, it shall be taken on record by him on being signed within three days:\n'
+            + ''.join(f'({n}) ' + 'The officer may hold a preliminary enquiry with the permission of his superior. ' * 9 + '\n' for n in range(2, 7)))
+    assert 'signed within three days' in chat.passage(text, 'I emailed a complaint to the police. Within how many days must I sign it?')
+
+
+def test_a_main_rule_is_not_dropped_for_a_later_one_with_more_shared_words():
+    # BNSS s. 187: the fifteen days in (2) lost its place to an Executive Magistrate's seven days in (6).
+    chat = real_chat()
+    text = ('187. Procedure.\u2014(1) ' + 'The officer shall forward the accused to the nearest Magistrate with the diary. ' * 8 + '\n'
+            + '(2) The Magistrate may authorise detention for a term not exceeding fifteen days in the whole'
+            + ', whether or not he has jurisdiction to try the case' * 13 + '.\n'
+            + '(3) ' + 'The accused shall be released on bail if he is prepared to furnish it. ' * 12 + '\n'
+            + '(6) The police may keep an arrested person in police custody for seven days'
+            + ' on the order of an Executive Magistrate where no other is available' * 17 + '.')
+    assert 'fifteen days in the whole' in chat.passage(text, 'How many days can the police keep an arrested person in police custody?')
+
+
+def test_clauses_are_found_by_word_forms_and_kept_with_their_sub_section():
+    # "lease" finds "leases" deep in a list, and the sub-section it belongs to comes with it.
+    chat = real_chat()
+    text = ('17. Documents of which registration is compulsory.\u2014(1) ' + 'Nothing here applies to a will. ' * 40 + '\n'
+            + '(2) The following documents shall be registered, namely:\u2014\n'
+            + ''.join(f'({c}) instruments of gift of immovable property executed on the stated date before two witnesses in the district;\n' for c in 'abcdefghijklmn')
+            + '(o) leases of immovable property for any term exceeding one year.\n'
+            + '(3) ' + 'Nothing in this section applies to a composition deed. ' * 20)
+    shown = chat.passage(text, 'Do I have to register my flat papers?\nlease')
+    assert '(o) leases of immovable property' in shown and '(2) The following documents' in shown

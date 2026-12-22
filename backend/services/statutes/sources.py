@@ -6,7 +6,8 @@ one copy of each source into backend/law_data/ and builds the search index there
 - kanoonhq/open-laws (CC0 1.0): the text of India's Central Acts, taken from India Code.
 - India Code (indiacode.gov.in): one official PDF each for laws the dataset lacks.
 - The Gazette of India (egazette.gov.in): the Income-tax Act, 2025, which India Code does
-  not have yet.
+  not have yet, and the 27 Acts that changed the older ones after that text was made
+  (listed in changes.py).
 """
 import re
 
@@ -29,11 +30,80 @@ OFFICIAL_PDFS = {
     'osh': ('The Occupational Safety, Health and Working Conditions Code, 2020', '3a7333e5-1f94-4f64-aff7-be67c0e63435'),
 }
 OFFICIAL_URLS = {name: _INDIA_CODE.format(bitstream) for name, (_, bitstream) in OFFICIAL_PDFS.items()}
+# Headings misprinted in these PDFs (a missing dot, dash or space), so the section would not be found.
+MISPRINTS = {
+    'bns': [('injury of\nanother person\u2014Whoever', 'injury of\nanother person.\u2014Whoever'),      # s. 217
+            ('\n255.\u2014Public servant', '\n255. Public servant')],
+    'constitution': [('\uf02a', '')],                                                                # Article 370
+    'wages': [('\n39 .Time limit', '\n39. Time limit')],
+    'social-security': [('Social Security Organisation, etc. (1)', 'Social Security Organisation, etc.\u2014(1)'),   # s. 9
+                        ('\n49.Matters', '\n49. Matters'), ('\n131. other modes', '\n131. Other modes')],
+}
+# Sections the open-laws copy prints at the end of the one before: {the one before: number}.
+SWALLOWED = {'The Dowry Prohibition Act, 1961|s.8': '8A', 'The Negotiable Instruments Act, 1881|s.147': '148'}
+# Sections whose printed text is not the law any more: the Supreme Court struck down all or part of
+# them, or Parliament changed them after the source was published. The source says so in a
+# footnote at best, which can be missing from the section or be cut with the rest of a long
+# one, so the note goes before the text.
+_JUDGES_CASE = 'on 16 October 2015 (Supreme Court Advocates-on-Record Association v. Union of India)'
+_COMMISSION = f'The words about the National Judicial Appointments Commission are not in force: the Supreme Court struck down the amendment that added them {_JUDGES_CASE}. '
+_COLLEGIUM = _COMMISSION + 'Judges are appointed and transferred as before it, through the collegium (the Chief Justice of India and the most senior judges).'
+_CHIEF_JUSTICE = _COMMISSION + "The Chief Justice makes this request, with the President's consent, as before it."
+_TRIBUNALS = ('Clause {} is not in force so far as it shuts out the High Courts: the Supreme Court struck that down on 18 March 1997 (L. Chandra Kumar v. '
+              "Union of India). A tribunal's decision can be challenged before a Division Bench of the High Court.")
+_COOPERATIVES = ('Part IXB (articles 243ZH to 243ZT) is in force only for multi-State co-operative societies. The Supreme Court held on 20 July 2021 that it '
+                 'does not apply to other co-operative societies, which State law governs (Union of India v. Rajendra N. Shah).')
+_CONSTITUTION = {
+    '31C': 'Only part of this article is in force. It protects laws that give effect to clause (b) or (c) of article 39, not to all of Part IV (Minerva Mills '
+           'v. Union of India, 1980), and courts can still ask whether a law really does so (Kesavananda Bharati v. State of Kerala, 1973).',
+    **dict.fromkeys(['124', '217', '222', '224'], _COLLEGIUM),
+    **dict.fromkeys(['127', '128', '224A'], _CHIEF_JUSTICE),
+    **dict.fromkeys(['124A', '124B', '124C'], f'Not in force. The Supreme Court struck down the amendment that added this article {_JUDGES_CASE}.'),
+    '231': f'Clause (2)(a), printed as omitted, is in force: the Supreme Court struck down the amendment that omitted it {_JUDGES_CASE}. Under it, the '
+           'Governor in article 217 means the Governors of all the States the High Court covers.',
+    **dict.fromkeys(['243Z' + letter for letter in 'HIJKLMNOPQRST'], _COOPERATIVES),
+    '323A': _TRIBUNALS.format('(2)(d)'),
+    '323B': _TRIBUNALS.format('(3)(d)'),
+    '368': 'Clauses (4) and (5) are not in force: the Supreme Court declared them invalid on 31 July 1980 (Minerva Mills v. Union of India). Parliament cannot '
+           'change the basic structure of the Constitution, and courts can review an amendment.',
+    '370': 'No longer operative. From 6 August 2019 all clauses of this article ceased to operate, and all provisions of the Constitution apply to Jammu and '
+           'Kashmir (C.O. 273).',
+    '371D': 'Clause (5) and its proviso are not in force: the Supreme Court declared them unconstitutional (P. Sambamurthy v. State of Andhra Pradesh, (1987) 1 SCC 362).',
+}
+# Part III of the Insolvency Code (S.O. 4126(E) of 15 November 2019). Its fresh start process is sections 80 to 93.
+_ONLY_GUARANTORS = ("This Part is in force only for people who guaranteed a company's debts (personal guarantors to corporate debtors), since 1 December 2019. "
+                    'It has not started for other people or for partnership firms; the older insolvency Acts of 1909 and 1920 still apply to them.')
+_FRESH_START = 'This Part has not started as far as the fresh start process goes: nobody can apply for it yet.'
+_ALL_OF_INDIA = 'This Act applies in Jammu and Kashmir and in Ladakh too, since 31 October 2019 (S.O. 3912(E)).'
+NOTES = {
+    **{f'The Constitution of India|Art.{article}': note for article, note in _CONSTITUTION.items()},
+    'The Arbitration and Conciliation Act, 1996|s.87':
+        'Not in force. The Supreme Court struck down this section on 27 November 2019 (Hindustan Construction Company v. Union of India).',
+    'The Central Goods and Services Tax Act, 2017|s.101A':
+        'This Authority has not been set up. Since 1 April 2026 the Principal Bench of the GST Appellate Tribunal hears these appeals (S.O. 2286(E) of 7 May 2026).',
+    'The Code on Social Security, 2020|s.60':
+        'Sub-section (4) covers an adopted child of any age: the Supreme Court struck down the limit of three months on 17 March 2026 (Hamsaanandini Nanduri v. Union of India).',
+    'The Consumer Protection Act, 2019|s.1': _ALL_OF_INDIA,
+    'The Indian Succession Act, 1925|s.118':
+        'Not in force. The Supreme Court struck down this section on 21 July 2003 (John Vallamattom v. Union of India).',
+    'The Indian Succession Act, 1925|s.213':
+        'No longer law. The Repealing and Amending Act, 2025 removed this section in December 2025, so a will no longer needs probate before a right under it can be claimed in court.',
+    'The Information Technology Act, 2000|s.66A':
+        'Not in force. The Supreme Court struck down this section on 24 March 2015 (Shreya Singhal v. Union of India) and Parliament removed it from '
+        '30 November 2023. Nobody can be prosecuted under it.',
+    **{f'The Insolvency and Bankruptcy Code, 2016|s.{n}': _FRESH_START if n in range(80, 94) else _ONLY_GUARANTORS for n in [*range(78, 188), '164A', '183A']},
+    'The Protection of Women From Domestic Violence Act, 2005|s.2':
+        'Clause (q) is wider than printed: the Supreme Court struck down the words "adult male" and the proviso on 6 October 2016 (Hiral P. Harsora v. Kusum '
+        'Narottamdas Harsora), so a complaint can be made against women too.',
+    'The Real Estate (Regulation and Development) Act, 2016|s.1': _ALL_OF_INDIA,
+    'The Right to Information Act, 2005|s.8':
+        'Clause (j) was shortened in November 2025 and now exempts all personal information. It can still be given if the public interest outweighs the harm, '
+        'under sub-section (2).',
+}
 
 GAZETTE_PDFS = {
     # file name: (title used in answers, Gazette of India URL, number of the last section)
-    # As enacted on 21 August 2025; in force from 1 April 2026. The Income Tax Department's
-    # copy as amended by the Finance Act, 2026 cannot be downloaded by a script.
+    # As passed on 21 August 2025; in force from 1 April 2026. changes.py lists what has changed since.
     'income-tax-2025': ('The Income-tax Act, 2025', 'https://egazette.gov.in/WriteReadData/2025/265620.pdf', 536),
 }
 

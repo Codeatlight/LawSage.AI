@@ -35,66 +35,108 @@ NO_PASSAGES = """
 
 No passages of Indian law matched this question. Say that you do not have the text of the law that answers it, then give your best general answer and say it is not checked against the text. In that general answer give no section numbers, and give a figure (an amount, a time limit, a punishment) only if you are sure of it, saying it should be checked."""
 
-PASSAGE_CHARS = 2200
+# The most text sent of one section. The right section is nearly always among the first few found
+# (the first four for 74 of 78 test questions), so the others get less room: fewer tokens for each
+# question, and less for the model to be distracted by.
+PASSAGE_CHARS, LOWER_CHARS, TOP_SECTIONS = 3000, 1000, 4
 # "Illustrations.\n(a) A deceives Z..." up to the next sub-section, Explanation or the end.
 ILLUSTRATIONS = re.compile(r'\n?Illustrations?\.?\n.*?(?=\n\(\d+\) |\nExplanation|\Z)', re.S)
 
-
-# A sub-section, proviso or Explanation starts on a new line.
-PART = re.compile(r'\n(?=\(\d+[A-Z]?\) |Explanation\b|Provided\b)')
+# A sub-section, clause, proviso or Explanation starts on a new line, and so does each row of a
+# table ("4. | Sale of scrap. | Seller. | 2%") with its headings and notes.
+PART = re.compile(r'\n *(?=\((?:\d+[A-Z]?|[a-z]{1,4}|[A-Z]{1,2})\)|Explanation\b|Provided\b|Note \d|[^\n]* \| |\d+\. [^\n]*\n[^\n]* \| )')
+SUBSECTION = re.compile(r'\(\d+[A-Z]?\)')
 PENALTY = re.compile(r'shall be punish|shall be liable to')
-OPENING_CHARS = 600
 # What kind of answer a question wants, and the words of the parts of a section that give it:
-# "how long do I have" wants the time limit, "how much" the amount or how it is worked out.
+# "how long do I have" wants a length of time or a date, "how much" an amount or how it is worked out.
+HOW_LONG = re.compile(r'how long|how soon|how many (hours|days|weeks|months|years)|time limit|deadline|last date|by when|within', re.I)
+HOW_MUCH = re.compile(r'how much|what amount|calculat|compensation|\bfine\b|penalt|\brate\b|\bcost', re.I)
 WANTS = [
-    (re.compile(r'how long|how soon|how many (days|weeks|months|years)|time limit|deadline|last date|by when|within', re.I),
-     re.compile(r'\b(days?|weeks?|months?|years?|period|elapsed|expiry|within)\b', re.I)),
-    (re.compile(r'how much|what amount|calculat|compensation|\bfine\b|penalt|\brate\b|\bcost', re.I),
-     re.compile(r'\u20b9|\brupees\b|per cent|calculat|multiplying|dividing|\bamount\b|\brate\b', re.I)),
+    (HOW_LONG, re.compile(r'(?<!tax )(?<!financial )\b(hours?|days?|weeks?|months?|years?)\b(?! of age)'
+                          r'|\d(st|nd|rd|th) (January|February|March|April|May|June|July|August|September|October|November|December)\b(?!,? \d{4})', re.I)),
+    (HOW_MUCH, re.compile(r'\u20b9|\brupees\b|per cent|\bamount\b|\brate\b', re.I)),
+    (HOW_MUCH, re.compile(r'calculat|\bmultipl(ied|ying)\b|\bdivid(ed|ing)\b', re.I)),
 ]
+BEST = 4
 
 
-def passage(text, question=''):
-    """A section's text for the model. Long sections lose their illustrations first. If one is
-    still too long, it keeps its opening, the parts that set a punishment, and then the parts
-    that best fit the question (its words, and the time limit or amount it asks for), in the
-    order of the Act, with [...] where something was left out."""
-    if len(text) <= PASSAGE_CHARS:
+def stems(text):
+    """Words cut to five letters, so that 'lease' matches 'leases' and 'refused' matches 'refusal'."""
+    return {word[:5] for word in statutes.words(text)}
+
+
+def passage(text, question='', limit=PASSAGE_CHARS):
+    """A section's text for the model. A long section loses its illustrations first. If it is
+    still too long it is split into sub-sections, clauses, provisos, Explanations and table rows,
+    and these are kept until it is full:
+    1. the opening, and up to four punishments;
+    2. the start of the section, up to half the room: the main rule is usually there;
+    3. up to four parts that give what the question asks for (a time limit, a date, an amount);
+    4. up to four parts that share the most telling words with the question;
+    5. whatever else fits, from the start.
+    They stay in the Act's order, with [...] where something was left out."""
+    if len(text) <= limit:
         return text
     text = ILLUSTRATIONS.sub('', text)
-    if len(text) <= PASSAGE_CHARS:
+    if len(text) <= limit:
         return text
     parts = PART.split(text)
     if len(parts) == 1:
-        return text[:PASSAGE_CHARS] + ' [... rest of section not shown]'
-    asked = set(statutes.words(question))
+        return text[:limit] + ' [... rest of section not shown]'
+    half = limit // 2
+    parts = [part if len(part) <= half else part[:half] + ' [...]' for part in parts]
+    order = range(len(parts))
+    head = [0]                       # where the sub-section each part belongs to starts
+    for i in order[1:]:
+        head.append(i if SUBSECTION.match(parts[i]) else head[-1])
+
+    asked, found = stems(question), [stems(part) for part in parts]
+    # A word found in few parts tells them apart; one found in most of them says little.
+    fit = [sum(1 / sum(word in other for other in found) for word in asked & words) for words in found]
     wants = [shows for asks, shows in WANTS if asks.search(question)]
+    gives = [sum(bool(shows.search(part)) for shows in wants) for part in parts]
+    punishes = [1 + fit[i] if PENALTY.search(parts[i]) else 0 for i in order]
+    keep = set()
 
-    def fit(i):
-        if PENALTY.search(parts[i]):
-            return 100
-        return 3 * sum(bool(shows.search(parts[i])) for shows in wants) + len(asked & set(statutes.words(parts[i])))
+    def add(i, room=limit):
+        """Keep part i and the start of its sub-section, if there is room for them."""
+        kept = keep | {0, head[i], i}
+        if sum(len(parts[j]) + 7 for j in kept) > room:        # 7: a line break and a [...]
+            return False
+        keep.update(kept)
+        return True
 
-    opening = parts[0] if len(parts[0]) <= OPENING_CHARS else parts[0][:OPENING_CHARS] + ' [...]'
-    room = PASSAGE_CHARS - len(opening)
-    keep = {0}
-    for i in sorted(range(1, len(parts)), key=lambda i: (-fit(i), i)):
-        if fit(i) and len(parts[i]) + 1 <= room:
-            keep.add(i)
-            room -= len(parts[i]) + 1
-    for i in range(1, len(parts)):        # fill what room is left in the Act's order
-        if i not in keep and len(parts[i]) + 1 <= room:
-            keep.add(i)
-            room -= len(parts[i]) + 1
-    out = [opening]
-    for i in range(1, len(parts)):
-        if i in keep:
-            if i - 1 not in keep and out[-1] != '[...]':
-                out.append('[...]')
-            out.append(parts[i])
+    def best(score):
+        """The highest-scoring parts not kept yet; when equal, the one that comes first in the Act."""
+        return sorted((i for i in order if score[i] and i not in keep), key=lambda i: -score[i])[:BEST]
+
+    add(0)
+    for i in best(punishes):
+        add(i)
+    for i in order:
+        if not add(i, half):
+            break
+    for i in best(gives):
+        add(i)
+    for i in best(fit):
+        add(i)
+    for i in order:
+        add(i)
+
+    shown = []
+    for i in sorted(keep):
+        if shown and i - 1 not in keep:
+            shown.append('[...]')
+        shown.append(parts[i])
     if len(parts) - 1 not in keep:
-        out.append('[...]')
-    return '\n'.join(out)
+        shown.append('[...]')
+    return '\n'.join(shown)
+
+
+def passages(sections, question=''):
+    """The text sent of each section, best match first: the first few get more room."""
+    return [passage(s['text'], question, PASSAGE_CHARS if n < TOP_SECTIONS else LOWER_CHARS)
+            for n, s in enumerate(sections)]
 
 
 def prompt_for(sections, have_library=True, question=''):
@@ -102,7 +144,7 @@ def prompt_for(sections, have_library=True, question=''):
         return SYSTEM_PROMPT
     if not sections:
         return SYSTEM_PROMPT + NO_PASSAGES
-    law = '\n\n'.join(f"[{s['label']}]\n{passage(s['text'], question)}" for s in sections)
+    law = '\n\n'.join(f"[{s['label']}]\n{text}" for s, text in zip(sections, passages(sections, question)))
     return SYSTEM_PROMPT + GROUNDING + '\n\n' + law
 
 

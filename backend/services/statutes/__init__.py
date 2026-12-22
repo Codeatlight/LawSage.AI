@@ -38,6 +38,16 @@ def heading(label):
     return label.split(': ', 1)[1] if ': ' in label else ''
 
 
+_NOT_SEARCHED = re.compile(r'^(?:Last changed by|Note: This Part) [^\n]*\n', re.M)
+
+
+def searched(text):
+    """A section as the search reads it. The build puts lines before some sections: a note on that
+    section helps to find it, but the line on what changed it last and a note about its whole
+    Part are for the answer only. In a search they would make unrelated sections look alike."""
+    return _NOT_SEARCHED.sub('', text)
+
+
 class Library:
     """Sections of law with a keyword index and, optionally, embedding vectors."""
 
@@ -46,7 +56,7 @@ class Library:
         self.vectors = vectors
         self.embed_query = embed_query
         self.headings = [set(words(heading(s['label']))) for s in sections]
-        self.counts = [Counter(words(s['label'] + ' ' + s['text'])) for s in sections]
+        self.counts = [Counter(words(s['label'] + ' ' + searched(s['text']))) for s in sections]
         self.lengths = [sum(c.values()) for c in self.counts]
         self.df = Counter(w for c in self.counts for w in c)
         self.avg_length = (sum(self.lengths) / len(sections)) if sections else 1
