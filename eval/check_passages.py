@@ -38,7 +38,7 @@ if __name__ == '__main__':
         kept.setdefault(item['set'], []).append(ok)
         if not ok:
             print(f"LOST {item['id']:<24} {item['section']} \"{item['answer'][0]}\"")
-        hits = lib.find(item['question'], terms=item['terms'])
+        hits = lib.find(item['question'], k=chat.SECTIONS, terms=item['terms'])
         for hit, sent in zip(hits, chat.passages(hits, asked)):
             if hit['label'].startswith(item['section']):
                 found += 1

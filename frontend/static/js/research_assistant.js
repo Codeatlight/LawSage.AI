@@ -33,9 +33,22 @@ document.addEventListener('DOMContentLoaded', () => {
         return message;
     }
 
-    // Under an answer: the sections it cites, any citation that wasn't among the law it was given,
-    // and (folded) every section it was given.
-    function addSources(message, sources, unchecked) {
+    // Under an answer: the sections it cites, what could not be checked against the law it was
+    // given, and (folded) every section it was given. `checks` is null for an answer saved by an
+    // earlier version, which kept only the text.
+    function addChecks(message, checks) {
+        const line = (text, look) => {
+            const p = document.createElement('p');
+            p.className = look;
+            p.textContent = text;
+            message.appendChild(p);
+        };
+        if (!checks) {
+            line('Saved by an earlier version of LawSage, without its sections and warnings. Ask the question again to see them.', 'cite-warn');
+            return;
+        }
+        const sources = checks.sources || [];
+        const unchecked = checks.unchecked || [];
         const cited = sources.filter((s) => s.cited);
         if (cited.length) {
             const based = document.createElement('div');
@@ -51,11 +64,16 @@ document.addEventListener('DOMContentLoaded', () => {
             based.append(head, list);
             message.appendChild(based);
         }
+        if (!sources.length) {
+            line('LawSage found no law text for this question, so this answer is not checked against the law. Verify it before relying on it.', 'cite-warn');
+        } else if (!cited.length) {
+            line('This answer names none of the sections LawSage looked up, so it is not checked against the law. Verify it before relying on it.', 'cite-warn');
+        }
         if (unchecked.length) {
-            const warn = document.createElement('p');
-            warn.className = 'cite-warn';
-            warn.textContent = `Not checked against the law text: ${unchecked.join(', ')}. Verify before relying on it.`;
-            message.appendChild(warn);
+            line(`Not checked against the law text: ${unchecked.join(', ')}. Verify before relying on it.`, 'cite-warn');
+        }
+        if (checks.search_helped === false) {
+            line('The step that turns everyday words into legal terms was not available, so the search may have missed the right section. If the answer does not fit, ask again later.', 'cite-warn');
         }
         if (sources.length) {
             const box = document.createElement('details');
@@ -101,9 +119,9 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(({ ok, data }) => {
                 if (!ok) throw new Error(data.error || 'Sorry, there was an error processing your request.');
                 pending.remove();
-                addSources(addMessage(data.response, 'ai'), data.sources || [], data.unchecked || []);
+                addChecks(addMessage(data.response, 'ai'), data);
                 if (data.model) document.getElementById('model-name').textContent = data.model;
-                addToList(message, data.response);
+                addToList(message, data);
             })
             .catch((error) => {
                 pending.remove();
@@ -117,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // The question just answered goes to the top of the saved list.
-    function addToList(query, response) {
+    function addToList(query, answer) {
         if (!chatList) return;
         chatList.querySelector('.empty')?.remove();
         const li = document.createElement('li');
@@ -126,10 +144,11 @@ document.addEventListener('DOMContentLoaded', () => {
         li.setAttribute('role', 'button');
         li.title = query;
         li.dataset.query = query;
-        li.dataset.response = response;
+        li.dataset.response = answer.response;
+        li.dataset.checks = JSON.stringify({ sources: answer.sources, unchecked: answer.unchecked, search_helped: answer.search_helped });
         const b = document.createElement('b'); b.textContent = query;
         const t = document.createElement('time'); t.textContent = 'Now';
-        const p = document.createElement('p'); p.textContent = response.slice(0, 90);
+        const p = document.createElement('p'); p.textContent = answer.response.slice(0, 90);
         li.append(b, t, p);
         chatList.querySelectorAll('.chat-item').forEach((i) => i.removeAttribute('aria-current'));
         li.setAttribute('aria-current', 'true');
@@ -161,14 +180,22 @@ document.addEventListener('DOMContentLoaded', () => {
         history.replaceState(null, '', window.location.pathname);
     }
 
-    // Past questions: clicking one shows that question and its answer.
+    function savedChecks(item) {
+        try {
+            return JSON.parse(item.dataset.checks || 'null');
+        } catch {
+            return null;
+        }
+    }
+
+    // Past questions: clicking one shows that question, its answer and what was checked.
     function showPastChat(item) {
         if (!item || !item.dataset.query) return;
         clearThread();
         chatList.querySelectorAll('.chat-item').forEach((i) => i.removeAttribute('aria-current'));
         item.setAttribute('aria-current', 'true');
         addMessage(item.dataset.query, 'user');
-        addMessage(item.dataset.response, 'ai');
+        addChecks(addMessage(item.dataset.response, 'ai'), savedChecks(item));
     }
     if (chatList) {
         chatList.addEventListener('click', (event) => showPastChat(event.target.closest('.chat-item')));

@@ -27,18 +27,7 @@ def table_converter(table):
     table_string = table_string[:-1]
     return table_string
 
-# Check if element is inside any tables on the page
-def is_element_inside_any_table(element, page, tables):
-    x0, y0up, x1, y1up = element.bbox
-    y0 = page.bbox[3] - y1up
-    y1 = page.bbox[3] - y0up
-    for table in tables:
-        tx0, ty0, tx1, ty1 = table.bbox
-        if tx0 <= x0 <= x1 <= tx1 and ty0 <= y0 <= y1 <= ty1:
-            return True
-    return False
-
-# Find the table for a given element
+# Find the table an element is inside of, or None
 def find_table_for_element(element, page, tables):
     x0, y0up, x1, y1up = element.bbox
     y0 = page.bbox[3] - y1up
@@ -69,6 +58,37 @@ def figure_to_text(element, plumber_page):
         logging.warning('Could not OCR an image in the PDF: %s', error)
     return ''
 
+def is_column(elements, page_width):
+    """Whether one side of a page is a column of running text: at least three lines, in blocks of
+    two or more, that together span a fifth of the page. The labels of a form do not."""
+    blocks = [(e, len(e.get_text().strip().splitlines())) for e in elements if isinstance(e, LTTextContainer)]
+    blocks = [(e, lines) for e, lines in blocks if lines >= 2]
+    return (sum(lines for _, lines in blocks) >= 3
+            and max(e.x1 for e, _ in blocks) - min(e.x0 for e, _ in blocks) >= page_width / 5)
+
+def reading_order(elements, page):
+    """The blocks of a page from top to bottom. Where the page is set in two columns, the left one
+    comes whole before the right one: going down line by line would mix two clauses into one.
+    A heading, table or paragraph that crosses the middle of the page ends a pair of columns."""
+    middle = (page.x0 + page.x1) / 2
+    ordered, left, right, both = [], [], [], []
+
+    def close():
+        two_columns = is_column(left, page.width) and is_column(right, page.width)
+        ordered.extend(left + right if two_columns else both)
+        for part in (left, right, both):
+            part.clear()
+
+    for element in sorted(elements, key=lambda e: e.y1, reverse=True):
+        if element.x0 < middle < element.x1:
+            close()
+            ordered.append(element)
+        else:
+            both.append(element)
+            (left if element.x1 <= middle else right).append(element)
+    close()
+    return ordered
+
 # Main function to extract text from an uploaded PDF file
 def extract_pdf_text(pdf_file):
     """Return the text of every page in order: running text, tables (as | rows |) and OCR of images."""
@@ -78,16 +98,16 @@ def extract_pdf_text(pdf_file):
             plumber_page = pdf.pages[pagenum]
             tables = plumber_page.find_tables()
             table_texts = [table_converter(table.extract()) for table in tables]
-            next_table = 0 if tables else -1
+            tables_added = set()
             page_content = []
 
-            page_elements = sorted(page._objs, key=lambda element: element.y1, reverse=True)
-            for element in page_elements:
-                if next_table != -1 and is_element_inside_any_table(element, page, tables):
-                    table_found = find_table_for_element(element, page, tables)
-                    if table_found == next_table:
-                        page_content.append(table_texts[next_table])
-                        next_table = next_table + 1 if next_table + 1 < len(tables) else -1
+            blocks = [element for element in page._objs if isinstance(element, (LTTextContainer, LTFigure))]
+            for element in reading_order(blocks, page):
+                table = find_table_for_element(element, page, tables)
+                if table is not None:       # a table is added once, whole, where its first text stands
+                    if table not in tables_added:
+                        tables_added.add(table)
+                        page_content.append(table_texts[table])
                     continue
                 if isinstance(element, LTTextContainer):
                     page_content.append(text_extraction(element)[0])

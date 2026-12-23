@@ -7,15 +7,20 @@ own daily limit on Groq, separate from the model that answers) for the terms the
 sections would use. Its reply is only used for searching; the answer still comes from the
 law text and the main model.
 
-This step is a bonus, never a wait: if the model is slow, over its limit or unavailable,
-`legal_terms()` returns '' and the search goes ahead with the question alone. Set
-GROQ_SEARCH_MODEL to an empty value to turn it off.
+Without these words the search misses far more: for 72 new questions the right section was among
+the first eight for 32, against 49 with them. So when the model is slow, over its limit (100 a day) or
+unavailable, the backup model of services/llm.py is asked, which has a limit of its own. If that
+fails too, `legal_terms()` returns None, the search goes ahead with the question alone, and the
+page says so. Set GROQ_SEARCH_MODEL to an empty value to turn this step off.
 """
 import logging
 import os
+import time
+
+from services import llm
 
 DEFAULT_SEARCH_MODEL = 'qwen/qwen3.8-27b'
-TIMEOUT = 3          # seconds; the answer must not wait on this
+TIMEOUT = 3          # seconds for each model; the answer must not wait long on this
 MAX_CHARS = 300
 
 PROMPT = """You turn a question about Indian law into a search query for the text of Indian Acts.
@@ -28,21 +33,33 @@ def search_model():
     return os.getenv('GROQ_SEARCH_MODEL', DEFAULT_SEARCH_MODEL)
 
 
+_resting = {}        # a model over its limit -> when it may be asked again
+
+
+def _ask(model, question):
+    kwargs = {'reasoning_effort': 'low'} if 'gpt-oss' in model else {}
+    response = llm._client().with_options(timeout=TIMEOUT).chat.completions.create(
+        model=model, temperature=0, max_completion_tokens=300, messages=[
+            {'role': 'system', 'content': PROMPT},
+            {'role': 'user', 'content': question}], **kwargs)
+    return ' '.join((response.choices[0].message.content or '').split())
+
+
 def legal_terms(question):
-    """The legal terms for the question, or '' if the model is off, fails, or says it is not
-    about law."""
-    model = search_model()
-    if not model:
-        return ''
-    try:
-        from services.llm import _client
-        kwargs = {'reasoning_effort': 'low'} if 'gpt-oss' in model else {}
-        response = _client().with_options(timeout=TIMEOUT).chat.completions.create(
-            model=model, temperature=0, max_completion_tokens=300, messages=[
-                {'role': 'system', 'content': PROMPT},
-                {'role': 'user', 'content': question}], **kwargs)
-        text = ' '.join((response.choices[0].message.content or '').split())
-    except Exception as e:      # any failure: search with the question alone
-        logging.info('Search terms skipped (%s): %s', model, type(e).__name__)
-        return ''
-    return '' if text.upper().startswith('NONE') else text[:MAX_CHARS]
+    """The legal terms for the question, '' if it is not about law, or None if no model could be
+    asked (or this step is turned off)."""
+    if not search_model():
+        return None
+    for model in dict.fromkeys(filter(None, (search_model(), llm.fallback_model()))):
+        if time.monotonic() < _resting.get(model, 0):
+            continue
+        try:
+            text = _ask(model, question)
+        except Exception as e:      # any failure: the next model, or the question alone
+            logging.info('Search terms skipped (%s): %s', model, type(e).__name__)
+            if type(e).__name__ == 'RateLimitError':
+                _resting[model] = time.monotonic() + llm._retry_after(e)
+            continue
+        if text:
+            return '' if text.upper().startswith('NONE') else text[:MAX_CHARS]
+    return None

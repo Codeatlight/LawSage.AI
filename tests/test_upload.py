@@ -1,6 +1,7 @@
 import io
 import os
 
+import app as lawsage
 from conftest import SAMPLES
 
 
@@ -22,6 +23,21 @@ def test_upload_summarizes_and_deletes_the_file(logged_in, app):
 def test_every_page_is_read(logged_in):
     response = upload(logged_in, os.path.join(SAMPLES, '05_high_court_judgment.pdf'))
     assert b'VARADARAJAN' in response.data  # the signature is on the last of 4 pages
+
+
+def test_pages_that_could_not_be_read_are_named(logged_in, monkeypatch):
+    text = 'A page with plenty of readable text on it.'
+    monkeypatch.setattr(lawsage, 'extract_pdf_text', lambda path: '\n\f'.join([text, ' ', text, 'Page 4']))
+    page = upload(logged_in, data=b'%PDF').get_data(as_text=True)
+    assert 'little or no text on pages 2, 4.' in page
+    monkeypatch.setattr(lawsage, 'extract_pdf_text', lambda path: '\n\f'.join([text, '']))
+    assert 'little or no text on page 2.' in upload(logged_in, data=b'%PDF').get_data(as_text=True)
+
+
+def test_the_page_says_when_the_backup_model_wrote_the_summary(logged_in, monkeypatch):
+    monkeypatch.setattr(lawsage, 'used_model', lambda: 'openai/gpt-oss-20b')
+    page = upload(logged_in, os.path.join(SAMPLES, '01_mutual_nda.pdf')).get_data(as_text=True)
+    assert 'a smaller one wrote this summary' in page and 'openai/gpt-oss-20b' in page
 
 
 def test_non_pdf_is_refused(logged_in):

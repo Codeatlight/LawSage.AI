@@ -1,7 +1,7 @@
 """Check the law search on its own, without the model that answers.
 
 For each question with a "sections" list, it reports whether one of those sections is among
-the 8 the chat hands to the model. Run from backend/ after building the law library:
+those the chat hands to the model (SECTIONS in backend/services/chat.py). Run from backend/ after building the law library:
 
     python ../eval/check_search.py                      # search_questions.json, no requests
     python ../eval/check_search.py fresh_questions.json
@@ -9,7 +9,7 @@ the 8 the chat hands to the model. Run from backend/ after building the law libr
 
 --terms also asks GROQ_SEARCH_MODEL for each question's legal terms, as the chat does: one
 request per question, from that model's daily limit (100 on Groq's free tier). Keep to about
-5 a minute; faster than that, Groq refuses some and they are searched without terms.
+5 a minute; faster than that, Groq refuses some, and the backup model is asked instead.
 """
 import json
 import os
@@ -18,7 +18,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'backend'))
-from services import statutes  # noqa: E402
+from services import chat, statutes  # noqa: E402
 
 
 def check(path, lib, use_terms=False, show=True):
@@ -28,9 +28,9 @@ def check(path, lib, use_terms=False, show=True):
         terms = ''
         if use_terms:
             from services.statutes.terms import legal_terms
-            terms = legal_terms(item['question'])
+            terms = legal_terms(item['question']) or ''
             time.sleep(12)
-        hits = lib.find(item['question'], terms=terms)
+        hits = lib.find(item['question'], k=chat.SECTIONS, terms=terms)
         wants = [w.lower() for w in item['sections']]
         rank = next((i + 1 for i, s in enumerate(hits)
                      if any(s['label'].lower().startswith(w) for w in wants)), None)
@@ -38,7 +38,7 @@ def check(path, lib, use_terms=False, show=True):
         if show:
             print(f"{'OK  ' if rank else 'MISS'} {str(rank or '-'):>2} {item['id']:<24}"
                   + ('' if rank else f" got: {hits[0]['label'][:70] if hits else 'nothing'}"))
-    print(f'{os.path.basename(path)}: right section in the 8 for {found}/{len(items)}')
+    print(f'{os.path.basename(path)}: right section among the {chat.SECTIONS} for {found}/{len(items)}')
     return found, len(items)
 
 

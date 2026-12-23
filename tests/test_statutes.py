@@ -120,13 +120,13 @@ def test_prompt_includes_the_found_law():
     prompt = chat.prompt_for(SECTIONS[:1])
     assert 'cite only provisions that appear below' in prompt and 'section 138: Dishonour' in prompt
     assert 'No passages of Indian law matched' in chat.prompt_for([])
-    assert chat.prompt_for([], have_library=False) == chat.SYSTEM_PROMPT
+    assert chat.prompt_for([], have_library=False).startswith(chat.SYSTEM_PROMPT)
 
 
 def test_ask_returns_sources_and_flags_unsupported_citations(monkeypatch):
     chat = real_chat()
     seen = {}
-    monkeypatch.setattr(chat.statutes, 'find', lambda q, terms='': seen.update(terms=terms) or SECTIONS[:2])
+    monkeypatch.setattr(chat.statutes, 'find', lambda q, k, terms: seen.update(k=k, terms=terms) or SECTIONS[:2])
     monkeypatch.setattr(chat.statutes, 'available', lambda: True)
     monkeypatch.setattr(chat, 'legal_terms', lambda q: 'dishonour of cheque')
     def fake_complete(messages, **kwargs):
@@ -137,21 +137,23 @@ def test_ask_returns_sources_and_flags_unsupported_citations(monkeypatch):
     assert result['sources'] == [{'label': SECTIONS[0]['label'], 'cited': True}, {'label': SECTIONS[1]['label'], 'cited': False}]
     assert result['unchecked'] == ['section 420']
     assert seen['allow_fallback'] is False and 'Cognizance of offences' in seen['system']
-    assert seen['terms'] == 'dishonour of cheque'
+    assert seen['terms'] == 'dishonour of cheque' and seen['k'] == chat.SECTIONS == 12
+    assert result['search_helped'] is True
 
 
 class FakeGroq:
-    """Stands in for the Groq client: replies with `reply`, or raises `error`."""
-    def __init__(self, reply='', error=None):
-        self.reply, self.error, self.calls = reply, error, 0
+    """Stands in for the Groq client: replies with `reply`, or raises `error` (for every model, or
+    only for those in `failing`)."""
+    def __init__(self, reply='', error=None, failing=None):
+        self.reply, self.error, self.failing, self.asked = reply, error, failing, []
         self.chat = self.completions = self
 
     def with_options(self, **kwargs):
         return self
 
-    def create(self, **kwargs):
-        self.calls += 1
-        if self.error:
+    def create(self, model, **kwargs):
+        self.asked.append(model)
+        if self.error and (self.failing is None or model in self.failing):
             raise self.error
         message = type('M', (), {'content': self.reply})
         return type('R', (), {'choices': [type('C', (), {'message': message})]})
@@ -167,15 +169,42 @@ def test_search_terms_come_from_the_small_model(monkeypatch):
     assert terms.legal_terms('Tell me a joke') == ''
 
 
-def test_search_goes_ahead_without_terms_when_the_small_model_fails(monkeypatch):
+def test_search_goes_ahead_without_terms_when_the_small_models_fail(monkeypatch):
     from services import llm
     from services.statutes import terms
-    monkeypatch.setattr(llm, '_client', lambda: FakeGroq(error=TimeoutError()))
-    assert terms.legal_terms('Cheque bounced?') == ''
+    fake = FakeGroq(error=TimeoutError())
+    monkeypatch.setattr(llm, '_client', lambda: fake)
+    assert terms.legal_terms('Cheque bounced?') is None                 # None: no help, '' : not about law
+    assert fake.asked == [terms.DEFAULT_SEARCH_MODEL, llm.DEFAULT_FALLBACK]
     fake = FakeGroq(reply='dishonour of cheque')
     monkeypatch.setattr(llm, '_client', lambda: fake)
     monkeypatch.setenv('GROQ_SEARCH_MODEL', '')      # turned off: no request at all
-    assert terms.legal_terms('Cheque bounced?') == '' and fake.calls == 0
+    assert terms.legal_terms('Cheque bounced?') is None and fake.asked == []
+
+
+def test_the_backup_model_gives_the_terms_when_the_first_is_over_its_limit(monkeypatch):
+    from services import llm
+    from services.statutes import terms
+    first, second = terms.DEFAULT_SEARCH_MODEL, llm.DEFAULT_FALLBACK
+    limit = type('RateLimitError', (Exception,), {'response': type('R', (), {'headers': {'retry-after': '600'}})})()
+    fake, now = FakeGroq(reply='dishonour of cheque', error=limit, failing=[first]), [1000.0]
+    monkeypatch.setattr(llm, '_client', lambda: fake)
+    monkeypatch.setattr(terms, '_resting', {})
+    monkeypatch.setattr(terms.time, 'monotonic', lambda: now[0])
+    assert terms.legal_terms('Cheque bounced?') == 'dishonour of cheque' and fake.asked == [first, second]
+    assert terms.legal_terms('Cheque bounced?') == 'dishonour of cheque' and fake.asked[2:] == [second]   # not asked again yet
+    now[0] += 601
+    terms.legal_terms('Cheque bounced?')
+    assert fake.asked[3:] == [first, second]
+
+
+def test_an_answer_says_when_the_search_had_no_help(monkeypatch):
+    chat = real_chat()
+    monkeypatch.setattr(chat.statutes, 'find', lambda q, k, terms: SECTIONS[:2])
+    monkeypatch.setattr(chat.statutes, 'available', lambda: True)
+    monkeypatch.setattr(chat, 'legal_terms', lambda q: None)
+    monkeypatch.setattr(chat, 'complete', lambda messages, **kwargs: 'Send notice within 30 days (section 138).')
+    assert chat.ask('Cheque bounced?')['search_helped'] is False
 
 
 def test_terms_from_the_search_model_let_short_questions_through():

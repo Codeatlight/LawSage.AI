@@ -47,7 +47,9 @@ def test_summary_page_says_when_the_check_passed(logged_in):
     with open(os.path.join(SAMPLES, '04_legal_notice_cheque_dishonour.pdf'), 'rb') as f:
         response = logged_in.post('/upload', data={'file': (io.BytesIO(f.read()), 'notice.pdf')},
                                   content_type='multipart/form-data')
-    assert 'Checked: every amount' in response.get_data(as_text=True)
+    page = response.get_data(as_text=True)
+    assert 'Checked: the amounts' in page and 'cannot tell whether they are put together correctly' in page
+    assert 'written for AI tools' not in page and 'little or no text' not in page and 'a smaller one wrote' not in page
 
 
 def _real_summarizer():
@@ -65,7 +67,7 @@ def test_unsupported_summary_is_rewritten_once(monkeypatch):
     prompts = []
     monkeypatch.setattr(summarizer, 'complete', lambda messages, max_tokens: (prompts.append(messages[-1]['content']), next(replies))[1])
     result = summarizer.summarize('Cheque for Rs 2,45,000 was dishonoured.')
-    assert result == {'summary': 'The trader owes Rs 2,45,000.', 'unsupported': [], 'rewritten': True}
+    assert result == {'summary': 'The trader owes Rs 2,45,000.', 'unsupported': [], 'rewritten': True, 'written_for_ai': []}
     assert 'dollars' in prompts[1]  # the rewrite request names what was wrong
 
 

@@ -7,7 +7,7 @@
   <div class="title-row">
     <div>
       <h1>Summarize a legal PDF</h1>
-      <p class="meta">Agreements, notices, orders and judgments. You get a plain-English summary, the key clauses and every date.</p>
+      <p class="meta">Agreements, notices, orders and judgments. You get a plain-English summary, the key clauses and the dates.</p>
     </div>
   </div>
 
@@ -35,7 +35,7 @@
       <li><span>Read</span>Text and tables are extracted; scanned pages go through OCR.</li>
       <li><span>Delete</span>The file is removed as soon as its text is read.</li>
       <li><span>Summarize</span>A language model writes the summary from the document's text, usually in a few seconds.</li>
-      <li><span>Check</span>Every amount, date, section and court in the summary is checked against the document.</li>
+      <li><span>Check</span>The amounts, dates, sections, courts and names in the summary are looked up in the document.</li>
     </ol>
     <p class="caveat">Try one of the <a href="https://github.com/Codeatlight/LawSage.AI/tree/main/sample_documents">sample documents</a> if you don't have one to hand.</p>
   </section>
@@ -56,14 +56,32 @@
   <section class="card span-8" aria-labelledby="sum-h">
     <h2 id="sum-h">Summary <small>{{ model or 'AI model' }}</small></h2>
     <p class="summary-text" id="summary-text">{{ summary_text }}</p>
+    {% if written_for_ai %}
+    <div class="form-error check-warn" role="note">
+      <p>This document has text that seems to be written for AI tools, not for you. LawSage left it out of the summary:</p>
+      <ul>{% for sentence in written_for_ai[:5] %}<li>“{{ sentence }}”</li>{% endfor %}</ul>
+      {% if written_for_ai | length > 5 %}<p>There are {{ written_for_ai | length - 5 }} more sentences like this.</p>{% endif %}
+    </div>
+    {% endif %}
+    {% if unread_pages %}
+    <div class="form-error check-warn" role="note">
+      <p>LawSage could read little or no text on {{ 'page' if unread_pages | length == 1 else 'pages' }} {{ unread_pages | join(', ') }}. If something is there, such as a scan or a picture, it is missing from this summary.</p>
+    </div>
+    {% endif %}
+    {% if backup_model %}
+    <div class="form-error check-warn" role="note">
+      <p>The main model has reached its limit for now, so a smaller one wrote this summary. It makes more mistakes: compare it closely with the original text.</p>
+    </div>
+    {% endif %}
     {% if unsupported %}
     <div class="form-error check-warn" role="note">
       <p>These are in the summary but could not be found in the document. Check them against the original:</p>
       <ul>{% for item in unsupported %}<li>{{ item.text }} <small>({{ item.kind }})</small></li>{% endfor %}</ul>
     </div>
     {% else %}
-    <p class="caveat check-ok">Checked: every amount, date, section and court named in this summary appears in the document.</p>
+    <p class="caveat check-ok">Checked: the amounts, dates, lengths of time, percentages, sections, Acts, courts and names in this summary all appear in the document.</p>
     {% endif %}
+    <p class="caveat">LawSage cannot tell whether they are put together correctly, such as who pays whom. Compare the summary with the original text before you rely on it.</p>
   </section>
 
   <section class="card span-4" aria-labelledby="facts-h">
@@ -83,8 +101,8 @@
   </section>
 
   <section class="card span-5" aria-labelledby="tl-h">
-    <h2 id="tl-h">Timeline <small>dates found in the document</small></h2>
-    <ol class="vtl" id="timeline-items"></ol>
+    <h2 id="tl-h">Timeline <small id="date-count">dates found in the document</small></h2>
+    <div class="vtl-scroll" tabindex="0" role="region" aria-labelledby="tl-h"><ol class="vtl" id="timeline-items"></ol></div>
   </section>
 
   <section class="card span-12" aria-labelledby="doc-h">

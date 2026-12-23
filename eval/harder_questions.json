@@ -1,0 +1,584 @@
+[
+ {
+  "id": "money-lent-plain",
+  "question": "I lent my friend 2 lakh rupees without any written agreement and he will not return it. How long do I have to sue him?",
+  "sections": [
+   "The Limitation Act, 1963, Schedule, article 19:",
+   "The Limitation Act, 1963, Schedule, article 21:"
+  ]
+ },
+ {
+  "id": "money-lent-hinglish",
+  "question": "maine dost ko 2 lakh udhaar diye the bina likha padhi ke, ab wapas nahi kar raha. case kab tak kar sakta hu?",
+  "sections": [
+   "The Limitation Act, 1963, Schedule, article 19:",
+   "The Limitation Act, 1963, Schedule, article 21:"
+  ]
+ },
+ {
+  "id": "card-cloned-plain",
+  "question": "Someone cloned my debit card and took money from an ATM. What is the punishment?",
+  "sections": [
+   "The Information Technology Act, 2000, section 66C:",
+   "The Information Technology Act, 2000, section 66D:",
+   "The Information Technology Act, 2000, section 66:",
+   "The Information Technology Act, 2000, section 43:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 303:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 318:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 319:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 112:"
+  ]
+ },
+ {
+  "id": "card-cloned-typos",
+  "question": "sum1 cloned my debit crd n took 40k frm atm wat law aplies",
+  "sections": [
+   "The Information Technology Act, 2000, section 66C:",
+   "The Information Technology Act, 2000, section 66D:",
+   "The Information Technology Act, 2000, section 66:",
+   "The Information Technology Act, 2000, section 43:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 303:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 318:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 319:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 112:"
+  ]
+ },
+ {
+  "id": "hit-and-run-plain",
+  "question": "A truck hit my father and drove away and was never found. Can we get compensation?",
+  "sections": [
+   "The Motor Vehicles Act, 1988, section 161:"
+  ]
+ },
+ {
+  "id": "hit-and-run-story",
+  "question": "Last winter my father was walking home from the temple in the evening when a truck hit him near the bus stand. The driver did not stop. There were no cameras, the police closed the case saying the vehicle could not be traced, and he has not been able to work since. Is there any money the government gives in such cases?",
+  "sections": [
+   "The Motor Vehicles Act, 1988, section 161:"
+  ]
+ },
+ {
+  "id": "helmet-plain",
+  "question": "What is the fine for riding a motorcycle without a helmet?",
+  "sections": [
+   "The Motor Vehicles Act, 1988, section 194D:",
+   "The Motor Vehicles Act, 1988, section 129:"
+  ]
+ },
+ {
+  "id": "helmet-hindi",
+  "question": "बिना हेलमेट बाइक चलाने पर कितना जुर्माना लगता है?",
+  "sections": [
+   "The Motor Vehicles Act, 1988, section 194D:",
+   "The Motor Vehicles Act, 1988, section 129:"
+  ]
+ },
+ {
+  "id": "minor-driving-plain",
+  "question": "My 15 year old son was caught riding my scooter. What can happen to me?",
+  "sections": [
+   "The Motor Vehicles Act, 1988, section 199A:",
+   "The Motor Vehicles Act, 1988, section 180:"
+  ]
+ },
+ {
+  "id": "minor-driving-hinglish",
+  "question": "mera 15 saal ka beta scooty chalate pakda gaya, mujhe kya saza hogi?",
+  "sections": [
+   "The Motor Vehicles Act, 1988, section 199A:",
+   "The Motor Vehicles Act, 1988, section 180:"
+  ]
+ },
+ {
+  "id": "no-insurance-plain",
+  "question": "The police stopped me and my car insurance had expired. What is the penalty?",
+  "sections": [
+   "The Motor Vehicles Act, 1988, section 196:",
+   "The Motor Vehicles Act, 1988, section 146:"
+  ]
+ },
+ {
+  "id": "no-insurance-keywords",
+  "question": "expired insurance car fine",
+  "sections": [
+   "The Motor Vehicles Act, 1988, section 196:",
+   "The Motor Vehicles Act, 1988, section 146:"
+  ]
+ },
+ {
+  "id": "flat-late-plain",
+  "question": "The builder was to hand over my flat in 2023 and still has not. Can I get my money back with interest?",
+  "sections": [
+   "The Real Estate (Regulation and Development) Act, 2016, section 18:",
+   "The Real Estate (Regulation and Development) Act, 2016, section 19:"
+  ]
+ },
+ {
+  "id": "flat-late-story",
+  "question": "We booked a flat in 2019 and paid 38 lakh with a home loan. The possession date in the agreement was December 2023. Every few months the office gives a new date, the site is half empty, and we are paying rent and EMI together. My wife wants to come out of this. What can we ask for?",
+  "sections": [
+   "The Real Estate (Regulation and Development) Act, 2016, section 18:",
+   "The Real Estate (Regulation and Development) Act, 2016, section 19:"
+  ]
+ },
+ {
+  "id": "builder-advance-plain",
+  "question": "The builder wants 25% of the flat price before signing any agreement. Is that allowed?",
+  "sections": [
+   "The Real Estate (Regulation and Development) Act, 2016, section 13:"
+  ]
+ },
+ {
+  "id": "builder-advance-typos",
+  "question": "bulder askng 25 percnt befor agreemnt of flat is it alowed",
+  "sections": [
+   "The Real Estate (Regulation and Development) Act, 2016, section 13:"
+  ]
+ },
+ {
+  "id": "last-salary-plain",
+  "question": "I resigned last month and my company is still holding my last salary. By when must they pay it?",
+  "sections": [
+   "The Code on Wages, 2019, section 17:"
+  ]
+ },
+ {
+  "id": "last-salary-hinglish",
+  "question": "resign kiye 1 mahina ho gaya, company full and final nahi de rahi. kya karu?",
+  "sections": [
+   "The Code on Wages, 2019, section 17:"
+  ]
+ },
+ {
+  "id": "overtime-plain",
+  "question": "My factory makes me work 12 hours a day. What should I be paid for the extra hours?",
+  "sections": [
+   "The Code on Wages, 2019, section 14:",
+   "The Occupational Safety, Health and Working Conditions Code, 2020, section 27:",
+   "The Occupational Safety, Health and Working Conditions Code, 2020, section 25:"
+  ]
+ },
+ {
+  "id": "overtime-hindi",
+  "question": "फैक्ट्री में रोज १२ घंटे काम कराते हैं, ओवरटाइम का कितना पैसा मिलना चाहिए?",
+  "sections": [
+   "The Code on Wages, 2019, section 14:",
+   "The Occupational Safety, Health and Working Conditions Code, 2020, section 27:",
+   "The Occupational Safety, Health and Working Conditions Code, 2020, section 25:"
+  ]
+ },
+ {
+  "id": "woman-arrest-plain",
+  "question": "Can the police arrest a woman at night?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 43:"
+  ]
+ },
+ {
+  "id": "woman-arrest-story",
+  "question": "Around 11 pm two policemen came to our house and said my sister must come to the station with them about a money dispute with her old employer. There was no lady constable with them and they had no paper. We refused to open the gate. Were we wrong?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 43:"
+  ]
+ },
+ {
+  "id": "lawyer-on-arrest-plain",
+  "question": "The police took my brother and will not let him talk to a lawyer. Is that legal?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 38:",
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 47:",
+   "The Constitution of India, article 22:"
+  ]
+ },
+ {
+  "id": "lawyer-on-arrest-typos",
+  "question": "polis arested my bro nt leting him meet lawer is it leagal",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 38:",
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 47:",
+   "The Constitution of India, article 22:"
+  ]
+ },
+ {
+  "id": "fir-refused-plain",
+  "question": "The police refuse to write my complaint about a theft. What can I do?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 173:",
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 175:"
+  ]
+ },
+ {
+  "id": "fir-refused-hinglish",
+  "question": "chori ho gayi thi, police FIR nahi likh rahi, ab kya kare?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 173:",
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 175:"
+  ]
+ },
+ {
+  "id": "bailable-plain",
+  "question": "I was arrested for a bailable offence. Do I have a right to get bail at the police station itself?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 478:"
+  ]
+ },
+ {
+  "id": "bailable-keywords",
+  "question": "bailable offence bail as of right",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 478:"
+  ]
+ },
+ {
+  "id": "anticipatory-bail-plain",
+  "question": "I am afraid I will be arrested in a false case. Can I get bail before I am arrested?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 482:"
+  ]
+ },
+ {
+  "id": "anticipatory-bail-old law",
+  "question": "How do I get 438 CrPC bail in a false 498A case?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 482:"
+  ]
+ },
+ {
+  "id": "self-defence-plain",
+  "question": "If a thief attacks me at home and I hit him back, can I be jailed?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 34:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 35:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 37:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 38:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 39:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 40:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 41:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 43:"
+  ]
+ },
+ {
+  "id": "self-defence-story",
+  "question": "Two boys broke into my shop at 2 am. I sleep upstairs. One of them came at me with an iron rod and I hit him with a cricket bat, and now he is in hospital with a broken arm and his family says they will file a case against me. Am I in trouble?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 34:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 35:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 37:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 38:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 39:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 40:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 41:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 43:"
+  ]
+ },
+ {
+  "id": "snatching-plain",
+  "question": "A man on a bike snatched my gold chain. What is the punishment?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 304:"
+  ]
+ },
+ {
+  "id": "snatching-hindi",
+  "question": "बाइक वाले ने मेरी सोने की चेन छीन ली, उसको क्या सजा मिलेगी?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 304:"
+  ]
+ },
+ {
+  "id": "bigamy-plain",
+  "question": "My husband married another woman without divorcing me. Is it a crime?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 82:",
+   "The Hindu Marriage Act, 1955, section 17:",
+   "The Hindu Marriage Act, 1955, section 11:"
+  ]
+ },
+ {
+  "id": "bigamy-hinglish",
+  "question": "pati ne bina talaq ke dusri shaadi kar li, kya case kar sakti hu?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 82:",
+   "The Hindu Marriage Act, 1955, section 17:",
+   "The Hindu Marriage Act, 1955, section 11:"
+  ]
+ },
+ {
+  "id": "false-promise-plain",
+  "question": "A man had a relationship with me by promising marriage and then refused. Is it an offence?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 69:"
+  ]
+ },
+ {
+  "id": "false-promise-old law",
+  "question": "Does 376 IPC apply when a man has sex on a false promise of marriage?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 69:"
+  ]
+ },
+ {
+  "id": "trespass-plain",
+  "question": "My neighbour keeps entering my house without permission. What offence is it?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 329:"
+  ]
+ },
+ {
+  "id": "trespass-typos",
+  "question": "nebour cums inside my house witout permision wat ofence",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 329:"
+  ]
+ },
+ {
+  "id": "forged-will-plain",
+  "question": "My brother forged our father's signature on a will. What is the punishment?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 338:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 336:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 340:"
+  ]
+ },
+ {
+  "id": "forged-will-story",
+  "question": "Our father passed away in March. In May my elder brother suddenly showed a paper saying the shop and house go only to him. The signature does not look like papa’s at all, he could barely hold a pen in the last year after his stroke. If it is proved that my brother did it himself, what happens to him?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 338:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 336:",
+   "The Bharatiya Nyaya Sanhita, 2023, section 340:"
+  ]
+ },
+ {
+  "id": "car-damaged-plain",
+  "question": "Someone deliberately scratched my car and broke its windows. What law applies?",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 324:"
+  ]
+ },
+ {
+  "id": "car-damaged-keywords",
+  "question": "neighbour broke car glass law",
+  "sections": [
+   "The Bharatiya Nyaya Sanhita, 2023, section 324:"
+  ]
+ },
+ {
+  "id": "divorce-early-plain",
+  "question": "We got married four months ago. Can I file for divorce now?",
+  "sections": [
+   "The Hindu Marriage Act, 1955, section 14:",
+   "The Special Marriage Act, 1954, section 29:"
+  ]
+ },
+ {
+  "id": "divorce-early-hindi",
+  "question": "शादी को चार महीने हुए हैं, क्या मैं अभी तलाक की अर्जी दे सकती हूँ?",
+  "sections": [
+   "The Hindu Marriage Act, 1955, section 14:",
+   "The Special Marriage Act, 1954, section 29:"
+  ]
+ },
+ {
+  "id": "wife-maintenance-plain",
+  "question": "My husband left me and gives no money. Can I claim a monthly amount from him?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 144:",
+   "The Hindu Adoptions and Maintenance Act, 1956, section 18:",
+   "The Hindu Marriage Act, 1955, section 24:",
+   "The Hindu Marriage Act, 1955, section 25:",
+   "The Protection of Women From Domestic Violence Act, 2005, section 20:"
+  ]
+ },
+ {
+  "id": "wife-maintenance-old law",
+  "question": "How do I file a 125 CrPC case against my husband?",
+  "sections": [
+   "The Bharatiya Nagarik Suraksha Sanhita, 2023, section 144:",
+   "The Hindu Adoptions and Maintenance Act, 1956, section 18:",
+   "The Hindu Marriage Act, 1955, section 24:",
+   "The Hindu Marriage Act, 1955, section 25:",
+   "The Protection of Women From Domestic Violence Act, 2005, section 20:"
+  ]
+ },
+ {
+  "id": "no-will-plain",
+  "question": "My father died without a will. Who gets his property? He leaves my mother, me and two sisters.",
+  "sections": [
+   "The Hindu Succession Act, 1956, section 8:",
+   "The Hindu Succession Act, 1956, section 9:",
+   "The Hindu Succession Act, 1956, section 10:"
+  ]
+ },
+ {
+  "id": "no-will-hinglish",
+  "question": "papa ki death ho gayi, vasiyat nahi thi. property kisko milegi? maa aur do behen hai.",
+  "sections": [
+   "The Hindu Succession Act, 1956, section 8:",
+   "The Hindu Succession Act, 1956, section 9:",
+   "The Hindu Succession Act, 1956, section 10:"
+  ]
+ },
+ {
+  "id": "will-witness-plain",
+  "question": "Does a handwritten will need witnesses?",
+  "sections": [
+   "The Indian Succession Act, 1925, section 63:"
+  ]
+ },
+ {
+  "id": "will-witness-keywords",
+  "question": "will two witnesses compulsory",
+  "sections": [
+   "The Indian Succession Act, 1925, section 63:"
+  ]
+ },
+ {
+  "id": "consumer-late-plain",
+  "question": "I bought a fridge three years ago and it was faulty from the first day. Can I still file a consumer case?",
+  "sections": [
+   "The Consumer Protection Act, 2019, section 69:"
+  ]
+ },
+ {
+  "id": "consumer-late-typos",
+  "question": "fridge bot 3 yrs bak was defectiv can i stil file consmer case",
+  "sections": [
+   "The Consumer Protection Act, 2019, section 69:"
+  ]
+ },
+ {
+  "id": "guarantor-plain",
+  "question": "I signed as guarantor for a friend’s loan and he stopped paying. Can the bank recover it from me?",
+  "sections": [
+   "The Indian Contract Act, 1872, section 128:"
+  ]
+ },
+ {
+  "id": "guarantor-hinglish",
+  "question": "dost ke loan me guarantor bana tha, ab bank mujhse paise maang raha hai. kya dena padega?",
+  "sections": [
+   "The Indian Contract Act, 1872, section 128:"
+  ]
+ },
+ {
+  "id": "minor-contract-plain",
+  "question": "My 16 year old son signed a contract with a gaming company. Is it binding?",
+  "sections": [
+   "The Indian Contract Act, 1872, section 11:",
+   "The Majority Act, 1875, section 3:"
+  ]
+ },
+ {
+  "id": "minor-contract-false idea",
+  "question": "My son is 16 and signed a gaming contract. Since he signed it himself he has to pay the penalty, right?",
+  "sections": [
+   "The Indian Contract Act, 1872, section 11:",
+   "The Majority Act, 1875, section 3:"
+  ]
+ },
+ {
+  "id": "bribe-plain",
+  "question": "An officer is asking for money to pass my file. What is the punishment for him?",
+  "sections": [
+   "The Prevention of Corruption Act, 1988, section 7:"
+  ]
+ },
+ {
+  "id": "bribe-hindi",
+  "question": "सरकारी अधिकारी फाइल पास करने के लिए रिश्वत मांग रहा है, उसको क्या सजा हो सकती है?",
+  "sections": [
+   "The Prevention of Corruption Act, 1988, section 7:"
+  ]
+ },
+ {
+  "id": "caste-insult-plain",
+  "question": "A man insulted me by my caste name in front of everyone. What law protects me?",
+  "sections": [
+   "The Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act, 1989, section 3:"
+  ]
+ },
+ {
+  "id": "caste-insult-hinglish",
+  "question": "sabke saamne jaati ka naam lekar gaali di, kaunsa case lagega?",
+  "sections": [
+   "The Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act, 1989, section 3:"
+  ]
+ },
+ {
+  "id": "song-in-review-plain",
+  "question": "Can I use 20 seconds of a film song in my review video?",
+  "sections": [
+   "The Copyright Act, 1957, section 52:"
+  ]
+ },
+ {
+  "id": "song-in-review-story",
+  "question": "I run a small channel where I talk about old films. In my last video I played about 20 seconds of a song from the film while explaining the scene, and the music company has now sent me an email saying I stole their work. I earn nothing from the channel. Did I break the law?",
+  "sections": [
+   "The Copyright Act, 1957, section 52:"
+  ]
+ },
+ {
+  "id": "gst-limit-plain",
+  "question": "My shop earns 30 lakh a year. Must I register for GST?",
+  "sections": [
+   "The Central Goods and Services Tax Act, 2017, section 22:",
+   "The Central Goods and Services Tax Act, 2017, section 24:"
+  ]
+ },
+ {
+  "id": "gst-limit-keywords",
+  "question": "gst registration limit small shop",
+  "sections": [
+   "The Central Goods and Services Tax Act, 2017, section 22:",
+   "The Central Goods and Services Tax Act, 2017, section 24:"
+  ]
+ },
+ {
+  "id": "company-cheque-plain",
+  "question": "A company gave me a cheque that bounced. Can I act against its directors?",
+  "sections": [
+   "The Negotiable Instruments Act, 1881, section 141:",
+   "The Negotiable Instruments Act, 1881, section 138:"
+  ]
+ },
+ {
+  "id": "company-cheque-typos",
+  "question": "compny chek bounsed can i sue directer",
+  "sections": [
+   "The Negotiable Instruments Act, 1881, section 141:",
+   "The Negotiable Instruments Act, 1881, section 138:"
+  ]
+ },
+ {
+  "id": "gift-neglect-plain",
+  "question": "I gave my house to my son and now he does not look after me. Can I cancel it?",
+  "sections": [
+   "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 23:"
+  ]
+ },
+ {
+  "id": "gift-neglect-hindi",
+  "question": "मैंने अपना मकान बेटे के नाम कर दिया, अब वह मेरी देखभाल नहीं करता। क्या मैं मकान वापस ले सकती हूँ?",
+  "sections": [
+   "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007, section 23:"
+  ]
+ },
+ {
+  "id": "child-abuse-report-plain",
+  "question": "I know that a child in my building is being sexually abused. Must I report it?",
+  "sections": [
+   "The Protection of Children From Sexual Offences Act, 2012, section 19:",
+   "The Protection of Children From Sexual Offences Act, 2012, section 21:"
+  ]
+ },
+ {
+  "id": "child-abuse-report-story",
+  "question": "The little girl next door is about nine. She told my daughter that an uncle who visits them touches her and tells her to keep quiet. Her parents say it is a family matter and asked us not to interfere. I do not want trouble with them, but I cannot sleep. Is it my problem in law?",
+  "sections": [
+   "The Protection of Children From Sexual Offences Act, 2012, section 19:",
+   "The Protection of Children From Sexual Offences Act, 2012, section 21:"
+  ]
+ }
+]

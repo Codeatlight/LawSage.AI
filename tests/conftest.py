@@ -16,19 +16,20 @@ os.environ['SECRET_KEY'] = 'test-secret'
 os.environ.pop('GROQ_API_KEY', None)
 
 PROMPTS = []
-SUMMARY = {'unsupported': []}  # tests can set the fact-check result the stub returns
+SUMMARY = {'unsupported': [], 'written_for_ai': []}  # tests can set the results of the checks the stub returns
 
 chat_stub = types.ModuleType('services.chat')
 def _ask(prompt):
     PROMPTS.append(prompt)
     return {'answer': f'{prompt}\nStub answer about Indian law.',
-            'sources': [{'label': 'Stub Act, 2000, section 1: Short title', 'cited': True}], 'unchecked': []}
+            'sources': [{'label': 'Stub Act, 2000, section 1: Short title', 'cited': True}], 'unchecked': [],
+            'search_helped': True}
 chat_stub.ask = _ask
 sys.modules['services.chat'] = chat_stub
 
 summary_stub = types.ModuleType('services.summarization.summarizer_service')
 summary_stub.summarize = lambda text: {'summary': f'Stub summary of {len(text)} characters.',
-                                       'unsupported': SUMMARY['unsupported'], 'rewritten': False}
+                                       'rewritten': False, **SUMMARY}
 sys.modules['services.summarization.summarizer_service'] = summary_stub
 
 import app as lawsage  # noqa: E402
@@ -43,7 +44,7 @@ def app(tmp_path):
         lawsage.db.drop_all()
         lawsage.db.create_all()
     PROMPTS.clear()
-    SUMMARY['unsupported'] = []
+    SUMMARY.update(unsupported=[], written_for_ai=[])
     yield lawsage.app
 
 

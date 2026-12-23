@@ -8,6 +8,7 @@ message that says what went wrong, which the pages show to the user.
 """
 import logging
 import os
+import re
 import threading
 import time
 
@@ -94,6 +95,14 @@ def complete(messages, max_tokens=1024, attempts=3, allow_fallback=True):
             raise LLMError('Could not reach the AI service. Please try again.') from e
         except groq.APIStatusError as e:
             raise LLMError(f'The AI service failed (status {e.status_code}). Please try again.') from e
+
+
+def normal_spaces(text):
+    """The models put narrow no-break spaces into dates, names and amounts, which look like missing
+    spaces on a page ("Rs2,45,000"). Beside a number they get the normal width; elsewhere they
+    become ordinary spaces, so that a line can break there."""
+    text = re.sub(r'[\u202f\u2009](?=\d)|(?<=\d)[\u202f\u2009]', '\u00a0', text)
+    return re.sub('[\u202f\u2009]', ' ', text)
 
 
 def _retry_after(error):

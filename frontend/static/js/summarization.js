@@ -8,9 +8,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const fullText = docEl.textContent;
     const summaryText = (document.getElementById('summary-text')?.textContent || '').trim();
 
-    const pages = fullText.split('\f').map((p) => p.trim()).filter(Boolean);
-    setUpPages(docEl, pages.length ? pages : [fullText.trim()]);
-    showFacts(fullText, pages.length || 1);
+    // A page without text stays in the list, so that page numbers match the PDF's.
+    const pages = fullText.split('\f').map((p) => p.trim());
+    setUpPages(docEl, pages);
+    showFacts(fullText, pages.length);
     showTitle(fullText);
     showKeyClauses(summaryText, fullText);
     showTimeline(fullText);
@@ -19,31 +20,37 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('share-btn')?.addEventListener('click', (e) => copySummary(summaryText, e.currentTarget));
 });
 
-const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
-const MONTH_RE = '(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
-// 12 September 2025 · 12th Sep, 2025 · September 12, 2025 · 12/09/2025 · 12-09-2025 · 12.09.2025
-const DATE_RES = [
-    new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:day\\s+of\\s+)?${MONTH_RE},?\\s+(\\d{4})\\b`, 'gi'),
-    new RegExp(`\\b${MONTH_RE}\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})\\b`, 'gi'),
-    /\b(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})\b/g,
-];
-
-function monthIndex(name) {
-    const n = name.toLowerCase().slice(0, 3);
-    return MONTHS.findIndex((m) => m.startsWith(n));
-}
+// The same ways of writing a date as _dates() in backend/services/fact_check.py: keep them in step
+// (tests/test_dates.py runs the same examples through both).
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const MONTH_RE = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+const DAY_MONTH_YEAR = new RegExp(`\\b(\\d{1,2})\\s?(?:st|nd|rd|th)?(?:\\s+day)?(?:\\s+of)?[\\s,./-]*${MONTH_RE}\\b[\\s,./-]*(\\d{4})\\b`, 'gi'); // 3rd day of April, 2025 · 3-Apr-2025
+const DAY_MONTH_SHORT_YEAR = new RegExp(`\\b(\\d{1,2})[/.-]${MONTH_RE}[/.-](\\d{2})\\b`, 'gi'); // 3-Apr-25
+const MONTH_DAY_YEAR = new RegExp(`\\b${MONTH_RE}\\.?\\s+(\\d{1,2})\\s?(?:st|nd|rd|th)?[\\s,.-]+(\\d{4})\\b`, 'gi'); // April 3, 2025
+const NUMBERS_ONLY = /(?:(?<![\d/.-])|(?<=\d{4}-))(\d{1,2})\s?[/.-]\s?(\d{1,2})\s?[/.-]\s?(\d{4})\b/g; // 03/04/2025
+const NUMBERS_SHORT_YEAR = /(?<![\d/.-])(\d{2})([/.-])(\d{2})\2(\d{2})(?![/.-]?\d)/g; // 03.04.25
+const YEAR_FIRST = /(?<![\d/.-])(\d{4})([/.-])(\d{2})\2(\d{2})(?![/.-]?\d)/g; // 2025-04-03
+const LIST_NUMBER = /\b(?:clauses?|paras?|paragraphs?|sections?|rules?|articles?|items?|nos?\.?|version)\s*$/i; // "clause 03.04.25" is not a date
 
 function findDates(text) {
     const found = [];
-    const add = (d, m, y, index, raw) => {
-        const date = new Date(Date.UTC(y, m, d));
-        if (m < 0 || m > 11 || d < 1 || d > 31 || date.getUTCDate() !== d) return;
-        found.push({ date, index, raw });
+    const month = (name) => MONTHS.indexOf(name.toLowerCase().slice(0, 3)) + 1;
+    const add = (d, m, y, match) => {
+        if (y < 100) y += y < 50 ? 2000 : 1900;
+        if (m > 12 && d <= 12) [d, m] = [m, d]; // 04/25/2025, the American order
+        const date = new Date(Date.UTC(y, m - 1, d));
+        if (y < 1800 || y >= 2200 || m < 1 || m > 12 || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return; // 31 February
+        found.push({ date, index: match.index, raw: match[0] });
     };
-    for (const match of text.matchAll(DATE_RES[0])) add(+match[1], monthIndex(match[2]), +match[3], match.index, match[0]);
-    for (const match of text.matchAll(DATE_RES[1])) add(+match[2], monthIndex(match[1]), +match[3], match.index, match[0]);
-    for (const match of text.matchAll(DATE_RES[2])) add(+match[1], +match[2] - 1, +match[3], match.index, match[0]);
-    return found;
+    for (const m of text.matchAll(DAY_MONTH_YEAR)) add(+m[1], month(m[2]), +m[3], m);
+    for (const m of text.matchAll(DAY_MONTH_SHORT_YEAR)) add(+m[1], month(m[2]), +m[3], m);
+    for (const m of text.matchAll(MONTH_DAY_YEAR)) add(+m[2], month(m[1]), +m[3], m);
+    for (const m of text.matchAll(NUMBERS_ONLY)) add(+m[1], +m[2], +m[3], m);
+    for (const m of text.matchAll(NUMBERS_SHORT_YEAR)) {
+        if (!LIST_NUMBER.test(text.slice(Math.max(0, m.index - 14), m.index))) add(+m[1], +m[3], +m[4], m);
+    }
+    for (const m of text.matchAll(YEAR_FIRST)) add(+m[4], +m[3], +m[1], m);
+    return found.sort((a, b) => a.index - b.index);
 }
 
 // Abbreviations whose full stop does not end a sentence (No. 004571, Rs. 2,45,000, M/s, Adv.).
@@ -76,7 +83,7 @@ function showTimeline(text) {
         const key = d.date.toISOString().slice(0, 10);
         if (!byDay.has(key)) byDay.set(key, d);
     });
-    const events = [...byDay.values()].sort((a, b) => a.date - b.date).slice(0, 12);
+    const events = [...byDay.values()].sort((a, b) => a.date - b.date);
     list.replaceChildren();
     if (!events.length) {
         const li = document.createElement('li');
@@ -85,6 +92,7 @@ function showTimeline(text) {
         list.appendChild(li);
         return;
     }
+    document.getElementById('date-count').textContent = `${events.length} ${events.length === 1 ? 'date' : 'dates'} found in the document`;
     events.forEach((e) => {
         const li = document.createElement('li');
         const b = document.createElement('b');
@@ -99,7 +107,6 @@ function showTimeline(text) {
             context = (at > 0 ? '…' : '') + context.slice(at, at + 147).trim() + '…';
         }
         span.textContent = context.charAt(0).toUpperCase() + context.slice(1);
-        span.textContent = context;
         li.append(b, span);
         list.appendChild(li);
     });
@@ -138,10 +145,11 @@ function showKeyClauses(summaryText, fullText) {
 function showFacts(text, pageCount) {
     const words = (text.match(/\S+/g) || []).length;
     const amounts = new Map();
-    for (const m of text.matchAll(/(?:Rs\.?|INR|₹)\s?(\d[\d,]*(?:\.\d+)?)/gi)) {
+    const scales = { thousand: 1e3, lakh: 1e5, lac: 1e5, crore: 1e7 };
+    for (const m of text.matchAll(/(?:\bRs\.?|\bINR|₹|\bRupees)\s?(\d[\d,]*(?:\.\d+)?)(?:\s?(thousand|lakh|lac|crore)s?\b)?/gi)) {
         const digits = m[1].replace(/,+$/, '');
-        const value = Number(digits.replace(/,/g, ''));
-        if (value > 0 && !amounts.has(value)) amounts.set(value, 'Rs ' + digits);
+        const value = Number(digits.replace(/,/g, '')) * (m[2] ? scales[m[2].toLowerCase()] : 1);
+        if (value > 0 && !amounts.has(value)) amounts.set(value, `Rs ${digits}${m[2] ? ' ' + m[2].toLowerCase() : ''}`);
     }
     const dates = new Set(findDates(text).map((d) => d.date.toISOString().slice(0, 10)));
     const sections = new Set((text.match(/\bSections?\s+\d+[A-Z]?/gi) || []).map((s) => s.toLowerCase()));
@@ -191,7 +199,7 @@ function setUpPages(el, pages) {
     const next = document.getElementById('next-page');
     document.getElementById('total-pages').textContent = pages.length;
     function show() {
-        el.textContent = pages[current];
+        el.textContent = pages[current] || 'No text could be read on this page.';
         el.scrollTop = 0;
         cur.textContent = current + 1;
         prev.disabled = current === 0;
@@ -239,7 +247,9 @@ function downloadSummary(summaryText) {
     const title = document.getElementById('document-title')?.textContent || 'Legal document';
     const clauses = [...document.querySelectorAll('#key-clauses-list li:not(.empty)')].map((li) => `- ${li.textContent}`);
     const dates = [...document.querySelectorAll('#timeline-items li:not(.empty)')].map((li) => `- ${li.querySelector('b').textContent}: ${li.querySelector('span').textContent}`);
+    const warnings = [...document.querySelectorAll('.check-warn')].map((box) => box.innerText.trim());
     const content = [`${title}`, '', 'Summary', summaryText, '',
+        warnings.length ? 'Warnings\n' + warnings.join('\n\n') + '\n' : '',
         clauses.length ? 'Key clauses\n' + clauses.join('\n') + '\n' : '',
         dates.length ? 'Timeline\n' + dates.join('\n') + '\n' : '',
         'Generated by LawSage. General legal information, not legal advice.'].join('\n');

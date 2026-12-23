@@ -11,7 +11,7 @@
     <ul class="rows chat-list">
       {% for chat in previous_chats %}
         <li class="row chat-item" tabindex="0" role="button" title="{{ chat.query }}"
-            data-query="{{ chat.query }}" data-response="{{ chat.response }}">
+            data-query="{{ chat.query }}" data-response="{{ chat.response }}" data-checks="{{ chat.checks or '' }}">
           <b>{{ chat.query }}</b>
           <time datetime="{{ chat.timestamp.isoformat() if chat.timestamp else '' }}">{{ chat.timestamp.strftime('%d %b') if chat.timestamp else '' }}</time>
           <p>{{ chat.response | truncate(90, true) }}</p>
@@ -34,7 +34,7 @@
         <p>Ask about rent, cheques, notices, consumer rights, contracts or anything else you'd like explained. For example:</p>
         <div class="starters">
           <button type="button" class="starter">How long do I have to send a cheque bounce notice?</button>
-          <button type="button" class="starter">Can my landlord keep the whole security deposit?</button>
+          <button type="button" class="starter">Does a daughter have equal rights in ancestral property?</button>
           <button type="button" class="starter">Is a WhatsApp message valid legal notice?</button>
         </div>
       </div>

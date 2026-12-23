@@ -200,6 +200,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .doc { max-height: 420px; white-space: pre-wrap; font-size: 14px; }
 .clauses li:only-child, .clauses .empty { display: block; color: var(--muted); }
 .clauses:not(.steps-list) li { display: block; }
+.vtl-scroll { max-height: 420px; overflow: auto; }
 .vtl { list-style: none; margin: 0; padding: 0 0 0 18px; position: relative; }
 .vtl::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: var(--border); }
 .vtl li { position: relative; padding: 0 0 14px 12px; font-size: 13px; color: var(--muted); }

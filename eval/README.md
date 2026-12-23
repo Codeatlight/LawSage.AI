@@ -30,11 +30,12 @@ What the hosted model still gets wrong, read by hand:
 
 The search above was tuned on the same 10 questions it was scored on, so [`fresh_questions.json`](fresh_questions.json) adds 40 new ones, written before any tuning, in the words people use ("Someone threatened to kill me", "Does a rent agreement need to be registered?"). They cover 24 Acts: the new criminal codes, evidence, RTI, marriage and divorce, motor vehicles, cyber crime, dowry and domestic violence, tenancy and property, contracts, arbitration, the Constitution, juvenile justice and consumer complaints. Each expected answer was taken from the text of the section in LawSage's library, and each question lists that section, so the test scores two things: whether the answer is right, and whether the search handed the model the right section.
 
-| Run | Date | Correct | Right section among the 8 sent | Median time |
+| Run | Date | Correct | Right section among those sent (8; 12 in run 4) | Median time |
 |---|---|---|---|---|
 | [`groq-120b-fresh40-run1_chat.json`](results/groq-120b-fresh40-run1_chat.json) | 20 Dec 2026 | 30 / 40 | 28 / 40 | 0.9 s |
 | [`groq-120b-fresh40-run2_chat.json`](results/groq-120b-fresh40-run2_chat.json) | 22 Dec 2026 | 35 / 40 | 38 / 40 | 2.2 s |
-| [`groq-120b-fresh40-run3_chat.json`](results/groq-120b-fresh40-run3_chat.json) | 22 Dec 2026, the finished version | 38 / 40; 37 / 40 by hand | 37 / 40 | 1.4 s |
+| [`groq-120b-fresh40-run3_chat.json`](results/groq-120b-fresh40-run3_chat.json) | 22 Dec 2026, v3.0 | 38 / 40; 37 / 40 by hand | 37 / 40 | 1.4 s |
+| run 4, not finished yet | 23 Dec 2026, v3.0.2 | 26 / 27 | 25 / 27 | 1.3 s |
 
 Every answer was read by hand. The automatic score matched in runs 1 and 2; in run 3 it counted one wrong answer as right. What run 1 shows:
 - The search is now the weak part. Of the 12 questions where it missed the section, 8 were answered wrongly; of the 28 where it found it, 26 were right. The misses are mostly questions whose words differ from the Act's: "theft" found theft by a clerk and snatching (ss. 304-306) instead of s. 303; "notice to end a tenancy" did not find s. 106 of the Transfer of Property Act; "WhatsApp chat" did not find "electronic record" (BSA s. 63).
@@ -68,6 +69,19 @@ At least six of the right answers carry a wrong detail:
 The first two passed the citation check (`citations.py`) because it compares the section number, not the Act.
 
 Questions were asked 26 s apart, so none waited for Groq's limit: the slowest took 3.7 s, and a question used about 2,900 tokens.
+
+Run 4 is v3.0.2: 12 sections instead of 8, notes on sections that mislead, and new instructions (see "Where answers still went wrong" below). A day's allowance on Groq's free tier was not enough to ask all 40 at once. The first 15 of the list were asked first, then the 12 that looked most likely to go wrong: those an earlier run got wrong, those with a note, and those whose section the search puts far down or does not find. 26 of these 27 answers are right by hand, and the automatic score agrees. The other 13 were right in all three earlier runs; they follow when the allowance is back.
+
+The three answers run 3 had wrong are right now. Two of them do not show that the method works: the notes on driving without a licence and on cheating were written because of these very questions. The third does. The search puts the section on non-compete clauses ninth, so with 12 sections it is sent.
+
+The wrong answer is the 17-year-old. As in runs 1 and 2 it describes the procedure but not the conditions, aged 16 or more and a heinous offence, although the section was sent. Nothing warned the reader.
+
+Right answers with a wrong detail:
+- the seller who backed out: the three years are right, but the answer puts them in "Section 5" of the Limitation Act. They are in article 54 of its Schedule, which the search did not find. The page lists the section and the three years as not found in the law text.
+- theft: it opens with the seven years for a clerk or servant and calls them the highest term before it gives the ordinary three years.
+- the tenancy without a written agreement: the fifteen days are right, but the practical step is written for a tenant who wants to leave.
+
+Questions were asked 38 s apart; a question used about 4,200 tokens.
 
 ## Search: everyday wording
 
@@ -226,16 +240,37 @@ What the library still does not have:
 
 Each starting date was checked against the government's notification, read in the Gazette or in the dataset's list of them, or against the amending Act where it sets the date itself. Four notifications could not be found, so these dates come from news reports and legal sites: the 107th Amendment (12 December 2026), the Finance Act, 2021's changes to the GST Act (1 January 2022), the changes of 2023 to the Trade Marks Act (1 August 2024) and the new wording of the Right to Information Act (November 2025).
 
+### Where answers still went wrong, and what changed (23 Dec 2026)
+
+After v3.0.1, LawSage was tried with questions made to mislead it: a false statement in the question, rules that are printed in an Act but not in force, questions that ask for court judgments or phone numbers, questions in Hindi and Hinglish, and documents that give orders to an AI. What came out of it, and what changed in v3.0.2:
+
+- **The right section was not among the 8 sent.** [`harder_questions.json`](harder_questions.json) has 36 new everyday problems, each asked plainly and once more the way people type (Hindi, Hinglish, spelling mistakes, only keywords, a long story). With the small model's terms the right section was among the first 8 for 49 of the 72, and among the first 12 for 59, so the chat now sends 12. That makes a question about 40% longer (about 4,200 tokens instead of 2,900): Groq's free tier allows about 50 a day instead of 65.
+- **Without the small model the search is much weaker** (32 of the 72 among the first 8, and 35 among the first 12). When it is slow or over its 100 requests a day, the fallback model now gives the terms, and if that fails too, the page says so.
+- **The right section was sent, and it misled.** 27 sections now have a short note (`backend/services/statutes/notes.py`): the ten years for a hit-and-run death are not in force, GST registration for a shop starts at forty lakh rupees and not twenty, two rules on cheating are easily confused, a bounced cheque goes to the magistrate and not the police. A crime from before 1 July 2024 gets a note that the old Penal Code applies. The smaller model ignored three of five notes that stood beside their sections; at the end of the instructions it followed all five.
+- **Court cases and phone numbers were made up when the question asked for them.** The model is told to name neither from memory. A case that is not in the law text is listed under the answer, and a phone number that is not on a list of official helplines is removed.
+- **Reopened answers had lost their sources and warnings.** They are saved with the answer now.
+
+The scores of the search with 12 sections, without and with the small model's terms:
+
+| | Among the 12, without terms | Among the 12, with terms |
+|---|---|---|
+| 40 fresh questions | 38 | 38 |
+| 36 used while changing the search | 33 | not run |
+| 36 not used for the glossary | 17 | not run |
+| 37 tax questions | 37 | not run |
+| 72 harder questions | 35 | 59 |
+| 75 about long sections | not run | 66; 64 of them keep their answer |
+
 ## Summaries: the 5 sample documents
 
 Each PDF in [`sample_documents/`](../sample_documents) was summarized and the summary checked with [`services/fact_check.py`](../backend/services/fact_check.py) (amounts, currencies, dates, sections, Acts and courts) and by reading it against the document.
 
 | Run | Model | Summaries with made-up content (by hand) | Unsupported facts found by the fact check |
 |---|---|---|---|
-| [`legal-pegasus_summaries.json`](results/legal-pegasus_summaries.json) | Legal-Pegasus, local | 5 / 5 | 6, in 3 summaries |
+| [`legal-pegasus_summaries.json`](results/legal-pegasus_summaries.json) | Legal-Pegasus, local | 5 / 5 | 9, in 3 summaries |
 | [`groq-120b_summaries.json`](results/groq-120b_summaries.json) | gpt-oss-120b on Groq | 0 / 5 | 0 |
 
-Two of the five Legal-Pegasus summaries invent a story without a single wrong amount, date or name (a "single mother" in the rent agreement; an NDA described as "not binding"), so the fact check does not catch them. It catches errors like "two million dollars" for a Rs 2,45,000 cheque.
+Two of the five Legal-Pegasus summaries invent a story without a single wrong amount, date or name (a "single mother" in the rent agreement; an NDA described as "not binding"), so the fact check does not catch them. It catches errors like "two million dollars" for a Rs 2,45,000 cheque. The numbers are those of the check in v3.0.2, which also looks at names, lengths of time and percentages; the check of v2.0 found 6 in the same 3 summaries.
 
 ## Running the tests
 
@@ -247,4 +282,4 @@ python eval\run_eval.py summaries --label my-run
 python eval\run_eval.py regrade --label my-run   # score saved answers again after changing the rules
 ```
 
-A chat run uses one request per question and about 3,000 tokens; a summary uses one to three requests. Groq's free tier allows 200,000 tokens a day for the main model, coming back at about 8,300 an hour, so a run of the fresh 40 uses more than half a day's worth. Leave 26 s between questions (`--gap 26`): the limit of 8,000 tokens a minute makes faster runs wait.
+A chat run uses one request per question and about 4,200 tokens; a summary uses one to three requests. Groq's free tier allows 200,000 tokens a day for the main model, coming back at about 8,300 an hour, so a run of the fresh 40 uses most of a day's worth. Leave 38 s between questions (`--gap 38`): the limit of 8,000 tokens a minute makes faster runs wait.

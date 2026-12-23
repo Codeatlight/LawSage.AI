@@ -1,5 +1,6 @@
 from datetime import datetime
 from urllib.parse import urlsplit
+import json
 import logging
 import os
 import re
@@ -20,7 +21,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(BASE_DIR, '.env'))
 
 from services.document_processing.pdf_extractor import extract_pdf_text  # noqa: E402
-from services.llm import LLMError, model_name, used_model  # noqa: E402
+from services.llm import LLMError, model_name, normal_spaces, used_model  # noqa: E402
 from services.summarization.summarizer_service import summarize  # noqa: E402
 from services.chat import ask  # noqa: E402
 import pymysql  # noqa: E402
@@ -31,6 +32,9 @@ INSTANCE_DIR = os.path.join(os.path.dirname(BASE_DIR), 'instance')
 MAX_PROMPT_CHARS = 500        # matches the ChatHistory.query column
 MAX_RESPONSE_CHARS = 50000
 HISTORY_IN_SIDEBAR = 20
+READABLE_PAGE = 25            # letters and digits; a page with fewer is reported as not read
+# What the page shows under an answer besides its text; saved with it (see services/chat.py).
+CHECKS = ('sources', 'unchecked', 'search_helped')
 
 app = Flask(__name__, template_folder='../frontend/templates', static_folder='../frontend/static')
 app.config['UPLOAD_FOLDER'] = os.path.join(BASE_DIR, 'uploads')
@@ -57,18 +61,19 @@ app.config['REMEMBER_COOKIE_SAMESITE'] = 'Lax'
 
 
 def answer(prompt):
-    """Ask the chat model and tidy the reply. Returns {'response', 'sources', 'unchecked'}.
+    """Ask the chat model and tidy the reply. Returns {'response', 'sources', 'unchecked', 'search_helped'}.
     Raises LLMError when the model can't answer."""
     result = ask(prompt)
     response = clean_response(prompt, result['answer'])
     if len(response) > MAX_RESPONSE_CHARS:
         response = response[:MAX_RESPONSE_CHARS] + "... [Response truncated]"
-    return {'response': response, 'sources': result['sources'], 'unchecked': result['unchecked']}
+    return {'response': response, **{name: result[name] for name in CHECKS}}
 
 
 def clean_response(prompt, response):
     # The page shows plain text, so drop Markdown emphasis and heading marks if the model adds them.
-    response = re.sub(r'\*\*(.+?)\*\*', r'\1', response)
+    response = re.sub(r'\*\*(.+?)\*\*', r'\1', normal_spaces(response))
+    response = re.sub(r'(?<![\w*])\*(?=\S)([^*\n]+)(?<=\S)\*(?![\w*])', r'\1', response)
     response = re.sub(r'(?m)^#{1,6}\s+', '', response)
     lines = response.splitlines()
     if lines and lines[0].strip().lower() == prompt.strip().lower():
@@ -112,21 +117,34 @@ class ChatHistory(db.Model):
     query = db.Column(db.String(500), nullable=False)
     response = db.Column(db.Text, nullable=False)  # Changed to TEXT for unlimited length
     timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+    checks = db.Column(db.Text)  # CHECKS of the answer as JSON; empty for answers saved before v3.0.2
 
     def __repr__(self):
         return f'<ChatHistory {self.id}>'
 
 
+def add_missing_column():
+    """create_all() makes missing tables but leaves existing ones as they are, so a database made
+    by an earlier version needs the column that v3.0.2 added."""
+    table = ChatHistory.__tablename__
+    if 'checks' not in {column['name'] for column in db.inspect(db.engine).get_columns(table)}:
+        with db.engine.begin() as connection:
+            connection.execute(db.text(f'ALTER TABLE {table} ADD COLUMN checks TEXT'))
+        logging.info('Added the column "checks" to %s', table)
+
+
 with app.app_context():
     db.create_all()
+    add_missing_column()
 
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in app.config['ALLOWED_EXTENSIONS']
 
 
-def save_chat(prompt, response):
-    db.session.add(ChatHistory(query=prompt, response=response, user_id=current_user.id))
+def save_chat(prompt, result):
+    checks = json.dumps({name: result[name] for name in CHECKS}, ensure_ascii=False)
+    db.session.add(ChatHistory(query=prompt, response=result['response'], checks=checks, user_id=current_user.id))
     db.session.commit()
 
 
@@ -141,7 +159,7 @@ def check_prompt(prompt):
 
 @app.route('/')
 def home():
-    return render_template('index.html')
+    return render_template('index.html', model=model_name().split('/')[-1])
 
 
 @app.route('/login', methods=['GET', 'POST'])
@@ -216,7 +234,7 @@ def chat():
             result = answer(user_input)
         except LLMError as e:
             return jsonify({'error': str(e)}), 503
-        save_chat(user_input, result['response'])
+        save_chat(user_input, result)
         return jsonify({**result, 'model': used_model().split('/')[-1]})
 
     # ChatHistory has a column named `query`, which hides the usual ChatHistory.query helper.
@@ -263,8 +281,11 @@ def upload():
         result = summarize(extracted_text)
     except LLMError as e:
         return render_template('summary.html', error=str(e)), 503
+    unread = [number for number, page in enumerate(extracted_text.split('\f'), 1)
+              if len(re.findall(r'[^\W_]', page)) < READABLE_PAGE]
     return render_template('summary.html', extracted_text=extracted_text, summary_text=result['summary'],
-                           unsupported=result['unsupported'], model=used_model())
+                           unsupported=result['unsupported'], written_for_ai=result['written_for_ai'],
+                           unread_pages=unread, model=used_model(), backup_model=used_model() != model_name())
 
 
 @app.errorhandler(RequestEntityTooLarge)
@@ -285,7 +306,7 @@ def chat_api():
         result = answer(user_input)
     except LLMError as e:
         return jsonify({'error': str(e)}), 503
-    save_chat(user_input, result['response'])
+    save_chat(user_input, result)
     return jsonify(result)
 
 
